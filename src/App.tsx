@@ -15,12 +15,42 @@ import { loadSiteContent, useSiteContent, homeImage } from './lib/siteContent';
 import { applyContentOverrides } from './lib/contentWalk';
 import { signInWithGoogleGmail, sendGmailMessage, logoutGmail, getGmailToken, getGmailEmail } from './lib/gmailService';
 import { containsChinese, specLabel } from './lib/productLocalization';
-import { applySeo, getSeoData } from './lib/seo';
+import { applySeo, getSeoData, injectFaqSchema, setCollectionProducts } from './lib/seo';
 import { ShoppingBag, Star, Sparkles, BookOpen, Heart, ArrowRight, CheckCircle2, ChevronRight, Globe, Compass, RefreshCw, User, Lock, Mail, CreditCard, ClipboardList, LogOut, Truck, Package, Clock, Check, Search, X, TrendingUp, ChevronDown, GitCompare, Award, Calendar, Copy, Send, Bell, ShieldAlert, Trash2, Plus, Users, Activity } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
-type CatalogCategory = 'all' | 'dresses' | 'tops' | 'bottoms' | 'outerwear' | 'sets' | 'wishlist';
-const catalogCategories: CatalogCategory[] = ['all', 'dresses', 'tops', 'bottoms', 'outerwear', 'sets', 'wishlist'];
+type CatalogCategory = 'all' | 'petite' | 'seoul' | 'basics' | 'dresses' | 'tops' | 'bottoms' | 'skirts' | 'outerwear' | 'sets' | 'wishlist';
+const catalogCategories: CatalogCategory[] = ['all', 'petite', 'seoul', 'basics', 'dresses', 'tops', 'bottoms', 'skirts', 'outerwear', 'sets', 'wishlist'];
+
+const productSearchText = (p: Product): string =>
+  `${p.name || ''} ${p.cnName || ''} ${p.description || ''} ${p.cnDescription || ''} ${p.story || ''} ${p.cnStory || ''} ${p.clothingType || ''} ${(p.details || []).join(' ')} ${(p.cnDetails || []).join(' ')}`.toLowerCase();
+
+const isPetiteProduct = (p: Product): boolean => {
+  const hay = productSearchText(p);
+  const hasPetiteText = /petite|小个子|显高|高腰|收腰|短裙|短裤|s\s*[–-]\s*m/.test(hay);
+  const hasSSize = Array.isArray(p.sizes) && p.sizes.some((entry: any) =>
+    typeof entry === 'string' ? entry === 'S' : entry?.size === 'S'
+  );
+  const hasShortLength = Array.isArray(p.sizeGuide) && p.sizeGuide.some((row) => {
+    const len = row.skirt ?? row.length ?? row.pants;
+    return typeof len === 'number' && len > 0 && len <= 85;
+  });
+  return hasPetiteText || hasSSize || hasShortLength;
+};
+
+const isSkirtProduct = (p: Product): boolean => {
+  if (p.category === 'skirts') return true;
+  if (p.category === 'bottoms') {
+    return /skirt|skort|半裙|半身裙|短裙|蛋糕裙|包臀裙|百褶裙|a字裙/.test(productSearchText(p));
+  }
+  return false;
+};
+
+const isSeoulProduct = (p: Product): boolean =>
+  p.category !== 'dresses' && /seoul|首尔|korea|korean|韩系|韩风|lace|蕾丝|puff|泡泡袖|cardigan|开衫|plaid|格纹|knit|针织/.test(productSearchText(p));
+
+const isBasicsProduct = (p: Product): boolean =>
+  p.category !== 'dresses' && /baby tee|ribbed|crewneck|a-line|wide-leg|shorts|essential|basic|日常|必备|基础|简约|百搭|圆领|短裤|阔腿|a字/.test(productSearchText(p));
 
 const getEmailHTML = (product: Product, brandConcept: string, siteUrl: string) => {
   const name = product.name;
@@ -36,41 +66,41 @@ const getEmailHTML = (product: Product, brandConcept: string, siteUrl: string) =
     <html>
     <head>
       <meta charset="utf-8">
-      <title>Cippy Fairytale New Arrival</title>
+      <title>Cippy New Arrival Edit</title>
       <style>
-        body { font-family: 'Georgia', serif; background-color: #FAF4F6; margin: 0; padding: 20px; color: #2D1E1E; }
-        .container { max-width: 600px; margin: 0 auto; background-color: #FFFFFF; border: 1px solid #FBEBF0; border-radius: 24px; overflow: hidden; box-shadow: 0 4px 12px rgba(185, 106, 115, 0.08); }
-        .header { background: linear-gradient(135deg, #FBEBF0 0%, #FFF0F2 100%); padding: 40px 20px; text-align: center; border-bottom: 1px solid #FBEBF0; }
-        .logo { font-size: 28px; font-weight: bold; letter-spacing: 4px; color: #3F2B2B; text-transform: uppercase; margin: 0; }
-        .subtitle { font-size: 10px; font-family: monospace; letter-spacing: 2px; color: #B96A73; text-transform: uppercase; margin-top: 5px; margin-bottom: 0; }
+        body { font-family: 'Georgia', serif; background-color: #F7F3EC; margin: 0; padding: 20px; color: #392A27; }
+        .container { max-width: 600px; margin: 0 auto; background-color: #FFFFFF; border: 1px solid #EEDDE0; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 12px rgba(57, 42, 39, 0.06); }
+        .header { background: linear-gradient(135deg, #F7F3EC 0%, #EEDDE0 100%); padding: 40px 20px; text-align: center; border-bottom: 1px solid #E7DDD6; }
+        .logo { font-size: 28px; font-weight: bold; letter-spacing: 4px; color: #392A27; text-transform: uppercase; margin: 0; }
+        .subtitle { font-size: 10px; font-family: monospace; letter-spacing: 2px; color: #9A7680; text-transform: uppercase; margin-top: 5px; margin-bottom: 0; }
         .content { padding: 40px 30px; line-height: 1.8; text-align: center; }
-        .greeting { font-style: italic; font-size: 16px; color: #5C4B4B; margin-bottom: 25px; }
-        .featured-badge { display: inline-block; background-color: #FFF0F2; color: #B96A73; font-size: 10px; font-family: monospace; font-weight: bold; text-transform: uppercase; padding: 4px 12px; border-radius: 12px; margin-bottom: 15px; }
-        .product-title { font-size: 24px; font-weight: bold; color: #3F2B2B; margin: 0; }
+        .greeting { font-style: italic; font-size: 16px; color: #5E4D4A; margin-bottom: 25px; }
+        .featured-badge { display: inline-block; background-color: #EEDDE0; color: #392A27; font-size: 10px; font-family: monospace; font-weight: bold; text-transform: uppercase; padding: 4px 12px; border-radius: 12px; margin-bottom: 15px; }
+        .product-title { font-size: 24px; font-weight: bold; color: #392A27; margin: 0; }
         .product-subtitle { font-size: 14px; color: #8C7C7C; margin-top: 5px; margin-bottom: 25px; }
-        .image-container { position: relative; margin: 30px 0; border-radius: 16px; overflow: hidden; background-color: #FFFDFD; border: 1px solid #FBEBF0; }
+        .image-container { position: relative; margin: 30px 0; border-radius: 16px; overflow: hidden; background-color: #FFFDFD; border: 1px solid #EEDDE0; }
         .product-image { width: 100%; max-height: 400px; object-fit: cover; display: block; }
-        .story-box { background-color: #FFFDFD; border: 1px dashed #B96A73; border-radius: 16px; padding: 25px; margin: 30px 0; font-size: 13px; color: #5C4B4B; line-height: 1.8; font-style: italic; }
+        .story-box { background-color: #F7F3EC; border: 1px dashed #C99FA5; border-radius: 16px; padding: 25px; margin: 30px 0; font-size: 13px; color: #5E4D4A; line-height: 1.8; font-style: italic; }
         .specs-table { width: 100%; margin: 25px 0; border-collapse: collapse; font-size: 12px; text-align: left; }
-        .specs-table td { padding: 10px; border-bottom: 1px solid #F8F5F5; }
-        .specs-label { font-weight: bold; color: #3F2B2B; width: 120px; }
-        .price-tag { font-size: 22px; font-weight: bold; color: #B96A73; margin: 25px 0; }
-        .cta-btn { display: inline-block; background-color: #3F2B2B; color: #FFFFFF !important; text-decoration: none; padding: 15px 35px; border-radius: 12px; font-weight: bold; font-size: 14px; text-transform: uppercase; letter-spacing: 2px; transition: background-color 0.3s; }
-        .footer { background-color: #FFFDFD; border-top: 1px solid #FBEBF0; padding: 30px; text-align: center; font-size: 11px; color: #9E8E8E; }
+        .specs-table td { padding: 10px; border-bottom: 1px solid #F3ECE7; }
+        .specs-label { font-weight: bold; color: #392A27; width: 120px; }
+        .price-tag { font-size: 22px; font-weight: bold; color: #392A27; margin: 25px 0; }
+        .cta-btn { display: inline-block; background-color: #392A27; color: #F7F3EC !important; text-decoration: none; padding: 15px 35px; border-radius: 12px; font-weight: bold; font-size: 14px; text-transform: uppercase; letter-spacing: 2px; transition: background-color 0.3s; }
+        .footer { background-color: #F7F3EC; border-top: 1px solid #E7DDD6; padding: 30px; text-align: center; font-size: 11px; color: #8C7C7C; }
         .footer p { margin: 5px 0; }
         .footer-links { margin-top: 15px; }
-        .footer-links a { color: #B96A73; text-decoration: none; margin: 0 10px; }
+        .footer-links a { color: #9A7680; text-decoration: none; margin: 0 10px; }
       </style>
     </head>
     <body>
       <div class="container">
         <div class="header">
-          <h1 class="logo">Cippy Atelier</h1>
-          <p class="subtitle">Bespoke Fairytale RTW &bull; Paris &bull; Seoul &bull; KL</p>
+          <h1 class="logo">CIPPY</h1>
+          <p class="subtitle">Korean Romantic Wardrobe &bull; Seoul &bull; KL</p>
         </div>
         <div class="content">
-          <p class="greeting">Dearest Fairytale Friend / 亲爱的仙女闺蜜，</p>
-          <span class="featured-badge">New Arrival Alert / 新品惊艳登场</span>
+          <p class="greeting">Hello from Cippy / 你好，欢迎来到 Cippy 新一期衣橱，</p>
+          <span class="featured-badge">New Arrival Edit / 本期新品上新</span>
           <h2 class="product-title">${cnName}</h2>
           <h3 class="product-subtitle">${name}</h3>
           
@@ -160,36 +190,36 @@ export default function App() {
   const themePresets = {
     pink: {
       id: 'pink' as const,
-      name: 'The Blush Canvas',
-      cnName: '优雅玫瑰粉',
-      cnDesc: '温馨甜美的落樱粉色，原汁原味的童话梦境。',
-      primaryBg: 'bg-[#B96A73]',
-      primaryText: 'text-[#B96A73]',
-      primaryHover: 'hover:bg-[#a15a62]',
-      primaryBorder: 'border-[#FBEBF0]',
-      primaryBorderSoft: 'border-[#FBEBF0]/40',
-      softBg: 'bg-[#FFF0F2]',
-      softBgHover: 'hover:bg-[#FCE2E6]',
-      pillBg: 'bg-[#FFF0F2]/40',
-      badgeBg: 'bg-[#FFF0F2]/80 text-[#B96A73]',
-      accentText: 'text-[#D89CA2]',
-      accentTextHover: 'hover:text-[#B96A73]',
-      accentFill: 'fill-[#FFF0F2]',
-      starFill: 'fill-[#FFF0F2] text-[#D89CA2]',
-      topBar: 'from-[#FBEBF0] via-[#FFF0F2] to-[#FBEBF0]',
-      heroGradient: 'from-[#FFF5F7] via-[#FFFDFE] to-transparent',
-      ribbonColor: '#B96A73',
-      btnShadow: 'shadow-[#FFF0F2]',
-      selectionBg: 'selection:bg-[#FFF5F7] selection:text-[#B96A73]',
+      name: 'Cippy Cream & Cocoa',
+      cnName: '奶油可可玫瑰',
+      cnDesc: '温和克制的韩系奶油、可可棕与灰玫瑰配色。',
+      primaryBg: 'bg-[#392A27]',
+      primaryText: 'text-[#392A27]',
+      primaryHover: 'hover:bg-[#4D3A36]',
+      primaryBorder: 'border-[#E7DDD6]',
+      primaryBorderSoft: 'border-[#E7DDD6]',
+      softBg: 'bg-[#F7F3EC]',
+      softBgHover: 'hover:bg-[#EEDDE0]',
+      pillBg: 'bg-[#FAF6F4]',
+      badgeBg: 'bg-[#EEDDE0] text-[#392A27]',
+      accentText: 'text-[#C99FA5]',
+      accentTextHover: 'hover:text-[#9E6F76]',
+      accentFill: 'fill-[#EEDDE0]',
+      starFill: 'fill-[#EEDDE0] text-[#C99FA5]',
+      topBar: 'from-[#E7DDD6] via-[#EFE8E1] to-[#E7DDD6]',
+      heroGradient: 'from-[#F7F3EC] via-[#FFFDFB] to-transparent',
+      ribbonColor: '#C99FA5',
+      btnShadow: 'shadow-none',
+      selectionBg: 'selection:bg-[#EEDDE0] selection:text-[#392A27]',
       customProperties: {
-        '--theme-primary-soft': '#FBEBF0',
-        '--theme-shadow-color': 'rgba(251, 235, 240, 0.4)',
-        '--theme-shadow-color-light': 'rgba(251, 235, 240, 0.3)',
-        '--theme-shadow-hover': 'rgba(185, 106, 115, 0.3)',
-        '--theme-shadow-hover-light': 'rgba(185, 106, 115, 0.2)',
-        '--theme-scrollbar-bg': '#FFF5F7',
-        '--theme-scrollbar-thumb': '#FBEBF0',
-        '--theme-scrollbar-thumb-hover': '#B96A73',
+        '--theme-primary-soft': '#E7DDD6',
+        '--theme-shadow-color': 'rgba(57, 42, 39, 0.08)',
+        '--theme-shadow-color-light': 'rgba(57, 42, 39, 0.04)',
+        '--theme-shadow-hover': 'rgba(57, 42, 39, 0.14)',
+        '--theme-shadow-hover-light': 'rgba(57, 42, 39, 0.06)',
+        '--theme-scrollbar-bg': '#F7F3EC',
+        '--theme-scrollbar-thumb': '#DFC4C9',
+        '--theme-scrollbar-thumb-hover': '#C99FA5',
       }
     }
   };
@@ -201,12 +231,12 @@ export default function App() {
       cnName: 'Cippy 编辑式陈列',
       desc: 'Photography and clear product information take the lead.',
       cnDesc: '让穿搭照片和清楚的商品资料成为主角。',
-      cardStyle: 'border-0 rounded-none shadow-none transition-colors duration-200 overflow-hidden bg-white',
+      cardStyle: 'border-0 rounded-none shadow-none transition-colors duration-200 overflow-hidden bg-transparent',
       btnStyle: 'rounded-none',
       fontTitle: 'font-sans',
       fontBody: 'font-sans',
-      outerBg: 'bg-[#F8F5F6]',
-      navStyle: 'border-b border-[#E8E0E2]',
+      outerBg: 'bg-[#F7F3EC]',
+      navStyle: 'border-b border-[#E7DDD6]',
       navBtnStyle: 'rounded-none',
       heroLayout: 'grid grid-cols-1 md:grid-cols-12 gap-8 items-center',
     }
@@ -249,15 +279,15 @@ export default function App() {
     }
   } : isChaewon ? {
     ...baseTheme,
-    primaryBg: 'bg-[#3F2B2B]',
-    primaryText: 'text-[#3F2B2B]',
-    primaryHover: 'hover:bg-[#2F1F1F]',
-    softBg: 'bg-[#FFF5F7]',
-    accentText: 'text-[#B96A73]',
+    primaryBg: 'bg-[#392A27]',
+    primaryText: 'text-[#392A27]',
+    primaryHover: 'hover:bg-[#2A1E1C]',
+    softBg: 'bg-[#F7F3EC]',
+    accentText: 'text-[#C99FA5]',
     customProperties: {
       ...baseTheme.customProperties,
-      '--theme-primary-soft': '#FBEBF0',
-      '--theme-scrollbar-thumb-hover': '#3F2B2B',
+      '--theme-primary-soft': '#EEDDE0',
+      '--theme-scrollbar-thumb-hover': '#392A27',
     }
   } : isHwayoon ? {
     ...baseTheme,
@@ -293,6 +323,8 @@ export default function App() {
   
   // Language & Translation State
   const [lang, setLang] = useState<'en' | 'zh'>(() => {
+    const urlLang = new URLSearchParams(window.location.search).get('lang');
+    if (urlLang === 'zh' || urlLang === 'en') return urlLang;
     const saved = localStorage.getItem('cippy_lang');
     return (saved === 'zh' || saved === 'en') ? saved : 'en'; // English-first per brand repositioning
   });
@@ -881,8 +913,10 @@ export default function App() {
     const category = new URLSearchParams(window.location.search).get('collection') as CatalogCategory;
     return catalogCategories.includes(category) ? category : 'all';
   });
-  const [collectionOpen, setCollectionOpen] = useState(() => new URLSearchParams(window.location.search).has('collection'));
-  const [productSearchQuery, setProductSearchQuery] = useState('');
+  const [collectionOpen, setCollectionOpen] = useState(() =>
+    new URLSearchParams(window.location.search).has('collection') || new URLSearchParams(window.location.search).has('q')
+  );
+  const [productSearchQuery, setProductSearchQuery] = useState(() => new URLSearchParams(window.location.search).get('q') || '');
   const [sortBy, setSortBy] = useState<'newest' | 'price-asc' | 'price-desc' | 'best-sellers'>('newest');
   const [heroSlideIndex, setHeroSlideIndex] = useState(0);
   const heroGalleryRef = React.useRef<HTMLDivElement>(null);
@@ -946,12 +980,8 @@ export default function App() {
   }, [dbProducts]);
 
   React.useEffect(() => {
-    applySeo(getSeoData({
-      category: activeTab === 'rtw' && collectionOpen ? selectedCategory : null,
-      product: selectedProduct,
-      lang,
-    }), lang);
-  }, [activeTab, collectionOpen, selectedCategory, selectedProduct, lang]);
+    injectFaqSchema(faqs, lang);
+  }, [faqs, lang]);
 
   React.useEffect(() => {
     const restoreCollectionView = () => {
@@ -1013,7 +1043,7 @@ export default function App() {
       <html>
       <head>
         <meta charset="utf-8">
-        <title>Cippy Fairytale Alert</title>
+        <title>Cippy New Arrival Alert</title>
         <style>
           body { font-family: 'Georgia', serif; background-color: ${bgColor}; margin: 0; padding: 20px; color: ${style === 'midnight' ? '#EAE2ED' : '#2D1E1E'}; }
           .container { max-width: 600px; margin: 0 auto; background-color: ${containerBg}; border: 1px solid ${borderColor}; border-radius: 24px; overflow: hidden; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05); }
@@ -1042,11 +1072,11 @@ export default function App() {
       <body>
         <div class="container">
           <div class="header">
-            <h1 class="logo">Cippy Atelier</h1>
-            <p class="subtitle">Bespoke Fairytale RTW &bull; Paris &bull; Seoul &bull; KL</p>
+            <h1 class="logo">CIPPY</h1>
+            <p class="subtitle">Korean Romantic Wardrobe &bull; Seoul &bull; KL</p>
           </div>
           <div class="content">
-            <p class="greeting">Dearest ${capitalRecipientName} / 亲爱的仙女闺蜜，</p>
+            <p class="greeting">Hello ${capitalRecipientName},</p>
             <span class="featured-badge">New Arrival Alert / 新品群发速递</span>
             <h2 class="product-title">${cnName}</h2>
             <h3 class="product-subtitle">${name}</h3>
@@ -1081,7 +1111,7 @@ export default function App() {
             <a href="${siteUrl}?product=${product.id}" class="cta-btn" target="_blank">View Dress / 一键订购</a>
           </div>
           <div class="footer">
-            <p>&copy; 2026 Cippy Atelier. All rights reserved.</p>
+            <p>&copy; 2026 Cippy Malaysia. All rights reserved.</p>
             <p>Sent via Gmail Secure Relay for verified VIP subscribers.</p>
             <div class="footer-links">
               <a href="${siteUrl}">Boutique</a> | 
@@ -1597,7 +1627,7 @@ export default function App() {
   const [composerSubject, setComposerSubject] = useState('🌸 Cippy New Arrival Alert: {product_name} is live! 🌸');
   const [selectedTemplateStyle, setSelectedTemplateStyle] = useState<'rose' | 'coffee' | 'midnight'>('rose');
   const [composerMessageZH, setComposerMessageZH] = useState('亲爱的闺蜜，Cippy 严选甄选的成衣新品 {product_name} 正式发布啦！这次的新品融合了我们最具标志性的剪裁美学，无论是蕾丝花边、棉麻垂感，还是精美蝴蝶结，都能为您带来绝妙的温润质感。欢迎点击下方链接查看新品详情与一键下单。');
-  const [composerMessage, setComposerMessage] = useState('Dearest Fairytale Friend, Cippy’s boutique ready-to-wear masterpiece {product_name} has officially landed! This item features our signature loose fit silhouette, delicate romantic ribbons, and premium organic cotton-linen textures. Discover the style story and shop now via the link below.');
+  const [composerMessage, setComposerMessage] = useState('Hi there, Cippy’s new piece {product_name} has just landed! Curated for our Korean romantic wardrobe with thoughtful S–M proportions and soft feminine details. View sizing and shop via the link below.');
   const [selectedRecipientEmails, setSelectedRecipientEmails] = useState<string[]>(['christinechong235@gmail.com', 'pearly.yap@cippy.my', 'weini.lim@gmail.com']);
   const [customNewSubscriberEmail, setCustomNewSubscriberEmail] = useState('');
   const [isSendingGmail, setIsSendingGmail] = useState(false);
@@ -1617,8 +1647,16 @@ export default function App() {
   // Filter products by category and search query
   const filteredProducts = dbProducts.filter(p => {
     const matchesCategory = selectedCategory === 'all'
-      || (selectedCategory === 'wishlist' 
-        ? wishlist.some(w => w.id === p.id) 
+      || (selectedCategory === 'wishlist'
+        ? wishlist.some(w => w.id === p.id)
+        : selectedCategory === 'petite'
+        ? isPetiteProduct(p)
+        : selectedCategory === 'skirts'
+        ? isSkirtProduct(p)
+        : selectedCategory === 'seoul'
+        ? isSeoulProduct(p)
+        : selectedCategory === 'basics'
+        ? isBasicsProduct(p)
         : p.category === selectedCategory);
     const matchesSearch = productSearchQuery.trim() === '' || 
       p.name.toLowerCase().includes(productSearchQuery.toLowerCase()) ||
@@ -1646,6 +1684,17 @@ export default function App() {
     // ordered by created_at descending, so this is true chronological order.
     return products.findIndex(orig => orig.id === a.id) - products.findIndex(orig => orig.id === b.id);
   });
+
+  const collectionSeoKey = sortedProducts.map(p => p.id).join(',');
+  React.useEffect(() => {
+    setCollectionProducts(sortedProducts);
+    applySeo(getSeoData({
+      category: activeTab === 'rtw' && collectionOpen ? selectedCategory : null,
+      product: selectedProduct,
+      lang,
+    }), lang);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeTab, collectionOpen, selectedCategory, selectedProduct, lang, collectionSeoKey]);
 
   // Cart operations
   const handleAddProductToCart = (product: Product, size: 'S' | 'M') => {
@@ -1810,31 +1859,31 @@ export default function App() {
 
   return (
     <div 
-      className="cippy-editorial-shell min-h-screen w-full min-w-0 overflow-x-hidden text-zinc-800 font-sans flex flex-col items-center"
+      className="cippy-editorial-shell min-h-screen w-full min-w-0 overflow-x-hidden text-[#392A27] font-sans flex flex-col items-center"
       style={{ ...activeTheme.customProperties } as React.CSSProperties}
     >
-      {/* Pristine rounded card container matching high-end mockup design */}
-      <div id="nabi-studio-app-card" className="w-full min-w-0 max-w-[1600px] bg-white overflow-hidden flex flex-col min-h-screen">
+      {/* Pristine editorial canvas container */}
+      <div id="nabi-studio-app-card" className="w-full min-w-0 max-w-[1600px] bg-[#F7F3EC] overflow-hidden flex flex-col min-h-screen">
         
-        {/* Animated Announcement Ticker Row */}
-        <div className="cippy-editorial-utility w-full min-w-0 py-2 px-4 md:px-10 flex items-center justify-between gap-2 text-[11px] font-medium font-sans"
+        {/* Utility Ticker Row */}
+        <div className="cippy-editorial-utility w-full min-w-0 py-2 px-4 md:px-10 flex items-center justify-between gap-2 text-[11px] font-medium font-sans border-b"
           style={{
-            backgroundColor: '#F2ECEE',
-            color: '#44393D',
-            borderColor: '#E9E1E3'
+            backgroundColor: '#EFE8E1',
+            color: '#392A27',
+            borderColor: '#E7DDD6'
           }}
         >
           {/* Left Side: Language Switcher & Saves */}
           <div className="flex items-center gap-2 sm:gap-4 min-w-0">
             <div className="flex items-center gap-1.5">
               <Globe className="w-3.5 h-3.5 opacity-70" />
-              <div className="flex items-center bg-white/50 border border-current/10 rounded-full p-0.5 text-[9px] font-sans">
+              <div className="flex items-center bg-[#FFFDFB]/75 border border-[#E7DDD6] rounded-full p-0.5 text-[9px] font-sans">
                 <button
                   onClick={() => { if (lang !== 'zh') toggleLanguage(); }}
                   className={`px-2 py-0.5 rounded-full transition-all cursor-pointer font-bold ${
                     lang === 'zh'
-                      ? 'bg-white shadow-[0_1px_3px_rgba(0,0,0,0.06)] text-[#3F2B2B]'
-                      : 'text-current/60 hover:text-current'
+                      ? 'bg-[#FFFDFB] shadow-[0_1px_3px_rgba(57,42,39,0.08)] text-[#392A27]'
+                      : 'text-[#705F5B] hover:text-[#392A27]'
                   }`}
                 >
                   中文
@@ -1843,22 +1892,22 @@ export default function App() {
                   onClick={() => { if (lang !== 'en') toggleLanguage(); }}
                   className={`px-2 py-0.5 rounded-full transition-all cursor-pointer font-bold ${
                     lang === 'en'
-                      ? 'bg-white shadow-[0_1px_3px_rgba(0,0,0,0.06)] text-[#3F2B2B]'
-                      : 'text-current/60 hover:text-current'
+                      ? 'bg-[#FFFDFB] shadow-[0_1px_3px_rgba(57,42,39,0.08)] text-[#392A27]'
+                      : 'text-[#705F5B] hover:text-[#392A27]'
                   }`}
                 >
                   EN
                 </button>
               </div>
             </div>
-            <span className="hidden sm:inline text-zinc-300 font-light select-none">|</span>
+            <span className="hidden sm:inline text-[#D8CDC6] font-light select-none">|</span>
             <button
               onClick={() => {
                 navigateToCollection('wishlist');
               }}
-              className="hidden sm:flex items-center gap-1 hover:opacity-80 transition-opacity cursor-pointer font-semibold"
+              className="hidden sm:flex items-center gap-1 hover:opacity-80 transition-opacity cursor-pointer font-semibold text-[#392A27]"
             >
-              <Heart className={`w-3.5 h-3.5 text-rose-500 fill-rose-500`} />
+              <Heart className="w-3.5 h-3.5 text-[#C99FA5] fill-[#C99FA5]" />
               <span>{lang === 'zh' ? `我的收藏 (${wishlist.length})` : `Saves (${wishlist.length})`}</span>
             </button>
           </div>
@@ -1873,7 +1922,7 @@ export default function App() {
                 }}
                 className="flex items-center gap-1.5 hover:opacity-80 transition-opacity cursor-pointer font-bold"
               >
-                <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <div className="w-2 h-2 rounded-full bg-[#C99FA5]" />
                 <span>
                   {lang === 'zh' ? `会员: ${currentUser.email?.split('@')[0]} (${userProfile?.tier || 'Classic'} Tier - ${userProfile?.points || 0} pts)` : `Hi, ${currentUser.email?.split('@')[0]} (${userProfile?.tier || 'Classic'} Tier - ${userProfile?.points || 0} pts)`}
                 </span>
@@ -1895,7 +1944,7 @@ export default function App() {
         </div>
 
         {/* Main Header / Navigation */}
-        <header className={`cippy-editorial-header px-4 sm:px-6 md:px-10 py-2 bg-white border-b border-[#E9E1E3] ${lang === 'zh' ? 'cippy-editorial-header-zh' : ''}`}>
+        <header className={`cippy-editorial-header px-4 sm:px-6 md:px-10 py-2 bg-[#F7F3EC] border-b border-[#E7DDD6] ${lang === 'zh' ? 'cippy-editorial-header-zh' : ''}`}>
           {isYunseo ? (
             <div className="flex flex-col lg:flex-row items-center justify-between gap-3 sm:gap-4 min-w-0">
               {/* Left: ESTABLISHED 2026 */}
@@ -2043,7 +2092,7 @@ export default function App() {
                     navigateToCollection('all');
                   }}
                   className={`cippy-editorial-nav-link text-[11px] tracking-[0.2em] font-bold font-sans transition-all duration-300 cursor-pointer ${
-                    activeTab === 'rtw' && collectionOpen ? 'text-[#3F2B2B] border-b-2 border-[#3F2B2B] pb-1' : 'text-zinc-500 hover:text-[#3F2B2B] pb-1 border-b-2 border-transparent'
+                    activeTab === 'rtw' && collectionOpen ? 'text-[#392A27] border-b-2 border-[#392A27] pb-1' : 'text-[#705F5B] hover:text-[#392A27] pb-1 border-b-2 border-transparent'
                   }`}
                 >
                   {lang === 'zh' ? '成衣目录' : 'COLLECTION'}
@@ -2054,21 +2103,21 @@ export default function App() {
                     document.getElementById('nabi-studio-app-card')?.scrollIntoView({ behavior: 'smooth' });
                   }}
                   className={`cippy-editorial-nav-link text-[11px] tracking-[0.2em] font-bold font-sans transition-all duration-300 cursor-pointer ${
-                    activeTab === 'journal' ? 'text-[#3F2B2B] border-b-2 border-[#3F2B2B] pb-1' : 'text-zinc-500 hover:text-[#3F2B2B] pb-1 border-b-2 border-transparent'
+                    activeTab === 'journal' ? 'text-[#392A27] border-b-2 border-[#392A27] pb-1' : 'text-[#705F5B] hover:text-[#392A27] pb-1 border-b-2 border-transparent'
                   }`}
                 >
                   {lang === 'zh' ? '品牌故事' : 'OUR STORY'}
                 </button>
               </div>
 
-              {/* Center: CHAEWON Title Logo */}
+              {/* Center: Brand Logo */}
               <div className="order-1 lg:order-2 w-full lg:w-1/3 relative flex justify-center items-center">
                 <button
                   type="button"
                   aria-label="Menu"
                   aria-expanded={mobileNavOpen}
                   onClick={() => setMobileNavOpen((o) => !o)}
-                  className="lg:hidden absolute left-0 top-1/2 -translate-y-1/2 p-2 -ml-2 text-[#3F2B2B] cursor-pointer"
+                  className="lg:hidden absolute left-0 top-1/2 -translate-y-1/2 p-2 -ml-2 text-[#392A27] cursor-pointer"
                 >
                   {mobileNavOpen ? <X className="w-6 h-6" /> : (
                     <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
@@ -2078,32 +2127,31 @@ export default function App() {
                   type="button"
                   aria-label="Cart"
                   onClick={() => setIsCartOpen(true)}
-                  className={`lg:hidden absolute right-0 top-1/2 -translate-y-1/2 p-2 -mr-2 cursor-pointer ${isCartAnimating ? 'animate-cart-shake' : ''} text-[#3F2B2B]`}
+                  className={`lg:hidden absolute right-0 top-1/2 -translate-y-1/2 p-2 -mr-2 cursor-pointer ${isCartAnimating ? 'animate-cart-shake' : ''} text-[#392A27]`}
                 >
                   <ShoppingBag className="w-6 h-6" />
                   {totalCartCount > 0 && (
-                    <span className="absolute top-0 right-0 min-w-[16px] h-4 px-1 rounded-full bg-[#3F2B2B] text-white text-[9px] font-bold flex items-center justify-center">{totalCartCount}</span>
+                    <span className="absolute top-0 right-0 min-w-[16px] h-4 px-1 rounded-full bg-[#392A27] text-[#F7F3EC] text-[9px] font-bold flex items-center justify-center">{totalCartCount}</span>
                   )}
                 </button>
-                <button type="button" onClick={navigateHome} aria-label={lang === 'zh' ? '返回 Cippy 首页' : 'Cippy home'} className="cursor-pointer">
+                <button type="button" onClick={navigateHome} aria-label={lang === 'zh' ? '返回 Cippy 首页' : 'Cippy home'} className="cursor-pointer py-1">
                   <img
-                    src="https://pub-0c1693782698482098fa2ba7577d4409.r2.dev/logo/cippylogo.svg.PNG"
+                    src="/assets/brand/cippy-logo-cocoa.png"
                     alt="Cippy"
-                    className="h-16 sm:h-20 w-auto object-contain scale-[1.7] hover:opacity-85 transition-opacity duration-300 select-none"
-                    referrerPolicy="no-referrer"
+                    className="h-10 sm:h-12 w-auto object-contain hover:opacity-80 transition-opacity duration-300 select-none"
                   />
                 </button>
               </div>
 
               {/* Right navigation links: ARCHIVE, MEMBER, ALERTS, CART */}
-              <div onClick={() => setMobileNavOpen(false)} className={`order-3 lg:order-3 w-full lg:w-1/3 ${mobileNavOpen ? 'flex' : 'hidden'} lg:flex flex-col lg:flex-row lg:flex-wrap items-center justify-center lg:justify-end gap-x-4 gap-y-3 lg:gap-6 min-w-0`}>
+              <div onClick={() => setMobileNavOpen(false)} className={`order-3 lg:order-3 w-full lg:w-1/3 ${mobileNavOpen ? 'flex' : 'hidden'} lg:flex flex-col lg:flex-row lg:flex-nowrap items-center justify-center lg:justify-end gap-x-4 gap-y-3 lg:gap-5 min-w-0 whitespace-nowrap`}>
                 <button
                   onClick={() => {
                     setActiveTab('policies');
                     document.getElementById('nabi-studio-app-card')?.scrollIntoView({ behavior: 'smooth' });
                   }}
                   className={`cippy-editorial-nav-link text-[11px] tracking-[0.2em] font-bold font-sans transition-all duration-300 cursor-pointer ${
-                    activeTab === 'policies' ? 'text-[#3F2B2B] border-b-2 border-[#3F2B2B] pb-1' : 'text-zinc-500 hover:text-[#3F2B2B] pb-1 border-b-2 border-transparent'
+                    activeTab === 'policies' ? 'text-[#392A27] border-b-2 border-[#392A27] pb-1' : 'text-[#705F5B] hover:text-[#392A27] pb-1 border-b-2 border-transparent'
                   }`}
                 >
                   {lang === 'zh' ? '配送与退换' : 'DELIVERY & RETURNS'}
@@ -2115,7 +2163,7 @@ export default function App() {
                       document.getElementById('nabi-studio-app-card')?.scrollIntoView({ behavior: 'smooth' });
                     }}
                     className={`cippy-editorial-nav-link text-[11px] tracking-[0.2em] font-bold font-sans transition-all duration-300 cursor-pointer ${
-                      activeTab === 'alerts' ? 'text-[#3F2B2B] border-b-2 border-[#3F2B2B] pb-1' : 'text-zinc-500 hover:text-[#3F2B2B] pb-1 border-b-2 border-transparent'
+                      activeTab === 'alerts' ? 'text-[#392A27] border-b-2 border-[#392A27] pb-1' : 'text-[#705F5B] hover:text-[#392A27] pb-1 border-b-2 border-transparent'
                     }`}
                   >
                     {lang === 'zh' ? '推送群发' : 'ALERTS'}
@@ -2127,17 +2175,17 @@ export default function App() {
                     document.getElementById('nabi-studio-app-card')?.scrollIntoView({ behavior: 'smooth' });
                   }}
                   className={`cippy-editorial-nav-link text-[11px] tracking-[0.2em] font-bold font-sans transition-all duration-300 cursor-pointer ${
-                    activeTab === 'account' ? 'text-[#3F2B2B] border-b-2 border-[#3F2B2B] pb-1' : 'text-zinc-500 hover:text-[#3F2B2B] pb-1 border-b-2 border-transparent'
+                    activeTab === 'account' ? 'text-[#392A27] border-b-2 border-[#392A27] pb-1' : 'text-[#705F5B] hover:text-[#392A27] pb-1 border-b-2 border-transparent'
                   }`}
                 >
                   {lang === 'zh' ? '会员中心' : 'ACCOUNT'}
                 </button>
                 <button
                   onClick={() => setIsCartOpen(true)}
-                  className={`hidden lg:block text-[11px] tracking-[0.2em] font-bold font-sans transition-all duration-300 cursor-pointer uppercase ${
+                  className={`cippy-editorial-nav-link hidden lg:block text-[11px] tracking-[0.2em] font-bold font-sans transition-all duration-300 cursor-pointer uppercase pb-1 border-b-2 border-transparent ${
                     isCartAnimating
-                      ? 'animate-cart-shake text-[#3F2B2B]'
-                      : 'text-zinc-500 hover:text-[#3F2B2B]'
+                      ? 'animate-cart-shake text-[#392A27]'
+                      : 'text-[#705F5B] hover:text-[#392A27]'
                   }`}
                 >
                   {lang === 'zh' ? `购物袋 (${totalCartCount})` : `BAG (${totalCartCount})`}
@@ -2706,6 +2754,7 @@ export default function App() {
                 </div>
               ) : isChaewon ? (
                 <div className="cippy-editorial-home">
+                  {/* 3-Column Full 3:4 Faux-Real Lookbook Gallery (Uncropped, Taobao/Korean Boutique Feel) */}
                   <div className="cippy-editorial-gallery">
                     <div
                       ref={heroGalleryRef}
@@ -2713,27 +2762,32 @@ export default function App() {
                       aria-label={lang === 'zh' ? 'Cippy 首页穿搭图集' : 'Cippy outfit gallery'}
                       onScroll={(event) => {
                         const gallery = event.currentTarget;
-                        if (gallery.clientWidth) setHeroSlideIndex(Math.round(gallery.scrollLeft / gallery.clientWidth));
+                        if (gallery.clientWidth) setHeroSlideIndex(Math.round(gallery.scrollLeft / (gallery.clientWidth * 0.84)));
                       }}
                     >
-                      <img
-                        src={homeImage('hero.lookbookLeft', siteContent)}
-                        alt={lang === 'zh' ? 'Cippy 日常穿搭：咖啡店造型' : 'Cippy everyday look at a cafe'}
-                        className="cippy-editorial-hero-side"
-                        fetchPriority="high"
-                      />
-                      <img
-                        src={homeImage('hero.lookbookCenter', siteContent)}
-                        alt={lang === 'zh' ? 'Cippy 日常穿搭：上衣与短裙全身造型' : 'Cippy full outfit with top and skirt'}
-                        className="cippy-editorial-hero-main"
-                        loading="lazy"
-                      />
-                      <img
-                        src={homeImage('hero.lookbookRight', siteContent)}
-                        alt={lang === 'zh' ? 'Cippy 日常穿搭：上衣面料与剪裁细节' : 'Cippy outfit close-up showing fabric and fit'}
-                        className="cippy-editorial-hero-side"
-                        loading="lazy"
-                      />
+                      {([
+                        { key: 'hero.lookbookLeft', cat: 'tops' as CatalogCategory, num: '01', en: '01 · Tops', zh: '01 · 上装针织', alt: 'Cippy tops on wooden hangers' },
+                        { key: 'hero.lookbookCenter', cat: 'sets' as CatalogCategory, num: '02', en: '02 · Sets & Skirts', zh: '02 · 套装半裙', alt: 'Cippy lace top and plaid skirt flatlay' },
+                        { key: 'hero.lookbookRight', cat: 'bottoms' as CatalogCategory, num: '03', en: '03 · Bottoms', zh: '03 · 休闲下装', alt: 'Cippy wide-leg drawstring pants stack' },
+                      ]).map((card) => (
+                        <button
+                          key={card.key}
+                          type="button"
+                          onClick={() => {
+                            selectCollectionCategory(card.cat);
+                            document.getElementById('shop-wall')?.scrollIntoView({ behavior: 'smooth' });
+                          }}
+                          className="cippy-hero-card"
+                        >
+                          <div className="cippy-hero-card-media">
+                            <img src={homeImage(card.key, siteContent)} alt={card.alt} loading="eager" />
+                          </div>
+                          <div className="cippy-hero-card-caption">
+                            <span className="font-medium">{lang === 'zh' ? card.zh : card.en}</span>
+                            <ArrowRight className="w-3.5 h-3.5 text-[#9A7680] shrink-0" />
+                          </div>
+                        </button>
+                      ))}
                     </div>
                     <div className="cippy-editorial-gallery-dots" aria-label={lang === 'zh' ? '选择图集照片' : 'Select gallery photo'}>
                       {[0, 1, 2].map((index) => (
@@ -2742,41 +2796,371 @@ export default function App() {
                           type="button"
                           aria-label={lang === 'zh' ? `查看第 ${index + 1} 张照片` : `View photo ${index + 1}`}
                           aria-current={heroSlideIndex === index ? 'true' : undefined}
-                          onClick={() => heroGalleryRef.current?.scrollTo({ left: index * heroGalleryRef.current.clientWidth, behavior: 'smooth' })}
+                          onClick={() => heroGalleryRef.current?.scrollTo({ left: index * heroGalleryRef.current.clientWidth * 0.84, behavior: 'smooth' })}
                         />
                       ))}
                     </div>
                   </div>
-                  <div className="cippy-editorial-intro">
-                    <div className="min-w-0">
-                      <p className="cippy-editorial-kicker">CIPPY · KUALA LUMPUR</p>
-                      <h1>{lang === 'zh' ? '好好穿衣，慢慢生活。' : 'The Everyday Edit'}</h1>
-                      <p className="cippy-editorial-subtitle">{lang === 'zh' ? '适合小个子的日常穿搭，现货在马来西亚。' : 'Everyday dressing for petite frames, ready in Malaysia.'}</p>
-                    </div>
-                    <button type="button" onClick={() => document.getElementById('collection-preview')?.scrollIntoView({ behavior: 'smooth' })} className="cippy-editorial-link">{lang === 'zh' ? '浏览精选分类' : 'Explore the collection'} <ArrowRight className="h-4 w-4" /></button>
-                  </div>
-                  <section id="collection-preview" className="cippy-collection-preview">
-                    <div className="cippy-collection-preview-head">
+
+                  {/* Section 1: Vol. 01 / Vol. 02 Flatlay Collection Showcase */}
+                  <section className="cippy-vol-section" aria-label={lang === 'zh' ? 'Vol. 平铺合集' : 'Vol. Flatlay Editions'}>
+                    <div className="cippy-category-spotlight-head">
                       <div>
-                        <p className="cippy-editorial-kicker">CIPPY · READY TO WEAR</p>
-                        <h2>{lang === 'zh' ? '精选分类' : 'The Collection'}</h2>
+                        <p className="cippy-editorial-kicker">VOL. EDITIONS &middot; FLATLAY ARCHIVE</p>
+                        <h2>{lang === 'zh' ? 'Vol. 系列平铺合集' : 'Vol. 01 & Vol. 02'}</h2>
                       </div>
-                      <a href="/?collection=all" onClick={(event) => { if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); navigateToCollection('all'); }} className="cippy-editorial-link">{lang === 'zh' ? '查看全部' : 'Shop All'} <ArrowRight className="h-4 w-4" /></a>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          selectCollectionCategory('all');
+                          document.getElementById('shop-wall')?.scrollIntoView({ behavior: 'smooth' });
+                        }}
+                        className="cippy-editorial-link"
+                      >
+                        {lang === 'zh' ? `全部单品 (${dbProducts.length})` : `Shop all (${dbProducts.length})`} <ArrowRight className="h-4 w-4" />
+                      </button>
                     </div>
-                    <div className="cippy-collection-grid">
-                      {([
-                        { id: 'dresses', image: 'collection.dresses', zh: '连衣裙', en: 'Dresses' },
-                        { id: 'sets', image: 'collection.sets', zh: '套装', en: 'Sets' },
-                        { id: 'tops', image: 'collection.tops', zh: '上装', en: 'Tops' },
-                        { id: 'bottoms', image: 'collection.bottoms', zh: '下装', en: 'Bottoms' },
-                      ] as const).map((category) => (
-                        <a key={category.id} href={`/?collection=${category.id}`} className="cippy-collection-tile" onClick={(event) => { if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); navigateToCollection(category.id); }}>
-                          <img src={homeImage(category.image, siteContent)} alt="" loading="lazy" />
-                          <span>{lang === 'zh' ? category.zh : category.en}<ArrowRight className="h-4 w-4" /></span>
-                        </a>
+
+                    <div className="cippy-vol-grid">
+                      {[
+                        {
+                          id: 'vol-01',
+                          cat: 'all' as CatalogCategory,
+                          image: '/assets/brand/faux-real-exp5-floor.webp',
+                          imageAlt: 'Cippy Vol. 01 flatlay collection collage',
+                          badgeEn: 'VOL. 01 · LIVE NOW',
+                          badgeZh: 'VOL. 01 · 现货上新',
+                          script: 'Vol. 01',
+                          titleZh: '第一期平铺合集 · 现货全部',
+                          titleEn: 'Vol. 01 · Flatlay Collection',
+                          descEn: 'Ready stock in Malaysia · Tap to shop the full edition',
+                          descZh: '当期现货平铺合集 · 点击查看本期全部单品',
+                          ctaEn: 'Shop Vol. 01',
+                          ctaZh: '逛 Vol. 01',
+                        },
+                        {
+                          id: 'vol-02',
+                          cat: 'bottoms' as CatalogCategory,
+                          image: '/assets/brand/faux-real-exp7-stack.webp',
+                          imageAlt: 'Cippy Vol. 02 upcoming flatlay collection collage',
+                          badgeEn: 'VOL. 02 · NEXT DROP',
+                          badgeZh: 'VOL. 02 · 下期平铺',
+                          script: 'Vol. 02',
+                          titleZh: '第二期平铺合集 · 筹备中',
+                          titleEn: 'Vol. 02 · Next Flatlay Edit',
+                          descEn: 'New flatlay collage slot · Coming next from Seoul',
+                          descZh: '下期平铺合集预留位 · 敬请期待',
+                          ctaEn: 'Preview latest',
+                          ctaZh: '抢先看新品',
+                        },
+                      ].map((vol) => (
+                        <button
+                          key={vol.id}
+                          type="button"
+                          onClick={() => {
+                            selectCollectionCategory(vol.cat);
+                            document.getElementById('shop-wall')?.scrollIntoView({ behavior: 'smooth' });
+                          }}
+                          className="cippy-persona-card cippy-vol-card"
+                        >
+                          <div className="cippy-persona-media">
+                            <img src={vol.image} alt={vol.imageAlt} loading="lazy" />
+                          </div>
+                          <div className="cippy-persona-body">
+                            <div>
+                              <span className="cippy-persona-badge">{lang === 'zh' ? vol.badgeZh : vol.badgeEn}</span>
+                              <div className="cippy-persona-script cippy-script">{vol.script}</div>
+                              <div className="cippy-persona-title">{lang === 'zh' ? vol.titleZh : vol.titleEn}</div>
+                              <p className="cippy-persona-desc">{lang === 'zh' ? vol.descZh : vol.descEn}</p>
+                            </div>
+                            <div className="cippy-persona-cta">
+                              <span>{lang === 'zh' ? vol.ctaZh : vol.ctaEn}</span>
+                              <ArrowRight className="w-4 h-4" />
+                            </div>
+                          </div>
+                        </button>
                       ))}
                     </div>
                   </section>
+
+                  {/* Section 2: 2x2 Curated Edits (Afternoon Seoul / Daily Basics / Little Dress / Petite Edit) */}
+                  <section className="cippy-category-spotlight" aria-label={lang === 'zh' ? '风格专场' : 'Curated Edits'}>
+                    <div className="cippy-category-spotlight-head">
+                      <div>
+                        <p className="cippy-editorial-kicker">CURATED EDITS &middot; STYLE & FIT</p>
+                        <h2>{lang === 'zh' ? '风格与身形专场' : 'Curated by Style & Fit'}</h2>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          selectCollectionCategory('all');
+                          document.getElementById('shop-wall')?.scrollIntoView({ behavior: 'smooth' });
+                        }}
+                        className="cippy-editorial-link"
+                      >
+                        {lang === 'zh' ? '查看全部单品' : 'View all pieces'} <ArrowRight className="h-4 w-4" />
+                      </button>
+                    </div>
+
+                    <div className="cippy-persona-grid">
+                      {[
+                        {
+                          cat: 'seoul' as CatalogCategory,
+                          script: 'Afternoon Seoul',
+                          titleZh: '韩风日常 · Afternoon Seoul',
+                          titleEn: '韩风日常 · Korean Edit',
+                          descEn: 'Lace-collar knits, puff sleeves & effortless Seoul layering',
+                          descZh: '韩系蕾丝针织、泡泡袖上衣与日常温柔叠穿',
+                          ctaEn: 'Shop edit',
+                          ctaZh: '逛韩风日常',
+                          featured: false,
+                        },
+                        {
+                          cat: 'basics' as CatalogCategory,
+                          script: 'Daily Basics',
+                          titleZh: '显瘦百搭基础款',
+                          titleEn: '百搭基础 · Everyday Fit',
+                          descEn: 'Waist-fit baby tees, A-line skirts, shorts & wide-leg pants',
+                          descZh: '收腰 Baby Tee、纯色 A 字裙、抽绳短裤与垂感阔腿裤',
+                          ctaEn: 'Shop edit',
+                          ctaZh: '逛基础款',
+                          featured: false,
+                        },
+                        {
+                          cat: 'dresses' as CatalogCategory,
+                          script: 'Little Dress',
+                          titleZh: '约会 & 生日小礼服',
+                          titleEn: '约会礼服 · Little Dress',
+                          descEn: 'Floral lace, polka-dot cami & halter dresses for celebrations',
+                          descZh: '碎花蕾丝、波点吊带与挂脖小礼服，约会拍照刚刚好',
+                          ctaEn: 'Shop edit',
+                          ctaZh: '逛小礼服',
+                          featured: false,
+                        },
+                        {
+                          cat: 'petite' as CatalogCategory,
+                          script: 'Petite Edit',
+                          titleZh: '小个子精选 · 150–162cm',
+                          titleEn: '小个子精选 · Petite Edit',
+                          descEn: 'Proportions curated for 150–162cm S–M frames',
+                          descZh: '专为 150–162cm 挑选的衣长、裙长与腰线比例',
+                          ctaEn: 'Shop edit',
+                          ctaZh: '逛小个子精选',
+                          featured: true,
+                        },
+                      ].map((card) => (
+                        <button
+                          key={card.cat}
+                          type="button"
+                          onClick={() => {
+                            selectCollectionCategory(card.cat);
+                            document.getElementById('shop-wall')?.scrollIntoView({ behavior: 'smooth' });
+                          }}
+                          className={`cippy-persona-card cippy-edit-card ${card.featured ? 'is-featured' : ''}`}
+                        >
+                          <div>
+                            <div className="cippy-persona-script cippy-script">{card.script}</div>
+                            <div className="cippy-persona-title">{lang === 'zh' ? card.titleZh : card.titleEn}</div>
+                            <p className="cippy-persona-desc">{lang === 'zh' ? card.descZh : card.descEn}</p>
+                          </div>
+                          <div className="cippy-persona-cta">
+                            <span>{lang === 'zh' ? card.ctaZh : card.ctaEn}</span>
+                            <ArrowRight className="w-4 h-4" />
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  </section>
+
+                  {/* Minimal Editorial Header */}
+                  <div className="cippy-editorial-intro">
+                    <div className="min-w-0">
+                      <p className="cippy-editorial-kicker">CIPPY &middot; VOL. 01 &middot; KUALA LUMPUR</p>
+                      <h1>
+                        {lang === 'zh' ? (
+                          <>韩系日常衣橱</>
+                        ) : (
+                          <>
+                            <span className="cippy-script text-[1.25em] text-[#C99FA5] mr-2 align-baseline">The</span>
+                            Romantic Wardrobe
+                          </>
+                        )}
+                      </h1>
+                      <p className="cippy-editorial-subtitle">
+                        {lang === 'zh'
+                          ? '150–162cm 小个子友好比例 · 马来西亚现货直发'
+                          : 'Curated Korean pieces for petite S–M frames · Ready stock in Malaysia.'}
+                      </p>
+                    </div>
+                    <button type="button" onClick={() => document.getElementById('shop-wall')?.scrollIntoView({ behavior: 'smooth' })} className="cippy-editorial-link">
+                      {lang === 'zh' ? `浏览全部 (${dbProducts.length})` : `Shop all (${dbProducts.length})`} <ArrowRight className="h-4 w-4" />
+                    </button>
+                  </div>
+
+                  {/* Pure Category Filter Bar (All / Tops / Bottoms / Sets / Skirts / Dresses / Outerwear / Saves) */}
+                  <nav className="cippy-top-categories" aria-label={lang === 'zh' ? '商品品类筛选' : 'Shop by Category'}>
+                    <div className="cippy-top-categories-inner">
+                      {[
+                        { id: 'all', label: 'All Arrivals', cnLabel: '全部上新' },
+                        { id: 'tops', label: 'Tops', cnLabel: '上装' },
+                        { id: 'bottoms', label: 'Bottoms', cnLabel: '下装' },
+                        { id: 'sets', label: 'Sets', cnLabel: '套装' },
+                        { id: 'skirts', label: 'Skirts', cnLabel: '半身裙' },
+                        { id: 'dresses', label: 'Dresses', cnLabel: '连衣裙' },
+                        { id: 'outerwear', label: 'Outerwear', cnLabel: '开衫外套' },
+                        { id: 'wishlist', label: `Saves (${wishlist.length})`, cnLabel: `收藏 (${wishlist.length})` },
+                      ].map((cat) => (
+                        <button
+                          key={cat.id}
+                          type="button"
+                          aria-current={selectedCategory === cat.id ? 'true' : undefined}
+                          onClick={() => {
+                            selectCollectionCategory(cat.id as CatalogCategory);
+                            document.getElementById('shop-wall')?.scrollIntoView({ behavior: 'smooth' });
+                          }}
+                          className="cippy-top-cat-btn"
+                        >
+                          {lang === 'zh' ? cat.cnLabel : cat.label}
+                        </button>
+                      ))}
+                    </div>
+                  </nav>
+
+                  {/* Inline Taobao-Boutique Shop Wall (Direct Filter Header + Clean 4-Col Grid) */}
+                  <section id="shop-wall" className={`cippy-boutique-wall space-y-6 ${lang === 'zh' ? 'cippy-catalog-zh' : ''}`} aria-label={lang === 'zh' ? '全部商品' : 'Shop Wall'}>
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E7DDD6] pb-3.5">
+                      <div className="flex items-baseline gap-3">
+                        <h2 className="font-serif text-xl sm:text-2xl font-medium text-[#392A27]">
+                          {(() => {
+                            const names: Record<CatalogCategory, { en: string; zh: string }> = {
+                              all: { en: 'All Arrivals', zh: '全部上新' },
+                              petite: { en: 'Petite Edit', zh: '小个子精选' },
+                              seoul: { en: 'Afternoon Seoul', zh: '韩风日常 · Afternoon Seoul' },
+                              basics: { en: 'Daily Basics', zh: '显瘦百搭基础款' },
+                              tops: { en: 'Tops', zh: '上装' },
+                              bottoms: { en: 'Bottoms', zh: '下装' },
+                              sets: { en: 'Sets', zh: '套装' },
+                              skirts: { en: 'Skirts', zh: '半身裙' },
+                              dresses: { en: 'Little Dress', zh: '约会小礼服 · Dresses' },
+                              outerwear: { en: 'Outerwear', zh: '开衫外套' },
+                              wishlist: { en: 'Saved Items', zh: '我的收藏' },
+                            };
+                            return lang === 'zh' ? names[selectedCategory].zh : names[selectedCategory].en;
+                          })()}
+                        </h2>
+                        <span className="text-xs text-[#8A7773]">({sortedProducts.length})</span>
+                        {selectedCategory !== 'all' && (
+                          <button
+                            type="button"
+                            onClick={() => selectCollectionCategory('all')}
+                            className="text-[11px] text-[#9A7680] hover:text-[#392A27] underline underline-offset-2 cursor-pointer"
+                          >
+                            {lang === 'zh' ? '查看全部' : 'Reset'}
+                          </button>
+                        )}
+                      </div>
+
+                      <div className="flex items-center gap-3 w-full sm:w-auto">
+                        <div className="relative flex-1 lg:w-48">
+                          <Search className="w-3.5 h-3.5 text-[#9A7680] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                          <input
+                            type="text"
+                            placeholder={lang === 'zh' ? '搜索款式...' : 'Search...'}
+                            value={productSearchQuery}
+                            onChange={(e) => setProductSearchQuery(e.target.value)}
+                            className="w-full text-xs pl-8 pr-7 py-1.5 bg-[#FAF6F4] border border-[#E7DDD6] focus:border-[#392A27] outline-none text-[#392A27] placeholder-[#9B8984]"
+                          />
+                          {productSearchQuery && (
+                            <button type="button" onClick={() => setProductSearchQuery('')} className="absolute right-2 top-1/2 -translate-y-1/2 text-[#9B8984] hover:text-[#392A27] cursor-pointer">
+                              <X className="w-3.5 h-3.5" />
+                            </button>
+                          )}
+                        </div>
+                        <select
+                          value={sortBy}
+                          onChange={(e) => setSortBy(e.target.value as any)}
+                          className="text-xs bg-[#FAF6F4] border border-[#E7DDD6] py-1.5 px-2.5 outline-none cursor-pointer text-[#392A27]"
+                        >
+                          <option value="newest">{lang === 'zh' ? '最新' : 'Newest'}</option>
+                          <option value="price-asc">{lang === 'zh' ? '价格低→高' : 'Price ↑'}</option>
+                          <option value="price-desc">{lang === 'zh' ? '价格高→低' : 'Price ↓'}</option>
+                          <option value="best-sellers">{lang === 'zh' ? '热卖' : 'Popular'}</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    {sortedProducts.length === 0 ? (
+                      <div className="text-center py-14 text-xs text-[#8A7773]">
+                        {lang === 'zh' ? '当前筛选暂无商品。' : 'No matching pieces found.'}
+                      </div>
+                    ) : (
+                      <div className="cippy-arrivals-grid grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-7 sm:gap-x-5 lg:gap-x-6 lg:gap-y-10">
+                        {sortedProducts.map((prod) => (
+                          <ProductCard
+                            key={prod.id}
+                            product={prod}
+                            onAddProductToCart={handleAddProductToCart}
+                            onViewProduct={openProduct}
+                            activeTheme={activeTheme}
+                            activeArchetype={activeArchetype}
+                            lang={lang}
+                            isWishlisted={wishlist.some(w => w.id === prod.id)}
+                            onToggleWishlist={handleToggleWishlist}
+                          />
+                        ))}
+                      </div>
+                    )}
+                  </section>
+
+                  {/* Shop the Look — Taobao-style Visual Pairing Feature */}
+                  {dbProducts.length >= 2 && (
+                    <section className="cippy-lookbook-feature" aria-label={lang === 'zh' ? '穿搭同款直达' : 'Shop the Look'}>
+                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div className="lg:col-span-7 grid grid-cols-2 gap-3 sm:gap-4">
+                          <div className="aspect-[3/4] overflow-hidden bg-[#EDE4DC]">
+                            <img src="/assets/brand/faux-real-exp2-pov.webp" alt={lang === 'zh' ? '咖啡店俯拍穿搭' : 'Cafe POV outfit look'} className="w-full h-full object-cover" loading="lazy" />
+                          </div>
+                          <div className="aspect-[3/4] overflow-hidden bg-[#EDE4DC]">
+                            <img src="/assets/brand/faux-real-4-mirror.webp" alt={lang === 'zh' ? '对镜日常试穿' : 'Mirror try-on outfit'} className="w-full h-full object-cover" loading="lazy" />
+                          </div>
+                        </div>
+                        <div className="lg:col-span-5 space-y-5">
+                          <div>
+                            <p className="cippy-editorial-kicker">SHOP THE LOOK &middot; 上身实穿参考</p>
+                            <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[#392A27] mt-1">
+                              {lang === 'zh' ? '不用想怎么搭，直接照着穿' : 'Put-together looks, zero guesswork'}
+                            </h2>
+                            <p className="text-xs text-[#705F5B] mt-2 leading-relaxed">
+                              {lang === 'zh'
+                                ? '保留真实试穿比例与自然光线。点开单品即可看衣长、裙长和 S / M 实测尺寸。'
+                                : 'Honest everyday fit checks in natural light. Tap any piece below for exact measurements and S / M sizing.'}
+                            </p>
+                          </div>
+                          <div className="space-y-2.5">
+                            {dbProducts.slice(0, 3).map((item) => (
+                              <button
+                                key={item.id}
+                                type="button"
+                                onClick={() => openProduct(item)}
+                                className="w-full flex items-center justify-between gap-3 p-2.5 bg-[#FFFDFB] border border-[#E7DDD6] hover:border-[#392A27] transition-colors text-left cursor-pointer"
+                              >
+                                <div className="flex items-center gap-3 min-w-0">
+                                  {item.imageUrl && (
+                                    <img src={item.imageUrl} alt={lang === 'zh' ? item.cnName : item.name} className="w-12 h-16 object-cover bg-[#F3EDE6] shrink-0" referrerPolicy="no-referrer" />
+                                  )}
+                                  <div className="min-w-0">
+                                    <p className="text-xs font-medium text-[#392A27] truncate">{lang === 'zh' ? item.cnName : item.name}</p>
+                                    <p className="text-[11px] text-[#8A7773] mt-0.5">RM {item.price}</p>
+                                  </div>
+                                </div>
+                                <ArrowRight className="w-3.5 h-3.5 text-[#9A7680] shrink-0" />
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </section>
+                  )}
                 </div>
               ) : (
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch pt-2 pb-6">
@@ -2912,21 +3296,23 @@ export default function App() {
                     {/* Filter Tabs */}
                     <div className={`cippy-catalog-filters flex flex-wrap gap-1.5 flex-1 xl:flex-initial ${lang === 'zh' ? 'cippy-catalog-filters-zh' : ''}`}>
                       {[
-                        { id: 'all', label: 'All Garments', cnLabel: '全部成衣' },
-                        { id: 'wishlist', label: `Saves (${wishlist.length})`, cnLabel: '我的收藏' },
-                        { id: 'dresses', label: 'Dresses', cnLabel: '连衣裙' },
-                        { id: 'sets', label: 'Sets', cnLabel: '套装搭配' },
+                        { id: 'all', label: 'All Pieces', cnLabel: '全部商品' },
                         { id: 'tops', label: 'Tops', cnLabel: '上装' },
                         { id: 'bottoms', label: 'Bottoms', cnLabel: '下装' },
-                        { id: 'outerwear', label: 'Outerwear', cnLabel: '开衫外套' }
+                        { id: 'sets', label: 'Sets', cnLabel: '套装搭配' },
+                        { id: 'skirts', label: 'Skirts', cnLabel: '半身裙' },
+                        { id: 'dresses', label: 'Dresses', cnLabel: '连衣裙' },
+                        { id: 'outerwear', label: 'Outerwear', cnLabel: '开衫外套' },
+                        { id: 'petite', label: 'Petite Edit', cnLabel: '小个子精选' },
+                        { id: 'wishlist', label: `Saves (${wishlist.length})`, cnLabel: '我的收藏' },
                       ].map((cat) => (
                         <button
                           key={cat.id}
                           onClick={() => selectCollectionCategory(cat.id as CatalogCategory)}
                           className={`px-3.5 py-1.5 rounded-sm tracking-normal transition-all duration-200 cursor-pointer ${
                             selectedCategory === cat.id
-                              ? `bg-[#F4ECEE] text-[#6D4852] border border-[#E9DBDE]`
-                              : `text-zinc-500 hover:text-[#6D4852] hover:bg-[#FAF6F7] border border-transparent`
+                              ? `bg-[#EEDDE0] text-[#392A27] border border-[#DFC4C9]`
+                              : `text-[#705F5B] hover:text-[#392A27] hover:bg-[#F7F3EC] border border-transparent`
                           }`}
                         >
                           <span>{lang === 'zh' ? cat.cnLabel : cat.label}</span>
@@ -2964,12 +3350,12 @@ export default function App() {
                         placeholder={lang === 'zh' ? '搜索商品名称 / 拼音...' : 'Search ready-to-wear...'}
                         value={productSearchQuery}
                         onChange={(e) => setProductSearchQuery(e.target.value)}
-                        className="w-full text-xs pl-9 pr-8 py-2.5 bg-white border border-[#E8E0E2] hover:border-[#AF8C95] focus:border-[#6D4852] focus:ring-1 focus:ring-[#6D4852] outline-none rounded-md transition-all font-sans text-zinc-700 placeholder-zinc-400"
+                        className="w-full text-xs pl-9 pr-8 py-2.5 bg-[#FAF6F4] border border-[#E7DDD6] hover:border-[#C99FA5] focus:border-[#392A27] focus:ring-1 focus:ring-[#392A27] outline-none rounded-md transition-all font-sans text-[#392A27] placeholder-[#8A7773]"
                       />
                       {productSearchQuery && (
                         <button
                           onClick={() => setProductSearchQuery('')}
-                          className="absolute inset-y-0 right-2.5 flex items-center text-zinc-400 hover:text-zinc-600 cursor-pointer"
+                          className="absolute inset-y-0 right-2.5 flex items-center text-[#8A7773] hover:text-[#392A27] cursor-pointer"
                         >
                           <X className="w-4 h-4" />
                         </button>
@@ -2979,9 +3365,9 @@ export default function App() {
                 </div>
 
                 {filteredProducts.length === 0 ? (
-                  <div className="text-center py-20 bg-[#FFF0F2]/10 rounded-3xl border border-[#FBEBF0]/40">
-                    <ShoppingBag className="w-12 h-12 text-[#D89CA2] mx-auto" />
-                    <p className="text-zinc-500 font-medium font-serif text-sm mt-3">
+                  <div className="text-center py-20 bg-[#FAF6F4] rounded-2xl border border-[#E7DDD6]">
+                    <ShoppingBag className="w-12 h-12 text-[#C99FA5] mx-auto" />
+                    <p className="text-[#705F5B] font-medium font-serif text-sm mt-3">
                       {productSearchQuery 
                         ? (lang === 'zh' ? `找不到「${productSearchQuery}」的相关商品。` : `No products found for "${productSearchQuery}".`)
                         : selectedCategory === 'wishlist'
@@ -2992,7 +3378,7 @@ export default function App() {
                       {productSearchQuery && (
                         <button
                           onClick={() => setProductSearchQuery('')}
-                          className="text-xs text-[#B96A73] underline font-sans cursor-pointer hover:text-[#A85B64] font-semibold"
+                          className="text-xs text-[#9E6F76] underline font-sans cursor-pointer hover:text-[#392A27] font-semibold"
                         >
                           {lang === 'zh' ? '清空搜索' : 'Clear Search'}
                         </button>
@@ -3003,7 +3389,7 @@ export default function App() {
                             setSelectedCategory('all');
                             setProductSearchQuery('');
                           }}
-                          className="text-xs text-[#B96A73] underline font-sans cursor-pointer hover:text-[#A85B64] font-semibold"
+                          className="text-xs text-[#9E6F76] underline font-sans cursor-pointer hover:text-[#392A27] font-semibold"
                         >
                           {lang === 'zh' ? '返回浏览全部成衣' : 'View All Shelves · 返回浏览全部'}
                         </button>
@@ -3021,8 +3407,6 @@ export default function App() {
                         activeTheme={activeTheme}
                         activeArchetype={activeArchetype}
                         lang={lang}
-                        onToggleCompare={handleToggleCompare}
-                        isComparing={compareProducts.some(p => p.id === prod.id)}
                         isWishlisted={wishlist.some(w => w.id === prod.id)}
                         onToggleWishlist={handleToggleWishlist}
                       />
@@ -3037,12 +3421,12 @@ export default function App() {
           {/* The Journal Tab */}
           {activeTab === 'journal' && (
             <div className="cippy-editorial-story animate-fade-in">
-              <img src={homeImage('hero.lookbookLeft', siteContent)} alt={lang === 'zh' ? 'Cippy 日常穿搭' : 'Cippy everyday outfit'} className="cippy-editorial-story-image" />
+              <img src={homeImage('hero.lookbookLeft', siteContent)} alt={lang === 'zh' ? 'Cippy 韩系浪漫衣橱' : 'Cippy romantic wardrobe'} className="cippy-editorial-story-image" />
               <div className="cippy-editorial-story-copy">
-                <p className="cippy-editorial-kicker">CIPPY · KUALA LUMPUR</p>
-                <h2>{lang === 'zh' ? '穿得自在，就很好。' : 'Good clothes for ordinary days.'}</h2>
-                <p>{lang === 'zh' ? '我们挑选适合马来西亚日常的女装：上课、出门、喝咖啡，或只是想穿得舒服一点。' : 'We choose pieces for everyday life in Malaysia: class, coffee, a weekend out, or simply feeling comfortable in what you wear.'}</p>
-                <p>{lang === 'zh' ? '每件商品都列出价格、可选尺码与库存状态。拿不准尺寸时，先看实测数据，也可以直接问我们。' : 'Each product shows its price, available sizes and stock status. Check the measurements or ask us if you are unsure about fit.'}</p>
+                <p className="cippy-editorial-kicker">CIPPY &middot; KUALA LUMPUR &middot; ROMANTIC WARDROBE</p>
+                <h2>{lang === 'zh' ? '甜而不腻，穿得刚刚好。' : 'Romantic, a little sultry, effortless.'}</h2>
+                <p>{lang === 'zh' ? 'Cippy 是一个面向马来西亚女生的韩系浪漫衣橱——既有日常咖啡馆与约会可穿的蕾丝针织、收腰廓形，也有留给生日与重要夜晚的小礼服。' : 'Cippy is a Korean romantic wardrobe curated in Malaysia—balancing daily sweet-and-sultry staples with delicate little dresses for dates and celebrations.'}</p>
+                <p>{lang === 'zh' ? '通过「Petite Edit 小个子精选」，我们为 S–M 身形把关衣长、腰线与实测尺寸，让好比例不需要碰运气。' : 'With our Petite Edit, every S–M piece lists clear lengths, waistline notes and real garment measurements so fit never feels like guesswork.'}</p>
                 <button type="button" className="cippy-editorial-link" onClick={() => navigateToCollection('all')}>{lang === 'zh' ? '浏览 Collection' : 'Shop the collection'} <ArrowRight className="h-4 w-4" /></button>
               </div>
             </div>
@@ -3052,13 +3436,13 @@ export default function App() {
           {activeTab === 'policies' && (
             <div className="space-y-8 animate-fade-in max-w-5xl mx-auto px-4">
               <div className="text-center max-w-xl mx-auto space-y-2 mb-10">
-                <span className="text-xs font-mono tracking-[0.25em] text-[#D89CA2] uppercase block">
+                <span className="text-xs font-mono tracking-[0.25em] text-[#9E6F76] uppercase block">
                   Cippy Malaysia
                 </span>
-                <h2 className="text-2xl md:text-3xl font-serif text-zinc-800 tracking-tight">
+                <h2 className="text-2xl md:text-3xl font-serif text-[#392A27] tracking-tight">
                   {lang === 'zh' ? '政策与帮助中心' : 'Help & Policies Center'}
                 </h2>
-                <p className="text-xs text-zinc-400">
+                <p className="text-xs text-[#705F5B]">
                   {lang === 'zh'
                     ? '购物前请仔细阅读我们的政策。如有任何疑问，随时与我们联系。'
                     : 'Please read our policies carefully before purchasing. Feel free to contact us anytime.'}
@@ -3069,7 +3453,7 @@ export default function App() {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 
                 {/* Left Navigation Sidebar */}
-                <div className="lg:col-span-4 space-y-4 lg:sticky lg:top-24 bg-white/80 backdrop-blur-md p-5 rounded-2xl border border-[#FBEBF0] shadow-sm">
+                <div className="lg:col-span-4 space-y-4 lg:sticky lg:top-24 bg-[#FFFDFB] p-5 rounded-2xl border border-[#E7DDD6] shadow-xs">
                   <div>
                     <h4 className="text-[11px] font-sans font-bold text-zinc-400 uppercase tracking-widest px-3 mb-2">
                       {lang === 'zh' ? '分类导航' : 'Categories'}
@@ -3525,8 +3909,8 @@ export default function App() {
                         <ol className="list-decimal pl-4 text-zinc-500 space-y-1.5 leading-relaxed">
                           <li>
                             {lang === 'zh' 
-                              ? '打开您的电子邮箱，寻找来自 Cippy Fairytale Boutique 的双重激活验证邮件。' 
-                              : 'Open your mailbox and look for the verification email from Cippy Fairytale Boutique.'}
+                              ? '打开您的电子邮箱，寻找来自 Cippy Malaysia 的双重激活验证邮件。' 
+                              : 'Open your mailbox and look for the verification email from Cippy Malaysia.'}
                           </li>
                           <li>
                             {lang === 'zh' 
@@ -3535,8 +3919,8 @@ export default function App() {
                           </li>
                           <li>
                             {lang === 'zh' 
-                              ? '链接点击后您将被重定向回当前会员登录页面，您即可安全登录您的专属童话账户！' 
-                              : 'After clicking, you will be redirected back here where you can securely log in and access your fairytale workspace.'}
+                              ? '链接点击后您将被重定向回当前会员登录页面，您即可安全登录您的专属会员账户！' 
+                              : 'After clicking, you will be redirected back here where you can securely log in and access your member account.'}
                           </li>
                         </ol>
                       </div>
@@ -3868,28 +4252,28 @@ export default function App() {
                     <div className="bg-white border border-[#FBEBF0] rounded-3xl p-6 md:p-8 flex flex-col justify-between space-y-6 shadow-xs">
                       <div className="space-y-1">
                         <h4 className="font-serif text-lg font-bold text-zinc-800 flex items-center gap-2">
-                          <Award className="w-5 h-5 text-[#B96A73]" />
-                          {lang === 'zh' ? '尊贵会员卡 / Fairy Pass' : 'Exclusive Fairy Pass'}
+                          <Award className="w-5 h-5 text-[#C99FA5]" />
+                          {lang === 'zh' ? '尊贵会员卡 / Cippy VIP Pass' : 'Cippy Romantic VIP Pass'}
                         </h4>
                         <p className="text-xs text-zinc-400 font-sans">
-                          {lang === 'zh' ? 'Cippy 梦幻工作室定制会员凭证，彰显您独特的优雅品味。' : 'Your bespoke membership credentials issued by Cippy Atelier.'}
+                          {lang === 'zh' ? 'Cippy 马来西亚专属会员凭证，记录您的每一次上新礼遇。' : 'Your membership pass issued by Cippy Malaysia.'}
                         </p>
                       </div>
 
                       {/* 3D Glassmorphic Premium VIP Pass */}
-                      <div className="relative aspect-[1.586/1] w-full max-w-sm mx-auto bg-gradient-to-br from-[#2D1E1E] via-[#4A3232] to-[#1E1414] rounded-2xl p-5 text-white shadow-xl hover:shadow-2xl transition-all duration-500 hover:scale-[1.02] overflow-hidden group select-none">
+                      <div className="relative aspect-[1.586/1] w-full max-w-sm mx-auto bg-gradient-to-br from-[#2A1E1C] via-[#392A27] to-[#1D1412] rounded-2xl p-5 text-white shadow-xl hover:shadow-2xl transition-all duration-500 hover:scale-[1.02] overflow-hidden group select-none">
                         {/* Shimmer light effect overlay */}
                         <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out" />
                         
                         {/* Elegant background graphics */}
-                        <div className="absolute -top-12 -right-12 w-28 h-28 bg-[#B96A73]/20 rounded-full blur-xl" />
+                        <div className="absolute -top-12 -right-12 w-28 h-28 bg-[#C99FA5]/20 rounded-full blur-xl" />
                         <div className="absolute bottom-4 left-1/4 w-32 h-32 bg-amber-500/10 rounded-full blur-2xl" />
 
                         {/* Top Section of Card */}
                         <div className="flex justify-between items-start">
                           <div>
-                            <span className="font-serif text-sm tracking-widest font-bold text-[#E5D5D5]">CIPPY ATELIER</span>
-                            <span className="block text-[8px] font-mono tracking-widest text-[#B96A73]/80 uppercase mt-0.5">PARIS &bull; SEOUL &bull; KL</span>
+                            <span className="font-serif text-sm tracking-widest font-bold text-[#F7F3EC]">CIPPY</span>
+                            <span className="block text-[8px] font-mono tracking-widest text-[#C99FA5]/90 uppercase mt-0.5">SEOUL &bull; KUALA LUMPUR</span>
                           </div>
                           {/* Elegant virtual microchip design */}
                           <div className="w-8 h-6 bg-gradient-to-r from-amber-200 to-yellow-400 rounded-md border border-amber-300 opacity-85 flex items-center justify-center p-0.5 relative overflow-hidden">
@@ -4122,10 +4506,10 @@ export default function App() {
                         <div className="space-y-0.5">
                           <h4 className="font-serif text-lg font-bold text-zinc-800 flex items-center gap-2">
                             <Mail className="w-5 h-5 text-[#B96A73]" />
-                            {lang === 'zh' ? '仙女新品邮件速递中心 / Fairytale Gmail Alerts' : 'Fairytale Gmail Alert Hub'}
+                            {lang === 'zh' ? '上新邮件速递中心 / Arrival Alerts' : 'New Arrival Gmail Alerts'}
                           </h4>
                           <p className="text-xs text-zinc-400 font-sans">
-                            {lang === 'zh' ? '使用 Gmail 接口向 VIP 闺蜜发送和重发优雅定制的韩国款新品上市通知' : 'Connect your Gmail account to broadcast or resend boutique arrival notifications directly to subscribers.'}
+                            {lang === 'zh' ? '使用 Gmail 接口向订阅会员发送新品上市通知' : 'Connect your Gmail account to broadcast or resend new arrival notifications directly to subscribers.'}
                           </p>
                         </div>
                         <span className="text-[10px] font-mono font-bold bg-[#FFF0F2] text-[#B96A73] px-2.5 py-1 rounded-full uppercase">
@@ -4145,8 +4529,8 @@ export default function App() {
                           </div>
 
                           <div className="space-y-2">
-                            <h5 className="font-serif font-bold text-[#3F2B2B] text-sm">
-                              {lang === 'zh' ? '订购新品上市提醒邮件' : 'Subscribe to Fairytale Alerts'}
+                            <h5 className="font-serif font-bold text-[#392A27] text-sm">
+                              {lang === 'zh' ? '订阅新品上市提醒邮件' : 'Subscribe to New Arrival Alerts'}
                             </h5>
                             <p className="text-[11px] text-zinc-500 leading-relaxed font-sans">
                               {lang === 'zh' ? '开启后，每当 Cippy 上新全新高级剪裁成衣时，您的 Gmail 邮箱将会第一时间收到带有严选甄选手记和穿搭故事的精美 HTML 邮件！' : 'Be the absolute first to receive custom layout catalogs, story chapter cards, and purchase links whenever a new Cippy item lands.'}
@@ -4180,10 +4564,10 @@ export default function App() {
                           </div>
                         </div>
 
-                        <div className="text-[10px] text-[#D89CA2] bg-pink-50/20 border border-pink-100/40 p-3 rounded-xl italic font-serif">
+                        <div className="text-[10px] text-[#9A7680] bg-[#FAF5F3] border border-[#EEDDE0] p-3 rounded-xl italic font-serif">
                           {lang === 'zh' 
-                            ? '“每件衣服都是一封写给明日晴空的信。” —— Cippy Atelier' 
-                            : '"Every garment is a handwritten letter to a beautiful tomorrow."'}
+                            ? '“Romantic, a little sultry, effortlessly put-together.” —— Cippy KL' 
+                            : '"Romantic, a little sultry, effortlessly put-together." — Cippy KL'}
                         </div>
                       </div>
 
@@ -4940,15 +5324,15 @@ export default function App() {
                 <div className="space-y-1.5 max-w-2xl">
                   <div className="inline-flex items-center gap-1.5 bg-[#FFF0F2] text-[#B96A73] px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-widest">
                     <Sparkles className="w-3 h-3 text-[#B96A73]" />
-                    {lang === 'zh' ? '仙女专属 · 邮件群发与一键重发中心' : 'Fairytale Alert & Resend System'}
+                    {lang === 'zh' ? '会员专属 · 邮件群发与一键重发中心' : 'Cippy Alert & Resend System'}
                   </div>
                   <h3 className="font-serif text-2xl font-bold text-zinc-800">
-                    {lang === 'zh' ? 'Cippy 仙女新品群发与重发中心' : 'Cippy Alerts & Resend Center'}
+                    {lang === 'zh' ? 'Cippy 新品群发与重发中心' : 'Cippy Alerts & Resend Center'}
                   </h3>
                   <p className="text-xs text-zinc-500 font-sans leading-relaxed">
                     {lang === 'zh' 
-                      ? '通过 Google Workspace Gmail API 极速将带有严选甄选图、故事章节、穿搭细节和一键购买链接的精美 HTML 新品速递广播给您的小红书/大马 VIP 闺蜜。'
-                      : 'Connect your Gmail secure credentials to broadcast, customize, or instantly resend bespoke apparel-launch HTML catalogs directly to active VIP dreamers.'}
+                      ? '通过 Google Workspace Gmail API 将带有新品图、尺码说明、穿搭手记和购买链接的 HTML 新品速递发送给订阅会员。'
+                      : 'Connect your Gmail secure credentials to broadcast, customize, or instantly resend new arrival HTML catalogs directly to subscribers.'}
                   </p>
                 </div>
 
@@ -4997,7 +5381,7 @@ export default function App() {
                   <div className="flex items-center gap-2 border-b pb-3 border-zinc-100">
                     <Mail className="w-4 h-4 text-[#B96A73]" />
                     <h4 className="font-serif text-sm font-bold text-zinc-800">
-                      {lang === 'zh' ? '新品推广策划器 / Campaign Composer' : 'Fairytale Campaign Composer'}
+                      {lang === 'zh' ? '新品推广策划器 / Campaign Composer' : 'Arrival Campaign Composer'}
                     </h4>
                   </div>
 
@@ -5268,14 +5652,14 @@ export default function App() {
                       }}
                     >
                       {/* Live Tiny Header */}
-                      <div className="p-3 border-b text-center" style={{ borderColor: alertTemplate === 'midnight' ? '#2B2433' : '#FBEBF0', background: alertTemplate === 'midnight' ? '#201A24' : '#FFF5F7' }}>
-                        <span className="font-bold tracking-widest block uppercase text-[10px] text-zinc-800" style={{ color: alertTemplate === 'midnight' ? '#FAF5FF' : '#3F2B2B' }}>Cippy Atelier</span>
-                        <span className="text-[7px] font-mono opacity-60">Bespoke Fairytale RTW &bull; KL</span>
+                      <div className="p-3 border-b text-center" style={{ borderColor: alertTemplate === 'midnight' ? '#2B2433' : '#E7DDD6', background: alertTemplate === 'midnight' ? '#201A24' : '#F7F3EC' }}>
+                        <span className="font-bold tracking-widest block uppercase text-[10px] text-zinc-800" style={{ color: alertTemplate === 'midnight' ? '#FAF5FF' : '#392A27' }}>CIPPY</span>
+                        <span className="text-[7px] font-mono opacity-60">Korean Romantic Wardrobe &bull; KL</span>
                       </div>
 
                       {/* Content sandbox view */}
                       <div className="p-4 space-y-3 text-center">
-                        <p className="italic opacity-80">{lang === 'zh' ? '亲爱的仙女闺蜜，' : 'Dearest Fairytale Friend,'}</p>
+                        <p className="italic opacity-80">{lang === 'zh' ? '你好，欢迎来到新一期衣橱，' : 'Hello from Cippy,'}</p>
                         <span className="inline-block px-2 py-0.5 rounded-full text-[7px] font-mono font-bold" style={{ backgroundColor: alertTemplate === 'midnight' ? '#2F202F' : '#FFF0F2', color: alertTemplate === 'midnight' ? '#E39CA5' : '#B96A73' }}>
                           New Arrival Alert
                         </span>
@@ -5446,8 +5830,8 @@ export default function App() {
           </div>
         </section>
 
-        {/* Elegant footer inside card */}
-        <footer className="bg-white border-t border-[#E8E0E2] py-10 px-4 md:px-10 text-xs text-zinc-400">
+        {/* Editorial footer */}
+        <footer className="bg-[#F7F3EC] border-t border-[#E7DDD6] py-10 px-4 md:px-10 text-xs text-[#705F5B]">
           {isYunseo ? (
             <div className="flex flex-col md:flex-row items-center justify-between gap-4 font-sans text-[11px] font-bold text-zinc-400">
               {/* Left: copyright */}
@@ -5487,29 +5871,29 @@ export default function App() {
               </div>
             </div>
           ) : isChaewon ? (
-            <div className="flex flex-col md:flex-row items-center justify-between gap-4 font-sans text-[11px] font-bold text-zinc-400">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-4 font-sans text-[11px] font-bold text-[#705F5B]">
               <div className="md:w-1/3 text-center md:text-left tracking-wider uppercase">
-                &copy; 2026 CIPPY ATELIER. ALL RIGHTS RESERVED.
+                &copy; 2026 CIPPY MALAYSIA. ALL RIGHTS RESERVED.
               </div>
-              <div className="md:w-1/3 flex flex-wrap justify-center gap-x-6 gap-y-2 tracking-widest text-zinc-500">
-                <a href="https://wa.me/601120861073" target="_blank" rel="noreferrer" className="hover:text-[#3F2B2B] transition-colors">
+              <div className="md:w-1/3 flex flex-wrap justify-center gap-x-6 gap-y-2 tracking-widest text-[#705F5B]">
+                <a href="https://wa.me/601120861073" target="_blank" rel="noreferrer" className="hover:text-[#392A27] transition-colors">
                   {lang === 'zh' ? '客服 WHATSAPP' : 'WHATSAPP SUPPORT'}
                 </a>
-                <a href="https://www.instagram.com/cippy.kl/" target="_blank" rel="noreferrer" className="hover:text-[#3F2B2B] transition-colors">
+                <a href="https://www.instagram.com/cippy.kl/" target="_blank" rel="noreferrer" className="hover:text-[#392A27] transition-colors">
                   INSTAGRAM
                 </a>
-                <a href="mailto:cippy.kl@gmail.com" className="hover:text-[#3F2B2B] transition-colors">
+                <a href="mailto:cippy.kl@gmail.com" className="hover:text-[#392A27] transition-colors">
                   {lang === 'zh' ? '邮箱' : 'EMAIL'}
                 </a>
                 <button
                   onClick={() => { setActiveTab('policies'); document.getElementById('nabi-studio-app-card')?.scrollIntoView({ behavior: 'smooth' }); }}
-                  className="hover:text-[#3F2B2B] transition-colors cursor-pointer tracking-widest"
+                  className="hover:text-[#392A27] transition-colors cursor-pointer tracking-widest"
                 >
                   {lang === 'zh' ? '政策与常见问题' : 'POLICIES & FAQ'}
                 </button>
               </div>
-              <div className="md:w-1/3 text-center md:text-right tracking-wider text-zinc-500 uppercase">
-                {lang === 'zh' ? '吉隆坡精选 · 为马来西亚日常而选' : 'CURATED IN KL · FOR MALAYSIAN DAYS'}
+              <div className="md:w-1/3 text-center md:text-right tracking-wider text-[#705F5B] uppercase">
+                {lang === 'zh' ? '吉隆坡 · 韩系浪漫衣橱 & 小个子精选' : 'KUALA LUMPUR · ROMANTIC WARDROBE & PETITE EDIT'}
               </div>
             </div>
           ) : (
@@ -5581,6 +5965,8 @@ export default function App() {
           isWishlisted={wishlist.some((w: any) => w.id === selectedProduct.id)}
           onAddProductToCart={handleAddProductToCart}
           onToggleWishlist={handleToggleWishlist}
+          allProducts={dbProducts}
+          onSelectProduct={openProduct}
         />
       )}
 
@@ -5652,12 +6038,12 @@ export default function App() {
                 </div>
                 <div>
                   <h3 className="text-base sm:text-lg font-serif font-bold text-zinc-800 leading-tight">
-                    {lang === 'zh' ? '仙女衣橱 · 细节横向对比' : 'Fairytale Atelier Comparison Spec'}
+                    {lang === 'zh' ? 'Cippy 衣橱 · 细节横向对比' : 'Cippy Garment Comparison'}
                   </h3>
                   <p className="text-[11px] text-zinc-400 font-sans mt-0.5">
                     {lang === 'zh' 
-                      ? '横向对比面料、透光、弹力、版型与洗涤建议，挑选最适合您的那一束微光' 
-                      : 'Compare materials, stretch, transparency, and care to find your fairytale fit.'}
+                      ? '横向对比面料、透光、弹力、版型与洗涤建议，挑选最合身的一件' 
+                      : 'Compare fabric, stretch, transparency, and care side by side.'}
                   </p>
                 </div>
               </div>

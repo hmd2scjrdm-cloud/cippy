@@ -21,6 +21,8 @@ interface ProductDetailModalProps {
   lang: 'en' | 'zh';
   isWishlisted: boolean;
   onToggleWishlist: (product: Product) => void;
+  allProducts?: Product[];
+  onSelectProduct?: (product: Product) => void;
 }
 
 // Body range our S–M / Freesize pieces are cut for (kg / cm). Above it the Sizing Fairy won't recommend a size.
@@ -79,7 +81,9 @@ export default function ProductDetailModal({
   onAddProductToCart,
   lang,
   isWishlisted,
-  onToggleWishlist
+  onToggleWishlist,
+  allProducts = [],
+  onSelectProduct,
 }: ProductDetailModalProps) {
   const siteConfig = useSiteConfig();
   const tx = (en: string, zh: string) => (lang === 'zh' ? zh : en);
@@ -106,8 +110,9 @@ export default function ProductDetailModal({
   ] as const;
   const populatedMeasurements = sizeMeasurements.filter(([key]) => sizeGuide.some(row => row[key] != null));
 
-  // Opening another product: a lone (or placeholder) colour is picked automatically, several colours start unselected
+  // Opening another product: reset active photo index and auto-pick lone colour
   React.useEffect(() => {
+    setActiveImageIndex(0);
     setSelectedColor(autoSelectedColor(colorOptions));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [product.id]);
@@ -236,35 +241,35 @@ export default function ProductDetailModal({
       <div className="absolute inset-0" onClick={onClose} />
 
       {/* Main Container */}
-      <div className="relative w-full max-w-4xl bg-[#FFFDFC] rounded-[24px] shadow-2xl border border-pink-100 overflow-hidden flex flex-col md:flex-row z-10 animate-fade-in max-h-[92vh] md:max-h-[85vh]">
+      <div className="relative w-full max-w-4xl bg-[#FFFDFB] rounded-[24px] shadow-2xl border border-[#E7DDD6] overflow-hidden flex flex-col md:flex-row z-10 animate-fade-in max-h-[92vh] md:max-h-[85vh]">
         
         {/* Close Button */}
         <button
           onClick={onClose}
           aria-label={tx('Close product details', '关闭商品详情')}
-          className="absolute top-4 right-4 z-20 p-2 rounded-full bg-white/85 hover:bg-white border border-pink-100 text-zinc-500 hover:text-zinc-800 transition-colors shadow-xs"
+          className="absolute top-4 right-4 z-20 p-2 rounded-full bg-[#FFFDFB]/90 hover:bg-[#FFFDFB] border border-[#E7DDD6] text-[#705F5B] hover:text-[#392A27] transition-colors shadow-xs"
         >
           <X className="w-5 h-5" />
         </button>
 
         {/* Left Side: Images Gallery */}
-        <div className="w-full md:w-1/2 bg-[#FFF9FA]/40 p-4 sm:p-6 flex flex-col justify-between border-r border-pink-50 max-h-[45vh] md:max-h-full overflow-y-auto">
+        <div className="w-full md:w-1/2 bg-[#FAF6F4] p-4 sm:p-6 flex flex-col justify-between border-r border-[#E7DDD6] max-h-[45vh] md:max-h-full overflow-y-auto">
           <div className="space-y-4">
             {/* Primary Image Viewer */}
-            <div className="aspect-[3/4] w-full rounded-2xl overflow-hidden bg-gradient-to-b from-pink-50/20 to-pink-100/30 border border-pink-100/40 relative flex items-center justify-center">
+            <div className="aspect-[3/4] w-full rounded-2xl overflow-hidden bg-[#F7F3EC] border border-[#E7DDD6] relative flex items-center justify-center">
               {allImages.length > 0 ? (
                 <img loading="lazy" decoding="async"
                   src={allImages[activeImageIndex]}
-                  alt={product.name}
+                  alt={lang === 'zh' ? `${product.cnName} - Cippy 马来西亚韩系女装` : `${product.name} - Cippy Malaysia`}
                   className="w-full h-full object-cover animate-fade-in"
                   referrerPolicy="no-referrer"
                 />
               ) : (
-                <div className="text-4xl text-pink-300">🎀</div>
+                <div className="text-4xl text-[#C99FA5]">🎀</div>
               )}
               
               {product.series && (
-                <span className="absolute top-4 left-4 bg-white/85 backdrop-blur-xs px-2.5 py-1 rounded-full text-[9px] font-mono tracking-widest text-[#B96A73] uppercase font-bold border border-pink-100">
+                <span className="absolute top-4 left-4 bg-[#FFFDFB]/90 backdrop-blur-xs px-2.5 py-1 rounded-full text-[9px] font-mono tracking-widest text-[#9E6F76] uppercase font-bold border border-[#E7DDD6]">
                   {product.series}
                 </span>
               )}
@@ -278,7 +283,7 @@ export default function ProductDetailModal({
                     key={idx}
                     onClick={() => setActiveImageIndex(idx)}
                     className={`w-14 h-18 rounded-lg overflow-hidden border-2 shrink-0 transition-all ${
-                      activeImageIndex === idx ? 'border-[#B96A73] scale-95' : 'border-transparent opacity-70 hover:opacity-100'
+                      activeImageIndex === idx ? 'border-[#392A27] scale-95' : 'border-transparent opacity-70 hover:opacity-100'
                     }`}
                   >
                     <img src={img} alt={`${tx(product.name, product.cnName)} ${idx + 1}`} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
@@ -290,10 +295,10 @@ export default function ProductDetailModal({
 
           {/* Styling note: only when this product has its own (set in the admin) */}
           {product.stylingNote && (
-            <div className="hidden md:flex items-start gap-2.5 bg-[#FFF0F2]/40 rounded-xl p-3 border border-pink-100/30 text-[10px] text-zinc-500 leading-relaxed mt-4">
-              <Sparkles className="w-4 h-4 text-[#B96A73] shrink-0" />
+            <div className="hidden md:flex items-start gap-2.5 bg-[#FFFDFB] rounded-xl p-3 border border-[#E7DDD6] text-[10px] text-[#705F5B] leading-relaxed mt-4">
+              <Sparkles className="w-4 h-4 text-[#C99FA5] shrink-0" />
               <div>
-                <strong>{tx("Styling note:", "穿搭建议：")}</strong>
+                <strong className="text-[#392A27]">{tx("Styling note:", "穿搭建议：")}</strong>
                 {" "}{product.stylingNote}
               </div>
             </div>
@@ -304,42 +309,42 @@ export default function ProductDetailModal({
         <div className="w-full md:w-1/2 p-6 sm:p-8 flex flex-col justify-between overflow-y-auto max-h-[47vh] md:max-h-full space-y-6">
           <div className="space-y-5">
             {/* Title Block */}
-            <div className="space-y-1.5 border-b border-pink-100/50 pb-4">
+            <div className="space-y-1.5 border-b border-[#E7DDD6] pb-4">
               <div className="flex items-center justify-between gap-2 pr-11">
-                <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#B96A73]">
+                <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#9E6F76]">
                   {getPriceTier(product.price).emoji} {lang === 'zh' ? getPriceTier(product.price).zh : getPriceTier(product.price).en}
                 </span>
-                <span className="font-mono text-xs text-zinc-400">
+                <span className="font-mono text-xs text-[#705F5B] font-semibold">
                   RM {product.price}.00
                 </span>
               </div>
-              <h1 className="text-xl sm:text-2xl font-serif font-bold text-zinc-800 leading-snug tracking-tight">
+              <h1 className="text-lg sm:text-2xl font-serif font-bold text-[#392A27] leading-snug tracking-tight">
                 {tx(product.name, product.cnName)}
               </h1>
-              <span className="font-serif text-xs font-semibold text-[#B96A73] block">{product.series || 'Cippy'}</span>
+              <span className="font-serif text-xs font-semibold text-[#9E6F76] block">{product.series || 'Cippy'}</span>
               {tx(product.description, product.cnDescription) && (
-                <p className="pt-2 text-xs leading-relaxed text-zinc-600">
+                <p className="pt-2 text-xs leading-relaxed text-[#705F5B]">
                   {tx(product.description, product.cnDescription)}
                 </p>
               )}
             </div>
 
-            {/* Design Chronicles (Fairytale Story) — only when there's real copy, an empty
+            {/* Style Note — only when there's real copy, an empty
                 block with quote marks and nothing between them reads as broken, not minimal */}
             {/\p{L}|\p{N}/u.test(tx(product.story, product.cnStory) || '') && (
-              <div className="bg-[#FFF9FB] p-4 rounded-xl border border-pink-100/40 space-y-2">
-                <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#B96A73] font-bold">
+              <div className="bg-[#FAF6F4] p-4 rounded-xl border border-[#EEDDE0] space-y-2">
+                <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#9A7680] font-bold">
                   <BookOpen className="w-3.5 h-3.5" />
-                  <span>{tx("Style Chronicles", "故事编织")}</span>
+                  <span>{tx("Style Note", "穿搭手记")}</span>
                 </div>
-                <p className="text-xs text-zinc-600 font-serif italic leading-relaxed text-justify">
+                <p className="text-xs text-[#5E4D4A] font-serif italic leading-relaxed text-justify">
                   "{tx(product.story, product.cnStory)}"
                 </p>
               </div>
             )}
 
             {/* Specification Checklist */}
-            <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-[11px] text-zinc-600 font-sans border-b border-pink-100/30 pb-4">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-[11px] text-[#705F5B] font-sans border-b border-[#E7DDD6] pb-4">
               {/* Only specs that were actually filled in are shown — nothing is guessed. */}
               {product.fabric && (
                 <div>
@@ -388,27 +393,27 @@ export default function ProductDetailModal({
                 </div>
               )}
             </div>
-            <p className="text-[11px] text-zinc-500 -mt-2">
+            <p className="text-[11px] text-[#705F5B] -mt-2 pr-10">
               {tx('Questions about fabric, lining or measurements?', '想了解面料、内衬或尺寸？')}{' '}
-              <a href="https://wa.me/601120861073" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#B96A73] underline underline-offset-2">
+              <a href="https://wa.me/601120861073" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#9E6F76] underline underline-offset-2 hover:text-[#392A27]">
                 {tx('Ask us on WhatsApp', '欢迎 WhatsApp 咨询')}
               </a>
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-zinc-600">
-              <div className="flex items-start gap-2 rounded-lg border border-pink-100 bg-white p-3">
-                <Truck className="mt-0.5 h-4 w-4 shrink-0 text-[#B96A73]" />
-                <span>{tx(`Ready stock dispatches in 1-3 working days. West MY RM${siteConfig.shippingWest}, East MY RM${siteConfig.shippingEast}; free shipping from RM${siteConfig.freeShippingMin}.`, `现货付款后 1–3 个工作日发货。西马 RM${siteConfig.shippingWest}、东马 RM${siteConfig.shippingEast}；满 RM${siteConfig.freeShippingMin} 全马免邮。`)}</span>
+            <div className="text-[11px] text-[#705F5B] bg-[#FAF6F4] border border-[#E7DDD6] px-3.5 py-2.5 space-y-1">
+              <div className="flex items-start gap-2">
+                <Truck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#9A7680]" />
+                <span>{tx(`Ready stock ships in 1–3 working days · West MY RM${siteConfig.shippingWest} / East MY RM${siteConfig.shippingEast} (Free over RM${siteConfig.freeShippingMin})`, `现货 1–3 个工作日发货 · 西马 RM${siteConfig.shippingWest} / 东马 RM${siteConfig.shippingEast}（满 RM${siteConfig.freeShippingMin} 免邮）`)}</span>
               </div>
-              <div className="flex items-start gap-2 rounded-lg border border-pink-100 bg-white p-3">
-                <RefreshCw className="mt-0.5 h-4 w-4 shrink-0 text-[#B96A73]" />
-                <span>{tx('Check measurements before ordering. Return or exchange requests must be made within 24 hours of delivery and require an unboxing video.', '下单前请核对尺寸。退换申请须在收货后 24 小时内提出，并提供完整开箱视频。')}</span>
+              <div className="flex items-start gap-2">
+                <RefreshCw className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#9A7680]" />
+                <span>{tx('24h return/exchange window after delivery with unboxing video.', '收货后 24 小时内凭完整开箱视频可申请售后。')}</span>
               </div>
             </div>
 
-            <details className="rounded-xl border border-pink-100 bg-white px-4 py-3 text-[11px] text-zinc-600">
-              <summary className="cursor-pointer font-semibold text-zinc-800">
-                {tx('Full product and fit notes', '完整商品与版型资料')}
+            <details className="border-t border-b border-[#E7DDD6] py-2.5 text-[11px] text-[#5E4D4A]">
+              <summary className="cursor-pointer font-semibold text-[#392A27]">
+                {tx('Full product and fit notes', '完整商品与实测尺寸表')}
               </summary>
               <ul className="mt-3 list-disc space-y-1.5 pl-4 leading-relaxed">
                 {(lang === 'zh' ? product.cnDetails : product.details).map((detail, index) => <li key={index}>{detail}</li>)}
@@ -421,80 +426,92 @@ export default function ProductDetailModal({
                 <div className="mt-3 overflow-x-auto">
                   <table className="min-w-full border-collapse text-center text-[10px]">
                     <thead><tr>
-                      <th className="border border-pink-100 px-2 py-1">{tx('Size', '尺码')}</th>
-                      {populatedMeasurements.map(([key, label]) => <th key={key} className="border border-pink-100 px-2 py-1 whitespace-nowrap">{label} (cm)</th>)}
+                      <th className="border border-[#E7DDD6] px-2 py-1">{tx('Size', '尺码')}</th>
+                      {populatedMeasurements.map(([key, label]) => <th key={key} className="border border-[#E7DDD6] px-2 py-1 whitespace-nowrap">{label} (cm)</th>)}
                     </tr></thead>
                     <tbody>{sizeGuide.map(row => <tr key={row.size}>
-                      <th className="border border-pink-100 px-2 py-1">{sizeLabel(row.size, lang)}</th>
-                      {populatedMeasurements.map(([key]) => <td key={key} className="border border-pink-100 px-2 py-1">{row[key] ?? '—'}</td>)}
+                      <th className="border border-[#E7DDD6] px-2 py-1">{sizeLabel(row.size, lang)}</th>
+                      {populatedMeasurements.map(([key]) => <td key={key} className="border border-[#E7DDD6] px-2 py-1">{row[key] ?? '—'}</td>)}
                     </tr>)}</tbody>
                   </table>
                   <p className="mt-2 text-zinc-400">{tx('Manual measurement; allow a 1–3cm difference.', '手工测量，1–3cm 误差属正常范围。')}</p>
                 </div>
               )}
-              <a href="https://wa.me/601120861073" target="_blank" rel="noreferrer" className="mt-3 inline-flex font-semibold text-[#B96A73] underline">
+              <a href="https://wa.me/601120861073" target="_blank" rel="noreferrer" className="mt-3 inline-flex font-semibold text-[#9A7680] underline">
                 {tx('Ask about sizing on WhatsApp', '通过 WhatsApp 询问尺码')}
               </a>
             </details>
 
             {detailCopy.filter(entry => entry.zh?.headline && entry.en?.headline).length > 0 && (
-              <section className="space-y-5 border-t border-pink-100 pt-5">
-                <h3 className="text-base font-semibold text-zinc-800">{tx('The details', '细节看这里')}</h3>
+              <section className="space-y-5 border-t border-[#E7DDD6] pt-5">
+                <h3 className="text-base font-semibold text-[#392A27]">{tx('The details', '细节看这里')}</h3>
                 {detailCopy.filter(entry => entry.zh?.headline && entry.en?.headline).map((entry, index) => {
                   const copy = lang === 'zh' ? entry.zh! : entry.en!;
                   return <div key={`${entry.url}-${index}`} className="space-y-2">
                     <img src={opt(entry.url)} alt={copy.headline || tx('Product detail', '商品细节')} loading="lazy" className="w-full object-cover" />
-                    {copy.label && <p className="text-[10px] font-semibold uppercase text-[#B96A73]">{copy.label}</p>}
-                    <h4 className="text-sm font-semibold text-zinc-800">{copy.headline}</h4>
-                    {copy.explanation && <p className="text-xs leading-relaxed text-zinc-600">{copy.explanation}</p>}
-                    {copy.points && <ul className="list-disc pl-4 text-xs leading-relaxed text-zinc-600">{copy.points.split('\n').filter(Boolean).map((point, pointIndex) => <li key={pointIndex}>{point}</li>)}</ul>}
+                    {copy.label && <p className="text-[10px] font-semibold uppercase text-[#9E6F76]">{copy.label}</p>}
+                    <h4 className="text-sm font-semibold text-[#392A27]">{copy.headline}</h4>
+                    {copy.explanation && <p className="text-xs leading-relaxed text-[#705F5B]">{copy.explanation}</p>}
+                    {copy.points && <ul className="list-disc pl-4 text-xs leading-relaxed text-[#705F5B]">{copy.points.split('\n').filter(Boolean).map((point, pointIndex) => <li key={pointIndex}>{point}</li>)}</ul>}
                   </div>;
                 })}
               </section>
             )}
 
-            {/* Interactive Sizing Fairy Calculator */}
-            <div className="bg-[#FFFDFC] rounded-xl p-4 border border-pink-100/50 space-y-3 shadow-xs">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-zinc-800">
-                <Scale className="w-4 h-4 text-[#B96A73]" />
-                <span>{tx("Sizing Fairy Calculator", "尺码精灵助选")}</span>
+            {/* Petite Fit & Calculator */}
+            <div className="bg-[#FAF6F4] rounded-xl p-4 border border-[#E7DDD6] space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-[#392A27]">
+                  <Scale className="w-4 h-4 text-[#9A7680]" />
+                  <span>{tx("Petite Fit Guide", "小个子比例助选")}</span>
+                </div>
+                {sizeGuide.length > 0 && (() => {
+                  const sRow = sizeGuide.find(r => r.size === 'S') || sizeGuide[0];
+                  const lenVal = sRow?.length ?? sRow?.skirt ?? sRow?.pants;
+                  const lenLabel = sRow?.skirt != null ? tx('Skirt', '裙长') : sRow?.pants != null ? tx('Pants', '裤长') : tx('Length', '衣长');
+                  return lenVal ? (
+                    <span className="text-[10px] font-medium bg-[#EEDDE0] text-[#392A27] px-2 py-0.5 rounded-full">
+                      {sizeLabel(sRow.size, lang)} {lenLabel} {lenVal}cm
+                    </span>
+                  ) : null;
+                })()}
               </div>
               
               <form onSubmit={handleCalculateSize} className="flex gap-2.5">
                 <div className="flex-1">
                   <input
                     type="number"
-                    placeholder={tx("Height / 身高 (cm)", "身高 (cm)")}
+                    placeholder={tx("Height (cm)", "身高 (cm)")}
                     value={height}
                     onChange={(e) => setHeight(e.target.value)}
-                    className="w-full text-xs font-sans border border-pink-100 rounded-lg px-2.5 py-1.5 bg-[#FFFDFE] focus:outline-none focus:border-pink-300"
+                    className="w-full text-xs font-sans border border-[#E7DDD6] rounded-lg px-2.5 py-1.5 bg-white focus:outline-none focus:border-[#C99FA5]"
                   />
                 </div>
                 <div className="flex-1">
                   <input
                     type="number"
-                    placeholder={tx("Weight / 体重 (kg)", "体重 (kg)")}
+                    placeholder={tx("Weight (kg)", "体重 (kg)")}
                     value={weight}
                     onChange={(e) => setWeight(e.target.value)}
-                    className="w-full text-xs font-sans border border-pink-100 rounded-lg px-2.5 py-1.5 bg-[#FFFDFE] focus:outline-none focus:border-pink-300"
+                    className="w-full text-xs font-sans border border-[#E7DDD6] rounded-lg px-2.5 py-1.5 bg-white focus:outline-none focus:border-[#C99FA5]"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="bg-[#B96A73] hover:bg-[#a55962] text-white font-sans font-bold text-[10px] px-3.5 py-1.5 rounded-lg transition-colors cursor-pointer"
+                  className="bg-[#392A27] hover:bg-[#2A1E1C] text-[#F7F3EC] font-sans font-bold text-[10px] px-3.5 py-1.5 rounded-lg transition-colors cursor-pointer"
                 >
                   {tx("Calc", "计算")}
                 </button>
               </form>
 
               {calcResult && (
-                <div className="bg-pink-50/30 p-3 rounded-lg border border-pink-100/30 text-[11px] leading-relaxed text-zinc-600 space-y-1">
+                <div className="bg-[#EEDDE0]/45 p-3 rounded-lg border border-[#EEDDE0] text-[11px] leading-relaxed text-[#5E4D4A] space-y-1">
                   {calcResult.size ? (
                     <div className="flex items-center gap-1">
-                      <Check className="w-3.5 h-3.5 text-emerald-500" />
+                      <Check className="w-3.5 h-3.5 text-emerald-600" />
                       <span>
-                        {tx("Recommended Size:", "仙子推荐尺码:")}{" "}
-                        <strong className="text-sm font-serif text-[#B96A73]">{calcResult.size}</strong>
+                        {tx("Recommended Size:", "建议参考尺码:")}{" "}
+                        <strong className="text-sm font-serif text-[#392A27]">{calcResult.size}</strong>
                       </span>
                     </div>
                   ) : (
@@ -519,10 +536,52 @@ export default function ProductDetailModal({
               )}
             </div>
 
+            {/* Paired With / Complementary Piece Recommendations */}
+            {onSelectProduct && allProducts.length > 1 && (() => {
+              const baseId = product.baseProductId || product.id;
+              const desiredCategory =
+                product.category === 'tops' ? 'bottoms'
+                : product.category === 'bottoms' ? 'tops'
+                : product.category === 'dresses' ? 'outerwear'
+                : 'tops';
+              const candidates = allProducts.filter(p => (p.baseProductId || p.id) !== baseId && p.inStock !== false);
+              const preferred = candidates.filter(p => p.category === desiredCategory);
+              const fallback = candidates.filter(p => p.category !== product.category && p.category !== desiredCategory);
+              const paired = [...preferred, ...fallback].slice(0, 2);
+              if (paired.length === 0) return null;
+              return (
+                <div className="border-t border-[#E7DDD6] pt-4 space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9A7680]">
+                      {tx('Paired With · 搭配推荐', 'Paired With · 整套搭配推荐')}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2.5">
+                    {paired.map(item => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => onSelectProduct(item)}
+                        className="flex items-center gap-2.5 p-2 rounded-lg border border-[#E7DDD6] bg-[#FAF6F4] hover:border-[#C99FA5] text-left transition-colors cursor-pointer"
+                      >
+                        {item.imageUrl && (
+                          <img src={item.imageUrl} alt={tx(item.name, item.cnName)} className="w-11 h-14 object-cover bg-[#F3EDE6] shrink-0" referrerPolicy="no-referrer" />
+                        )}
+                        <div className="min-w-0">
+                          <p className="text-[11px] font-medium text-[#392A27] line-clamp-2 leading-tight">{tx(item.name, item.cnName)}</p>
+                          <p className="text-[11px] font-semibold text-[#9A7680] mt-1">RM {item.price}</p>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              );
+            })()}
+
             {/* Colors selector (if applicable) */}
             {showColorPicker && (
-              <div className="flex items-center justify-between text-xs font-sans pt-2 border-t border-pink-100/30 gap-2">
-                <span className="text-zinc-500 font-medium shrink-0">{tx("Choose Color:", "选择颜色:")}</span>
+              <div className="flex items-center justify-between text-xs font-sans pt-2 border-t border-[#E7DDD6] gap-2">
+                <span className="text-[#705F5B] font-medium shrink-0">{tx("Choose Color:", "选择颜色:")}</span>
                 <div className="flex gap-2 flex-wrap justify-end">
                   {colorOptions.map((col) => {
                     const swatchImg = product.color_images?.[col];
@@ -533,8 +592,8 @@ export default function ProductDetailModal({
                         onClick={() => setSelectedColor(col)}
                         title={colorLabel(col, lang)}
                         className={`relative rounded-full border-2 transition-all cursor-pointer overflow-hidden flex items-center justify-center ${
-                          selectedColor === col ? 'border-[#B96A73]' : 'border-zinc-200'
-                        } ${swatchImg ? 'w-7 h-7' : 'px-2.5 h-7 text-[10px] font-semibold whitespace-nowrap ' + (selectedColor === col ? 'text-[#B96A73] bg-[#FFF0F2]' : 'text-zinc-600')}`}
+                          selectedColor === col ? 'border-[#392A27]' : 'border-[#E7DDD6]'
+                        } ${swatchImg ? 'w-7 h-7' : 'px-2.5 h-7 text-[10px] font-semibold whitespace-nowrap ' + (selectedColor === col ? 'text-[#392A27] bg-[#EEDDE0]' : 'text-[#705F5B]')}`}
                       >
                         {swatchImg ? (
                           <>
@@ -563,8 +622,8 @@ export default function ProductDetailModal({
                     onClick={() => setSelectedSize(sz)}
                     className={`w-10 h-8 rounded-lg font-serif font-bold border transition-all cursor-pointer ${
                       selectedSize === sz
-                        ? 'border-[#B96A73] bg-[#FFF0F2] text-[#B96A73] shadow-inner'
-                        : 'border-zinc-200 text-zinc-400 hover:border-pink-200 hover:text-zinc-700'
+                        ? 'border-[#392A27] bg-[#392A27] text-[#F7F3EC]'
+                        : 'border-[#E7DDD6] text-[#705F5B] hover:border-[#C99FA5] hover:text-[#392A27]'
                     }`}
                   >
                     {sizeLabel(sz, lang)}
@@ -586,20 +645,20 @@ export default function ProductDetailModal({
             <StockAlertBox productId={String(product.baseProductId || product.id)} color={selectedColor || ''} size={selectedSize} lang={lang === 'zh' ? 'zh' : 'en'} />
           )}
 
-          <div className="pt-4 border-t border-pink-100/40 flex gap-3">
+          <div className="pt-4 border-t border-[#E7DDD6] flex gap-3">
             <button
               onClick={handleAddToCart}
               className={`flex-1 py-3 text-xs font-bold font-sans transition-all duration-300 flex items-center justify-center gap-2 rounded-xl shadow-xs cursor-pointer ${
                 addedToCart
-                  ? 'bg-emerald-500 hover:bg-emerald-600 text-white shadow-emerald-100'
+                  ? 'bg-[#4D3A36] hover:bg-[#392A27] text-[#F7F3EC]'
                   : selectionRequiredHint
-                  ? 'bg-red-400 text-white'
-                  : 'bg-[#B96A73] hover:bg-[#a55962] text-white hover:shadow-md'
+                  ? 'bg-[#9E6F76] text-[#FFFDFB]'
+                  : 'bg-[#392A27] hover:bg-[#2A1E1C] text-[#F7F3EC]'
               }`}
             >
               {addedToCart ? (
                 <>
-                  <Check className="w-4 h-4" /> {tx("Added to bag!", "包裹已打结装箱！")}
+                  <Check className="w-4 h-4" /> {tx("Added to bag!", "已加入购物袋！")}
                 </>
               ) : selectionRequiredHint ? (
                 <>{selectionRequiredHint}</>
@@ -621,12 +680,12 @@ export default function ProductDetailModal({
               onClick={() => onToggleWishlist(product)}
               className={`px-3 py-3 border rounded-xl flex items-center justify-center transition-all cursor-pointer ${
                 isWishlisted
-                  ? 'border-pink-300 bg-pink-50 text-pink-500'
-                  : 'border-zinc-200 hover:border-pink-200 text-zinc-400 hover:text-pink-500'
+                  ? 'border-[#C99FA5] bg-[#EEDDE0]/50 text-[#9E6F76]'
+                  : 'border-[#E7DDD6] hover:border-[#C99FA5] text-[#8A7773] hover:text-[#9E6F76]'
               }`}
               title={tx("Add to Saves", "加入我的收藏")}
             >
-              <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-pink-500' : ''}`} />
+              <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-[#C99FA5] text-[#C99FA5]' : ''}`} />
             </button>
           </div>
         </div>

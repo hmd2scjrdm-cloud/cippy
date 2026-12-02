@@ -1,46 +1,275 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 .cippy-editorial-shell {
-  background: #f8f5f6;
-  color: #3b3235;
+  background: #f7f3ec;
+  color: #392a27;
+}
+
+.cippy-script {
+  font-family: "Pinyon Script", "Cormorant Garamond", cursive;
+  font-weight: 400;
 }
 
 .cippy-editorial-shell #nabi-studio-app-card {
   box-shadow: none;
+  background: #f7f3ec;
 }
 
 .cippy-editorial-header {
   position: relative;
   z-index: 20;
+  background: #f7f3ec;
 }
 
 .cippy-editorial-header button {
   letter-spacing: 0;
-  color: #3b3235;
+  color: #392a27;
 }
 
 .cippy-editorial-header button:hover {
-  color: #9a7680;
+  color: #c99fa5;
 }
 
 .cippy-editorial-header .cippy-editorial-nav-link {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 19px;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
   font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: 0;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
 }
 
 .cippy-editorial-header-zh .cippy-editorial-nav-link {
-  font-family: serif;
-  font-size: 15px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   font-weight: 500;
   line-height: 1.4;
+  letter-spacing: 0.06em;
+}
+
+.cippy-top-categories {
+  background: #fffdfb;
+  border-bottom: 1px solid #e7ddd6;
+}
+
+.cippy-vol-section {
+  max-width: 1380px;
+  margin: 26px auto 0;
+  padding: 36px clamp(16px, 4vw, 64px) 40px;
+  background: #fffdfb;
+  border-top: 1px solid #e7ddd6;
+}
+
+.cippy-vol-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.cippy-category-spotlight {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 36px clamp(16px, 4vw, 64px) 44px;
+  background: #fffdfb;
+  border-top: 1px solid #e7ddd6;
+  border-bottom: 1px solid #e7ddd6;
+}
+
+.cippy-category-spotlight-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 26px;
+}
+
+.cippy-category-spotlight-head h2 {
+  margin-top: 4px;
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 2.8vw, 38px);
+  font-weight: 500;
+  line-height: 1.2;
+  color: #392a27;
+}
+
+.cippy-persona-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.cippy-persona-card {
+  display: grid;
+  grid-template-columns: 174px minmax(0, 1fr);
+  min-height: 232px;
+  padding: 0;
+  overflow: hidden;
+  background: #faf6f4;
+  border: 1px solid #e7ddd6;
+  text-align: left;
+  transition: border-color 180ms ease, transform 180ms ease;
+  cursor: pointer;
+}
+
+.cippy-persona-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 232px;
+  overflow: hidden;
+  background: #ede4dc;
+}
+
+.cippy-persona-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 420ms ease;
+}
+
+.cippy-persona-card:hover .cippy-persona-media img {
+  transform: scale(1.03);
+}
+
+.cippy-persona-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 22px 24px;
+}
+
+.cippy-persona-badge {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #a47c82;
+}
+
+.cippy-persona-card.is-featured .cippy-persona-badge {
+  color: #d7b2b7;
+}
+
+.cippy-persona-card:hover {
+  border-color: #c99fa5;
+  transform: translateY(-2px);
+}
+
+.cippy-persona-card.cippy-edit-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 210px;
+  padding: 28px 30px;
+}
+
+.cippy-persona-card.cippy-edit-card .cippy-persona-cta {
+  margin-top: 22px;
+}
+
+.cippy-persona-card.is-featured {
+  background: #392a27;
+  border-color: #392a27;
+  color: #fffdfb;
+}
+
+.cippy-persona-card.is-featured:hover {
+  border-color: #5a433f;
+}
+
+.cippy-persona-script {
+  font-size: 34px;
+  line-height: 1.1;
+  color: #c99fa5;
+}
+
+.cippy-persona-card.is-featured .cippy-persona-script {
+  color: #e6c6ca;
+}
+
+.cippy-persona-title {
+  margin-top: 8px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #392a27;
+}
+
+.cippy-persona-card.is-featured .cippy-persona-title {
+  color: #fffdfb;
+}
+
+.cippy-persona-desc {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #705f5b;
+}
+
+.cippy-persona-card.is-featured .cippy-persona-desc {
+  color: #e4d8d4;
+}
+
+.cippy-persona-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 22px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #392a27;
+}
+
+.cippy-persona-card.is-featured .cippy-persona-cta {
+  color: #e6c6ca;
+}
+
+.cippy-top-categories-inner {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 64px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.cippy-top-categories-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.cippy-top-cat-btn {
+  position: relative;
+  padding: 12px 2px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  color: #705f5b;
+  border-bottom: 2px solid transparent;
+  transition: color 180ms ease, border-color 180ms ease;
+  cursor: pointer;
+}
+
+.cippy-top-cat-btn:hover {
+  color: #392a27;
+}
+
+.cippy-top-cat-btn[aria-current="true"] {
+  color: #392a27;
+  font-weight: 600;
+  border-bottom-color: #392a27;
 }
 
 .cippy-editorial-gallery {
   position: relative;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 20px clamp(16px, 4vw, 64px) 0;
 }
 
 .cippy-editorial-gallery-dots {
@@ -49,12 +278,25 @@
 
 .cippy-editorial-hero {
   display: grid;
-  grid-template-columns: 1fr 1.16fr 1fr;
-  gap: 4px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
   width: 100%;
-  height: clamp(310px, 40vw, 500px);
+}
+
+.cippy-hero-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cippy-hero-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
-  background: #eae3e3;
+  background: #ede4dc;
 }
 
 .cippy-editorial-hero img {
@@ -62,63 +304,87 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 38%;
+  transition: transform 500ms ease;
 }
 
-.cippy-editorial-hero-main {
-  object-position: center 28% !important;
+.cippy-hero-card:hover img {
+  transform: scale(1.025);
+}
+
+.cippy-hero-card-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  font-size: 12px;
+  color: #392a27;
 }
 
 .cippy-editorial-intro {
+  max-width: 1380px;
+  margin: 0 auto;
   display: flex;
-  align-items: end;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 32px;
-  padding: 30px clamp(20px, 5vw, 80px) 34px;
-  border-bottom: 1px solid #e8e0e2;
+  gap: 24px;
+  padding: 28px clamp(16px, 4vw, 64px) 28px;
+  background: #f7f3ec;
+  border-bottom: 1px solid #e7ddd6;
 }
 
 .cippy-editorial-kicker {
   font-size: 10px;
   font-weight: 600;
-  color: #9a7680;
+  letter-spacing: 0.16em;
+  color: #a47c82;
 }
 
 .cippy-editorial-intro h1 {
-  margin-top: 9px;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(30px, 3.4vw, 51px);
+  margin-top: 4px;
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 3vw, 44px);
   font-weight: 500;
-  line-height: 1.12;
-  color: #3b3235;
+  line-height: 1.15;
+  color: #392a27;
 }
 
 .cippy-editorial-subtitle {
-  margin-top: 8px;
-  font-size: 12px;
-  color: #756a6d;
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: #705f5b;
 }
 
 .cippy-editorial-link {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-top: 12px;
-  padding-bottom: 4px;
-  border-bottom: 1px solid #9a7680;
-  color: #6d4852;
+  margin-top: 8px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid #c99fa5;
+  color: #392a27;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 
 .cippy-editorial-link:hover {
-  color: #3b3235;
+  color: #a47c82;
 }
 
-.cippy-collection-preview {
-  padding: 44px clamp(20px, 5vw, 80px) 70px;
-  background: #fff;
+.cippy-boutique-wall {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 36px clamp(16px, 4vw, 64px) 56px;
+  background: #fffdfb;
+}
+
+.cippy-lookbook-feature {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 44px clamp(16px, 4vw, 64px) 56px;
+  background: #f7f3ec;
+  border-top: 1px solid #e7ddd6;
 }
 
 .cippy-collection-preview-head {
@@ -130,10 +396,10 @@
 }
 
 .cippy-collection-preview-head h2 {
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-serif);
   font-size: clamp(32px, 3vw, 46px);
   font-weight: 500;
-  line-height: 1.1;
+  line-height: 1.15;
 }
 
 .cippy-collection-grid {
@@ -166,80 +432,98 @@
   padding-top: 12px;
   font-size: 13px;
   font-weight: 600;
-  color: #3b3235;
+  color: #392a27;
 }
 
 .cippy-editorial-catalog {
   padding: 38px clamp(20px, 5vw, 80px) 70px;
-  background: #fff;
+  background: #fffdfb;
+}
+
+.cippy-home-arrivals {
+  padding: 46px clamp(20px, 5vw, 80px) 52px;
+  background: #fffdfb;
+  border-bottom: 1px solid #e7ddd6;
 }
 
 .cippy-catalog-filters button {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 19px;
-  font-weight: 600;
-  line-height: 1.2;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
 }
 
 .cippy-catalog-filters-zh button {
-  font-family: sans-serif;
+  font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 500;
-  line-height: 1.5;
+  line-height: 1.45;
 }
 
-.cippy-editorial-catalog #allProductsGrid > div {
+.cippy-editorial-catalog #allProductsGrid > div,
+.cippy-boutique-wall .cippy-arrivals-grid > div {
   border: 0;
   border-radius: 0;
   box-shadow: none;
   background: transparent;
 }
 
-.cippy-editorial-catalog #allProductsGrid > div > div:first-child {
+.cippy-editorial-catalog #allProductsGrid > div > div:first-child,
+.cippy-boutique-wall .cippy-arrivals-grid > div > div:first-child {
   height: auto;
   aspect-ratio: 3 / 4;
   padding: 0;
   border: 0;
-  background: #f4f0f1;
+  background: #f3ede6;
 }
 
-.cippy-editorial-catalog #allProductsGrid div:has(> img) {
+.cippy-editorial-catalog #allProductsGrid div:has(> img),
+.cippy-boutique-wall .cippy-arrivals-grid div:has(> img) {
   border-radius: 0;
 }
 
-.cippy-editorial-catalog #allProductsGrid > div > div:nth-child(2) {
-  padding: 14px 0 0;
+.cippy-editorial-catalog #allProductsGrid > div > div:nth-child(2),
+.cippy-boutique-wall .cippy-arrivals-grid > div > div:nth-child(2) {
+  padding: 10px 0 0;
 }
 
-.cippy-editorial-catalog .product-tier {
+.cippy-editorial-catalog .product-tier,
+.cippy-boutique-wall .product-tier {
   display: none;
 }
 
-.cippy-editorial-catalog .product-price {
-  color: #6d4852;
+.cippy-editorial-catalog .product-price,
+.cippy-boutique-wall .product-price {
+  color: #392a27;
   font-family: sans-serif;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0;
 }
 
-.cippy-editorial-catalog .product-description {
+.cippy-editorial-catalog .product-description,
+.cippy-boutique-wall .product-description {
   display: none;
 }
 
-.cippy-editorial-catalog #allProductsGrid h3 {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 19px;
-  font-weight: 600;
-  line-height: 1.16;
-  letter-spacing: 0;
-}
-
-.cippy-editorial-catalog.cippy-catalog-zh #allProductsGrid h3 {
-  font-family: sans-serif;
-  font-size: 13px;
+.cippy-editorial-catalog #allProductsGrid h3,
+.cippy-boutique-wall .cippy-arrivals-grid h3 {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
   font-weight: 500;
   line-height: 1.45;
+  letter-spacing: 0;
+  color: #392a27;
+}
+
+.cippy-editorial-catalog.cippy-catalog-zh #allProductsGrid h3,
+.cippy-boutique-wall.cippy-catalog-zh .cippy-arrivals-grid h3 {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #392a27;
 }
 
 .cippy-editorial-catalog select,
@@ -292,8 +576,8 @@
 
 .cippy-editorial-story-copy h2 {
   margin: 14px 0 24px;
-  color: #3b3235;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  color: #392a27;
+  font-family: var(--font-serif);
   font-size: clamp(34px, 3.3vw, 48px);
   font-weight: 500;
   line-height: 1.2;
@@ -301,25 +585,25 @@
 
 .cippy-editorial-story-copy > p:not(.cippy-editorial-kicker) {
   margin-bottom: 15px;
-  color: #6c6265;
+  color: #705f5b;
   font-size: 14px;
   line-height: 1.9;
 }
 
 .cippy-editorial-notes {
-  background: #f8f5f6;
+  background: #f7f3ec;
 }
 
 .cippy-editorial-notes h3 {
   margin-bottom: 6px;
-  color: #3b3235;
+  color: #392a27;
   font-size: 13px;
   font-weight: 700;
 }
 
 .cippy-editorial-notes p {
   max-width: 340px;
-  color: #756a6d;
+  color: #705f5b;
   font-size: 12px;
   line-height: 1.7;
 }
@@ -340,8 +624,8 @@
 
   .cippy-editorial-hero {
     display: flex;
-    gap: 0;
-    height: min(110vw, 520px);
+    gap: 10px;
+    height: auto;
     overflow-x: auto;
     overflow-y: hidden;
     scroll-snap-type: x mandatory;
@@ -354,59 +638,191 @@
     display: none;
   }
 
-  .cippy-editorial-hero img,
-  .cippy-editorial-hero-side {
-    display: block !important;
-    flex: 0 0 100%;
-    min-width: 100%;
+  .cippy-hero-card {
+    flex: 0 0 84%;
+    min-width: 84%;
     scroll-snap-align: start;
   }
 
   .cippy-editorial-gallery-dots {
-    position: absolute;
-    right: 0;
-    bottom: 12px;
-    left: 0;
     display: flex;
     justify-content: center;
-    gap: 10px;
+    gap: 8px;
+    padding-top: 12px;
   }
 
   .cippy-editorial-gallery-dots button {
-    width: 8px;
-    height: 8px;
-    border: 1px solid white;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
-    background: rgb(255 255 255 / 45%);
-    box-shadow: 0 1px 4px rgb(0 0 0 / 25%);
+    background: #d8cdc6;
     cursor: pointer;
   }
 
   .cippy-editorial-gallery-dots button[aria-current="true"] {
-    background: white;
+    background: #392a27;
   }
 
   .cippy-editorial-intro {
     display: block;
-    padding-top: 23px;
-    padding-bottom: 24px;
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+
+  .cippy-editorial-kicker {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+  }
+
+  .cippy-editorial-subtitle {
+    font-size: 11.5px;
+    margin-top: 4px;
+  }
+
+  .cippy-top-categories-inner {
+    justify-content: flex-start;
+    gap: 18px;
+  }
+
+  .cippy-top-cat-btn {
+    padding: 10px 2px;
+    font-size: 11.5px;
   }
 
   .cippy-editorial-intro h1 {
-    font-size: 31px;
+    font-size: 24px;
+    line-height: 1.18;
   }
 
   .cippy-editorial-link {
-    margin-top: 20px;
+    margin-top: 12px;
+    font-size: 11.5px;
   }
 
   .cippy-collection-preview {
-    padding-top: 32px;
+    padding-top: 28px;
   }
 
   .cippy-collection-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px 12px;
+    gap: 18px 10px;
+  }
+
+  .cippy-vol-section {
+    margin-top: 18px;
+    padding: 22px 16px 24px;
+  }
+
+  .cippy-vol-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .cippy-category-spotlight {
+    padding: 22px 16px 24px;
+  }
+
+  .cippy-category-spotlight-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .cippy-category-spotlight-head h2 {
+    font-size: 22px;
+  }
+
+  .cippy-persona-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .cippy-persona-card {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .cippy-persona-card.cippy-edit-card {
+    min-height: 132px;
+    padding: 14px 12px;
+  }
+
+  .cippy-persona-media {
+    min-height: 0;
+    aspect-ratio: 3 / 4;
+  }
+
+  .cippy-persona-body {
+    padding: 10px 10px 12px;
+  }
+
+  .cippy-persona-badge {
+    font-size: 8.5px;
+    margin-bottom: 3px;
+    letter-spacing: 0.12em;
+  }
+
+  .cippy-persona-script {
+    font-size: 20px;
+    line-height: 1.12;
+  }
+
+  .cippy-persona-title {
+    margin-top: 4px;
+    font-size: 12.5px;
+    line-height: 1.3;
+  }
+
+  .cippy-persona-desc {
+    margin-top: 5px;
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  .cippy-persona-cta {
+    margin-top: 10px;
+    font-size: 11px;
+  }
+
+  .cippy-boutique-wall {
+    padding: 24px 16px 36px;
+  }
+
+  .cippy-boutique-wall h2 {
+    font-size: 18px;
+  }
+
+  .cippy-boutique-wall .cippy-arrivals-grid h3,
+  .cippy-boutique-wall.cippy-catalog-zh .cippy-arrivals-grid h3,
+  .cippy-editorial-catalog #allProductsGrid h3,
+  .cippy-editorial-catalog.cippy-catalog-zh #allProductsGrid h3 {
+    font-size: 12px;
+    line-height: 1.38;
+  }
+
+  .cippy-boutique-wall .product-price,
+  .cippy-editorial-catalog .product-price {
+    font-size: 11.5px;
+  }
+
+  .cippy-lookbook-feature {
+    padding: 28px 16px 36px;
+  }
+
+  .cippy-lookbook-feature h2 {
+    font-size: 21px;
+  }
+
+  .cippy-hero-card-caption {
+    font-size: 11.5px;
+    padding-top: 8px;
+  }
+
+  .cippy-petite-banner {
+    margin: 0 16px;
+    padding: 22px 18px;
   }
 
   .cippy-editorial-catalog {
@@ -428,7 +844,7 @@ body,
 }
 
 body {
-  font-family: sans-serif;
+  font-family: var(--font-sans);
   font-optical-sizing: auto;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -442,8 +858,9 @@ textarea {
 }
 
 @theme {
-  --font-sans: sans-serif;
-  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-serif: "Cormorant Garamond", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --font-mono: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
   
   --animate-star-float: star-float 6s ease-in-out infinite;
   --animate-ribbon-sway: ribbon-sway 4s ease-in-out infinite;
@@ -490,21 +907,21 @@ textarea {
   }
 }
 
-/* Custom whimsical styles */
+/* Custom editorial border & shadow fallbacks */
 .storybook-border {
-  border: 2px solid var(--theme-primary-soft, #FBCFE8);
-  border-radius: 24px 8px 24px 8px;
+  border: 1.5px solid var(--theme-primary-soft, #E7DDD6);
+  border-radius: 18px;
   transition: border-color 0.3s ease;
 }
 
 .storybook-border-sm {
-  border: 1.5px solid var(--theme-primary-soft, #FBCFE8);
-  border-radius: 16px 6px 16px 6px;
+  border: 1px solid var(--theme-primary-soft, #E7DDD6);
+  border-radius: 14px;
   transition: border-color 0.3s ease;
 }
 
 .storybook-shadow {
-  box-shadow: 0 10px 25px -5px var(--theme-shadow-color, rgba(251, 207, 232, 0.4)), 0 8px 10px -6px var(--theme-shadow-color-light, rgba(251, 207, 232, 0.3));
+  box-shadow: 0 10px 25px -5px var(--theme-shadow-color, rgba(57, 42, 39, 0.08)), 0 8px 10px -6px var(--theme-shadow-color-light, rgba(57, 42, 39, 0.04));
   transition: box-shadow 0.3s ease;
 }
 
@@ -514,21 +931,21 @@ textarea {
 
 .storybook-shadow-hover:hover {
   transform: translateY(-4px);
-  box-shadow: 0 20px 30px -10px var(--theme-shadow-hover, rgba(244, 114, 182, 0.3)), 0 10px 15px -3px var(--theme-shadow-hover-light, rgba(244, 114, 182, 0.2));
+  box-shadow: 0 20px 30px -10px var(--theme-shadow-hover, rgba(57, 42, 39, 0.12)), 0 10px 15px -3px var(--theme-shadow-hover-light, rgba(57, 42, 39, 0.06));
 }
 
-/* Custom scrollbar for lovely design, configurable by theme CSS variables */
+/* Custom scrollbar aligned to Cream / Blush / Dusty Rose palette */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--theme-scrollbar-bg, #FFF5F7);
+  background: var(--theme-scrollbar-bg, #F7F3EC);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--theme-scrollbar-thumb, #FBCFE8);
+  background: var(--theme-scrollbar-thumb, #DFC4C9);
   border-radius: 10px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--theme-scrollbar-thumb-hover, #F472B6);
+  background: var(--theme-scrollbar-thumb-hover, #C99FA5);
 }

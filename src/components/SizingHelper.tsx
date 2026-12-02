@@ -10,31 +10,31 @@ interface SizingHelperProps {
 
 const pinkFallback = {
   id: 'pink' as const,
-  primaryBg: 'bg-pink-400',
-  primaryText: 'text-pink-500',
-  primaryHover: 'hover:bg-pink-500',
-  primaryBorder: 'border-pink-200',
-  primaryBorderSoft: 'border-pink-100/40',
-  softBg: 'bg-pink-50/50',
-  softBgHover: 'hover:bg-pink-100/50',
-  pillBg: 'bg-pink-50/40',
-  badgeBg: 'bg-pink-100/60 text-pink-600',
-  accentText: 'text-pink-400',
-  accentTextHover: 'hover:text-pink-500',
-  accentFill: 'fill-pink-100',
-  starFill: 'fill-pink-100 text-pink-300',
-  topBar: 'from-pink-200 via-pink-300 to-pink-200',
-  heroGradient: 'from-[#FFF5F7] via-[#FFFDFE] to-transparent',
-  ribbonColor: '#F472B6',
-  btnShadow: 'shadow-pink-200',
-  selectionBg: 'selection:bg-pink-100 selection:text-pink-600',
+  primaryBg: 'bg-[#392A27]',
+  primaryText: 'text-[#392A27]',
+  primaryHover: 'hover:bg-[#4D3A36]',
+  primaryBorder: 'border-[#E7DDD6]',
+  primaryBorderSoft: 'border-[#E7DDD6]',
+  softBg: 'bg-[#FAF6F4]',
+  softBgHover: 'hover:bg-[#EEDDE0]',
+  pillBg: 'bg-[#FAF6F4]',
+  badgeBg: 'bg-[#EEDDE0] text-[#392A27]',
+  accentText: 'text-[#C99FA5]',
+  accentTextHover: 'hover:text-[#9E6F76]',
+  accentFill: 'fill-[#EEDDE0]',
+  starFill: 'fill-[#EEDDE0] text-[#C99FA5]',
+  topBar: 'from-[#E7DDD6] via-[#EEDDE0] to-[#E7DDD6]',
+  heroGradient: 'from-[#F7F3EC] via-[#FFFDFB] to-transparent',
+  ribbonColor: '#C99FA5',
+  btnShadow: 'shadow-none',
+  selectionBg: 'selection:bg-[#EEDDE0] selection:text-[#392A27]',
 };
 
 const defaultArchetype = {
-  id: 'storybook' as const,
-  name: 'Fairytale Storybook',
-  cnName: '童话绘本',
-  cardStyle: 'bg-white/90 storybook-border-sm storybook-shadow storybook-shadow-hover rounded-2xl relative transition-all duration-300',
+  id: 'minimalist' as const,
+  name: 'Cippy Editorial',
+  cnName: 'Cippy 编辑式陈列',
+  cardStyle: 'bg-[#FFFDFB] border border-[#E7DDD6] rounded-xl relative transition-all duration-300',
   fontTitle: 'font-serif',
   fontBody: 'font-sans'
 };
@@ -94,7 +94,7 @@ export default function SizingHelper({ activeTheme: activeThemeProp, activeArche
             isVintage ? 'rounded-md' : 'rounded-full'
           } text-xs tracking-widest font-sans font-medium uppercase mb-2`}>
             <Sparkles className={`w-3.5 h-3.5 ${activeTheme.starFill}`} /> 
-            {isVintage ? 'Atelier Sizing Scroll // 骨相度量' : 'Sizing Fairy · 尺码精灵'}
+            {isVintage ? 'Atelier Sizing Scroll // 骨相度量' : 'Petite Fit Guide · 小个子比例助手'}
           </span>
         )}
         <h2 className={`text-3xl ${activeArchetype.fontTitle} font-bold text-zinc-800 tracking-tight`}>
@@ -214,25 +214,19 @@ export default function SizingHelper({ activeTheme: activeThemeProp, activeArche
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <label className="block text-xs font-sans text-zinc-500">{lang === 'zh' ? '腰围 (cm)' : 'Waist (cm)'}</label>
+              <label className="block text-xs font-sans text-[#705F5B]">{lang === 'zh' ? '腰围 (cm)' : 'Waist (cm)'}</label>
               <input type="number" min="55" max="120" value={waist} onChange={(e) => setWaist(Math.max(55, Math.min(120, Number(e.target.value))))}
-                className="w-full text-sm font-sans px-3 py-2 text-zinc-700 focus:outline-none focus:border-zinc-500 border border-pink-100 rounded-xl bg-pink-50/20" />
+                className="w-full text-sm font-sans px-3 py-2 text-[#392A27] focus:outline-none focus:border-[#C99FA5] border border-[#E7DDD6] rounded-xl bg-[#FAF6F4]" />
             </div>
             <div className="space-y-2">
-              <label className="block text-xs font-sans text-zinc-500">{lang === 'zh' ? '臀围 (cm)' : 'Hip (cm)'}</label>
+              <label className="block text-xs font-sans text-[#705F5B]">{lang === 'zh' ? '臀围 (cm)' : 'Hip (cm)'}</label>
               <input type="number" min="70" max="140" value={hip} onChange={(e) => setHip(Math.max(70, Math.min(140, Number(e.target.value))))}
-                className="w-full text-sm font-sans px-3 py-2 text-zinc-700 focus:outline-none focus:border-zinc-500 border border-pink-100 rounded-xl bg-pink-50/20" />
+                className="w-full text-sm font-sans px-3 py-2 text-[#392A27] focus:outline-none focus:border-[#C99FA5] border border-[#E7DDD6] rounded-xl bg-[#FAF6F4]" />
             </div>
           </div>
 
           {/* Explanation on S-M specification */}
-          <div className={`p-3 border flex items-start gap-2.5 ${
-            isMinimal 
-              ? 'bg-zinc-50 border-zinc-200 rounded-none' 
-              : isVintage 
-              ? 'bg-[#FAF6F0] border-amber-900/10 rounded-sm' 
-              : 'bg-pink-50/30 border-pink-100/50 rounded-xl'
-          }`}>
+          <div className="p-3 border bg-[#FAF6F4] border-[#E7DDD6] rounded-xl flex items-start gap-2.5">
             <HelpCircle className={`w-4 h-4 shrink-0 mt-0.5 ${activeTheme.accentText}`} />
             <p className={`text-[11px] text-zinc-500 leading-relaxed ${activeArchetype.fontBody}`}>
               {lang === 'zh' ? (
@@ -269,13 +263,11 @@ export default function SizingHelper({ activeTheme: activeThemeProp, activeArche
             </span>
 
             <div className="space-y-1">
-              <span className="text-zinc-500 text-xs font-sans block">{lang === 'zh' ? '您的推荐尺码' : 'Your Recommended Size'}</span>
-              <span className={`text-zinc-500 text-xs ${activeArchetype.fontTitle} italic block`}>仙子推荐尺码</span>
+              <span className="text-[#705F5B] text-xs font-sans block">{lang === 'zh' ? '您的推荐尺码' : 'Your Recommended Size'}</span>
+              <span className={`text-[#9E6F76] text-xs ${activeArchetype.fontTitle} italic block`}>Petite S–M Fit Match</span>
               
               {/* Huge animated size badge */}
-              <div className={`w-24 h-24 bg-white rounded-full mx-auto flex items-center justify-center border-2 shadow-sm animate-gentle-bounce my-3 ${
-                isMinimal ? 'border-zinc-300 rounded-none' : isVintage ? 'border-amber-900/20' : 'border-pink-200'
-              }`}>
+              <div className="w-24 h-24 bg-[#FFFDFB] rounded-full mx-auto flex items-center justify-center border border-[#E7DDD6] shadow-xs animate-gentle-bounce my-3">
                 <span className={`text-5xl font-bold ${activeTheme.primaryText} ${activeArchetype.fontTitle}`}>
                   {result.recommendedSize}
                 </span>
@@ -284,12 +276,10 @@ export default function SizingHelper({ activeTheme: activeThemeProp, activeArche
 
             {/* Custom Sizing text */}
             <div className="space-y-3 pt-2">
-              <p className={`text-xs text-zinc-600 leading-relaxed text-justify ${activeArchetype.fontBody}`}>
+              <p className={`text-xs text-[#705F5B] leading-relaxed text-justify ${activeArchetype.fontBody}`}>
                 {result.fitDescription}
               </p>
-              <p className={`text-xs text-zinc-500 bg-white/80 p-3 border text-justify leading-relaxed ${
-                isMinimal ? 'border-zinc-200 rounded-none' : isVintage ? 'border-amber-900/10 rounded-sm' : 'border-pink-100 rounded-lg'
-              }`}>
+              <p className="text-xs text-[#705F5B] bg-[#FFFDFB] p-3 border border-[#E7DDD6] rounded-lg text-justify leading-relaxed">
                 {result.cnFitDescription}
               </p>
             </div>

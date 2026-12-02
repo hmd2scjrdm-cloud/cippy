@@ -1,0 +1,16 @@
+{
+  "name": "Cippy Malaysia",
+  "short_name": "Cippy",
+  "description": "Korean romantic womenswear & petite edit curated in Kuala Lumpur, Malaysia.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F3EC",
+  "theme_color": "#F7F3EC",
+  "icons": [
+    {
+      "src": "/assets/brand/cippy-logo-cocoa.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

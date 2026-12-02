@@ -1,9 +1,8 @@
 import { autoSelectedColor, isNoColor, shouldShowColorPicker } from '../lib/productColors';
 import React, { useState } from 'react';
 import { Product } from '../types';
-import { ShoppingBag, Star, Sparkles, Check, GitCompare, Heart } from 'lucide-react';
+import { ShoppingBag, Check, Heart } from 'lucide-react';
 import { motion } from 'motion/react';
-import { getPriceTier } from '../lib/priceTier';
 import { sizeLabel } from '../lib/productLocalization';
 import { trackProductImpression } from '../lib/productAnalytics';
 
@@ -22,24 +21,24 @@ interface ProductCardProps {
 
 const pinkFallback = {
   id: 'pink' as const,
-  primaryBg: 'bg-pink-400',
-  primaryText: 'text-pink-500',
-  primaryHover: 'hover:bg-pink-500',
-  primaryBorder: 'border-pink-200',
-  primaryBorderSoft: 'border-pink-100/40',
-  softBg: 'bg-pink-50/50',
-  softBgHover: 'hover:bg-pink-100/50',
-  pillBg: 'bg-pink-50/40',
-  badgeBg: 'bg-pink-100/60 text-pink-600',
-  accentText: 'text-pink-400',
-  accentTextHover: 'hover:text-pink-500',
-  accentFill: 'fill-pink-100',
-  starFill: 'fill-pink-100 text-pink-300',
-  topBar: 'from-pink-200 via-pink-300 to-pink-200',
-  heroGradient: 'from-[#FFF5F7] via-[#FFFDFE] to-transparent',
-  ribbonColor: '#F472B6',
-  btnShadow: 'shadow-pink-200',
-  selectionBg: 'selection:bg-pink-100 selection:text-pink-600',
+  primaryBg: 'bg-[#392A27]',
+  primaryText: 'text-[#392A27]',
+  primaryHover: 'hover:bg-[#4D3A36]',
+  primaryBorder: 'border-[#E7DDD6]',
+  primaryBorderSoft: 'border-[#E7DDD6]',
+  softBg: 'bg-[#FAF6F4]',
+  softBgHover: 'hover:bg-[#EEDDE0]',
+  pillBg: 'bg-[#FAF6F4]',
+  badgeBg: 'bg-[#EEDDE0] text-[#392A27]',
+  accentText: 'text-[#C99FA5]',
+  accentTextHover: 'hover:text-[#9E6F76]',
+  accentFill: 'fill-[#EEDDE0]',
+  starFill: 'fill-[#EEDDE0] text-[#C99FA5]',
+  topBar: 'from-[#E7DDD6] via-[#EEDDE0] to-[#E7DDD6]',
+  heroGradient: 'from-[#F7F3EC] via-[#FFFDFB] to-transparent',
+  ribbonColor: '#C99FA5',
+  btnShadow: 'shadow-none',
+  selectionBg: 'selection:bg-[#EEDDE0] selection:text-[#392A27]',
 };
 
 const defaultArchetype = {
@@ -205,8 +204,12 @@ const ProductCard: React.FC<ProductCardProps> = ({
 
   const isMinimal = activeArchetype.id === 'minimalist';
   const isVintage = activeArchetype.id === 'vintage';
+  const secondaryImage = [
+    ...(product.images || []),
+    ...(product.detailImages || []),
+  ].find((img) => img && img !== product.imageUrl);
 
-  // Determine dynamic badge based on stock and series
+  // Minimalist boutique badge: show only actionable stock states (no cluttered promo labels)
   let badgeText = '';
   let badgeCnText = '';
   let badgeStyle = '';
@@ -214,47 +217,24 @@ const ProductCard: React.FC<ProductCardProps> = ({
   const hasPreorder = Number(product.stock || 0) <= 0;
   const isSoldOut = product.inStock === false;
   const isLowStock = !isSoldOut && product.stock !== undefined && product.stock > 0 && product.stock <= 2;
-  const isNewArrival = !isSoldOut && !isLowStock && (product.series === "Cippy Sweet" || product.series === "Cippy Summer");
 
   if (hasPreorder && !isSoldOut) {
     badgeText = 'Preorder';
     badgeCnText = '预购';
-    if (isMinimal) {
-      badgeStyle = 'bg-violet-50 text-violet-700 border-violet-200 uppercase font-mono tracking-wider text-[9px] px-2 py-0.5 rounded-none';
-    } else if (isVintage) {
-      badgeStyle = 'bg-violet-50/95 text-violet-800/90 border-violet-900/15 font-serif italic text-[10px] px-2 py-0.5 rounded-sm';
-    } else {
-      badgeStyle = 'bg-violet-50/95 text-violet-600 border-violet-100 font-sans font-semibold text-[10px] px-2.5 py-0.5 rounded-full';
-    }
+    badgeStyle = 'bg-[#F7F3EC]/95 text-[#392A27] border-[#E7DDD6] font-sans tracking-wider uppercase text-[9px] px-2 py-0.5';
   } else if (isSoldOut) {
     badgeText = 'Sold Out';
     badgeCnText = '售罄';
-    badgeStyle = 'bg-zinc-100/95 text-zinc-500 border-zinc-200 font-sans font-semibold text-[10px] px-2.5 py-0.5 rounded-full';
-  } else if (isLowStock) {
-    badgeText = product.stock === 1 ? 'Only 1 Left' : 'Low Stock';
-    badgeCnText = product.stock === 1 ? '仅剩 1 件' : '仅余极少';
-    if (isMinimal) {
-      badgeStyle = 'bg-orange-50 text-orange-700 border-orange-200 uppercase font-mono tracking-wider text-[9px] px-2 py-0.5 rounded-none';
-    } else if (isVintage) {
-      badgeStyle = 'bg-amber-50/95 text-amber-900/90 border-amber-900/15 font-serif italic text-[10px] px-2 py-0.5 rounded-sm';
-    } else {
-      badgeStyle = 'bg-rose-50/95 text-rose-600 border-rose-100 font-sans font-semibold text-[10px] px-2.5 py-0.5 rounded-full';
-    }
-  } else if (isNewArrival) {
-    badgeText = 'New Arrival';
-    badgeCnText = '新品上架';
-    if (isMinimal) {
-      badgeStyle = 'bg-zinc-900 text-white border-zinc-900 uppercase font-mono tracking-wider text-[9px] px-2 py-0.5 rounded-none';
-    } else if (isVintage) {
-      badgeStyle = 'bg-[#FAF6EC] text-amber-800 border-amber-900/10 font-serif italic text-[10px] px-2 py-0.5 rounded-sm';
-    } else {
-      badgeStyle = 'bg-sky-50/95 text-sky-600 border-sky-100 font-sans font-semibold text-[10px] px-2.5 py-0.5 rounded-full';
-    }
+    badgeStyle = 'bg-zinc-100/95 text-zinc-500 border-zinc-200 font-sans tracking-wider uppercase text-[9px] px-2 py-0.5';
+  } else if (isLowStock && product.stock === 1) {
+    badgeText = 'Last Piece';
+    badgeCnText = '最后 1 件';
+    badgeStyle = 'bg-[#EEDDE0]/95 text-[#392A27] border-[#DFC4C9] font-sans tracking-wider uppercase text-[9px] px-2 py-0.5';
   }
 
   const badgeMarkup = badgeText ? (
-    <div className={`absolute top-13 right-3 z-10 flex items-center justify-center border shadow-2xs transition-all duration-300 group-hover:scale-105 ${badgeStyle}`}>
-      <span className="leading-none">{lang === 'zh' ? badgeCnText : badgeText}</span>
+    <div className={`absolute top-2.5 left-2.5 z-20 flex items-center justify-center border ${badgeStyle}`}>
+      <span className="leading-none font-medium">{lang === 'zh' ? badgeCnText : badgeText}</span>
     </div>
   ) : null;
 
@@ -264,97 +244,95 @@ const ProductCard: React.FC<ProductCardProps> = ({
       className={`flex flex-col justify-between overflow-hidden relative group h-full ${activeArchetype.cardStyle}`}
       id={`product-card-${product.id}`}
     >
-      {/* Decorative Brand Star in corners - Only for storybook & vintage */}
-      {!isMinimal && (
-        <div className="absolute top-3 left-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-20">
-          <Sparkles className={`w-4 h-4 ${isVintage ? 'text-amber-800/40' : 'text-yellow-400'} animate-star-float`} />
-        </div>
-      )}
-
-      {/* Main image container / Vector representation */}
+      {/* Main image container */}
       <div 
         onClick={handleCardClick}
-        className={`h-72 bg-gradient-to-b ${product.bgGradient} flex items-center justify-center relative p-4 border-b overflow-hidden cursor-pointer ${
-          isMinimal ? 'border-zinc-200' : isVintage ? 'border-amber-900/10' : 'border-[var(--theme-primary-soft)]/50'
+        className={`h-72 bg-[#F3EDE6] flex items-center justify-center relative overflow-hidden cursor-pointer ${
+          isMinimal ? 'border-0' : isVintage ? 'border-b border-amber-900/10' : 'border-b border-[#E7DDD6]'
         }`}
       >
         {badgeMarkup}
 
-        {/* Floating Heart Icon Overlay with pulse animation on save */}
+        {/* Minimal wishlist heart */}
         <motion.button
-          whileHover={{ scale: 1.15 }}
-          whileTap={{ scale: 0.9 }}
-          animate={isPulsing ? { scale: [1, 1.45, 0.85, 1.15, 1] } : { scale: 1 }}
-          transition={isPulsing ? { duration: 0.5, ease: "easeInOut" } : { duration: 0.2 }}
+          whileHover={{ scale: 1.08 }}
+          whileTap={{ scale: 0.92 }}
+          animate={isPulsing ? { scale: [1, 1.3, 0.9, 1.1, 1] } : { scale: 1 }}
+          transition={isPulsing ? { duration: 0.45, ease: "easeInOut" } : { duration: 0.2 }}
           onClick={(e) => {
             e.stopPropagation();
             if (onToggleWishlist) {
               onToggleWishlist(product);
             }
           }}
-          className={`absolute top-3 right-3 z-30 p-2 rounded-full backdrop-blur-md shadow-sm border transition-all duration-300 flex items-center justify-center cursor-pointer ${
+          className={`absolute top-2.5 right-2.5 z-30 p-1.5 rounded-full backdrop-blur-xs border transition-all duration-200 flex items-center justify-center cursor-pointer ${
             isWishlisted
-              ? 'bg-[#FFF0F2] border-pink-200 text-[#B96A73]'
-              : 'bg-white/90 hover:bg-white border-zinc-200/60 text-zinc-400 hover:text-[#B96A73]'
+              ? 'bg-[#EEDDE0] border-[#C99FA5] text-[#392A27]'
+              : 'bg-white/80 hover:bg-white border-white/60 text-[#705F5B] hover:text-[#392A27]'
           }`}
           title={isWishlisted ? (lang === 'zh' ? '从收藏夹移除' : 'Remove from Saves') : (lang === 'zh' ? '加入收藏夹' : 'Save to Wishlist')}
         >
-          <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-[#B96A73]' : ''}`} />
+          <Heart className={`w-3.5 h-3.5 ${isWishlisted ? 'fill-[#C99FA5] text-[#392A27]' : ''}`} />
         </motion.button>
 
-        {onToggleCompare && (
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              onToggleCompare(product);
-            }}
-            className={`absolute top-3 left-3 z-25 px-2.5 py-1 rounded-full backdrop-blur-md transition-all duration-300 shadow-sm flex items-center justify-center gap-1 border font-sans text-[10px] font-bold ${
-              isComparing 
-                ? 'bg-[#B96A73] text-white border-[#B96A73]' 
-                : 'bg-white/90 hover:bg-white text-zinc-600 hover:text-[#B96A73] border-zinc-200/60 hover:scale-105'
-            }`}
-            title={lang === 'zh' ? '加入对比' : 'Add to Compare'}
-          >
-            <GitCompare className={`w-3 h-3 ${isComparing ? 'animate-pulse' : ''}`} />
-            <span>
-              {isComparing 
-                ? (lang === 'zh' ? '已加入对比' : 'Comparing') 
-                : (lang === 'zh' ? '加入对比' : 'Compare')}
-            </span>
-          </button>
-        )}
+        {/* Subtle floating bag quick-add trigger (appears cleanly in corner instead of clunky bottom button) */}
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            if (window.innerWidth < 768) {
+              if (showColorPicker || availableSizes.length > 1) handleCardClick();
+              else handleAdd();
+            } else {
+              setQuickAddOpen(open => !open);
+            }
+          }}
+          aria-expanded={quickAddOpen}
+          title={lang === 'zh' ? '快速加入购物袋' : 'Quick Add'}
+          className={`absolute bottom-2.5 right-2.5 z-30 p-2 rounded-full backdrop-blur-xs border transition-all duration-200 flex items-center justify-center cursor-pointer ${
+            addedAnimation
+              ? 'bg-emerald-600 border-emerald-600 text-white opacity-100'
+              : quickAddOpen
+              ? 'bg-[#392A27] border-[#392A27] text-[#F7F3EC] opacity-100'
+              : 'bg-white/88 hover:bg-[#392A27] hover:text-[#F7F3EC] border-white/70 text-[#392A27] opacity-95 md:opacity-0 md:group-hover:opacity-100'
+          }`}
+        >
+          {addedAnimation ? <Check className="w-3.5 h-3.5" /> : <ShoppingBag className="w-3.5 h-3.5" />}
+        </button>
+
         {product.imageUrl ? (
           <a
             href={`/?product=${encodeURIComponent(product.id)}`}
             onClick={(event) => { event.stopPropagation(); if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); handleCardClick(); }}
-            className="relative w-full h-full flex items-center justify-center overflow-hidden rounded-xl"
+            className="relative block w-full h-full overflow-hidden"
             aria-label={lang === 'zh' ? `查看 ${product.cnName}` : `View ${product.name}`}
           >
             <img loading="lazy" decoding="async"
               src={product.imageUrl}
-              alt={lang === 'zh' ? product.cnName : product.name}
+              alt={lang === 'zh' ? `${product.cnName} - Cippy 马来西亚小个子韩系女装` : `${product.name} - Cippy Malaysia Korean Womenswear`}
               referrerPolicy="no-referrer"
-              className={`w-full h-full object-cover transition-all duration-750 transform ${
-                isMinimal ? 'group-hover:scale-102' : 'group-hover:scale-108 group-hover:rotate-1'
-              }`}
+              className="w-full h-full object-cover block transition-transform duration-500 group-hover:scale-[1.03]"
             />
-            {/* Elegant overlay gradient to make cards feel soft and blended */}
-            <div className="absolute inset-0 bg-gradient-to-t from-white/10 to-transparent pointer-events-none" />
+            {secondaryImage && (
+              <img loading="lazy" decoding="async"
+                src={secondaryImage}
+                alt=""
+                referrerPolicy="no-referrer"
+                className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              />
+            )}
           </a>
         ) : (
-          /* Large vector silhouette fallback */
-          <div className={`transition-all duration-500 transform ${
-            isMinimal ? 'group-hover:scale-102' : 'group-hover:scale-105 group-hover:rotate-1'
-          } relative z-10 w-full h-full flex items-center justify-center`}>
+          /* Vector silhouette fallback */
+          <div className="transition-transform duration-500 group-hover:scale-105 relative z-10 w-full h-full flex items-center justify-center">
             {product.svgPath && (
               <svg
                 viewBox="0 0 100 100"
                 fill="none"
-                className="w-40 h-40 filter drop-shadow-md"
+                className="w-36 h-36"
                 style={{ color: product.color }}
               >
                 <path d={product.svgPath} fill="currentColor" />
-                {/* Fine stitch detail overlay */}
                 <path
                   d={product.svgPath}
                   stroke="#FFF"
@@ -367,27 +345,14 @@ const ProductCard: React.FC<ProductCardProps> = ({
           </div>
         )}
 
-        {/* Brand category badge */}
-        <span className={`absolute bottom-3 right-3 bg-white/95 backdrop-blur-xs px-2.5 py-0.5 text-[9px] uppercase border font-medium transition-opacity duration-200 ${quickAddOpen ? 'md:opacity-0' : ''} ${
-          isMinimal 
-            ? 'border-zinc-300 font-mono text-zinc-600 rounded-none' 
-            : isVintage 
-            ? 'border-amber-900/20 font-serif text-amber-900/80 italic rounded-md' 
-            : 'border-[var(--theme-primary-soft)]/60 font-mono text-zinc-500 rounded-full'
-        }`}>
-          {lang === 'zh'
-            ? ({ dresses: '连衣裙', sets: '套装', tops: '上装', bottoms: '下装', outerwear: '外套' } as Record<string, string>)[product.category] || product.category
-            : product.category}
-        </span>
-
-        {/* Desktop only: explicit click-to-open Quick Add panel. */}
+        {/* Desktop only: explicit click-to-open Quick Add panel */}
         <div 
           onClick={(e) => e.stopPropagation()} 
-          className={`hidden md:flex absolute inset-x-0 bottom-0 bg-white/95 backdrop-blur-md p-4 transition-transform duration-300 ease-out z-15 flex-col gap-2.5 border-t border-[#FBEBF0]/85 shadow-md ${quickAddOpen ? 'translate-y-0' : 'translate-y-full'}`}
+          className={`hidden md:flex absolute inset-x-0 bottom-0 bg-[#FFFDFB]/95 backdrop-blur-md p-3.5 transition-transform duration-300 ease-out z-25 flex-col gap-2.5 border-t border-[#E7DDD6] shadow-md ${quickAddOpen ? 'translate-y-0' : 'translate-y-full'}`}
         >
           <div className="flex items-center justify-between">
-            <span className={`text-[10px] tracking-wider font-bold text-zinc-400 uppercase ${activeArchetype.fontBody}`}>
-              {lang === 'zh' ? '快速加入' : 'Quick Add'}
+            <span className="text-[10px] tracking-wider font-semibold text-[#705F5B] uppercase">
+              {lang === 'zh' ? '快速选择' : 'Quick Add'}
             </span>
             <div className="flex gap-1.5">
               {availableSizes.map((sz) => (
@@ -397,10 +362,10 @@ const ProductCard: React.FC<ProductCardProps> = ({
                     e.stopPropagation();
                     setSelectedSize(sz);
                   }}
-                  className={`w-7 h-6 font-semibold border text-[10px] transition-all duration-200 cursor-pointer rounded-md ${
+                  className={`w-7 h-6 font-semibold border text-[10px] transition-all duration-200 cursor-pointer ${
                     selectedSize === sz
-                      ? `border-[var(--theme-primary-soft)] ${activeTheme.softBg} ${activeTheme.primaryText}`
-                      : `border-zinc-200 text-zinc-400 hover:border-[var(--theme-primary-soft)] hover:${activeTheme.primaryText}`
+                      ? 'border-[#392A27] bg-[#392A27] text-[#F7F3EC]'
+                      : 'border-[#E7DDD6] text-[#705F5B] hover:border-[#C99FA5] hover:text-[#392A27]'
                   }`}
                 >
                   {sizeLabel(sz, storeLang)}
@@ -411,7 +376,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
 
           {showColorPicker && (
             <div className="flex items-center justify-between gap-2">
-              <span className={`text-[10px] tracking-wider font-bold text-zinc-400 uppercase shrink-0 ${activeArchetype.fontBody}`}>
+              <span className="text-[10px] tracking-wider font-semibold text-[#705F5B] uppercase shrink-0">
                 {lang === 'zh' ? '颜色' : 'Color'}
               </span>
               <div className="flex gap-1.5 flex-wrap justify-end">
@@ -427,8 +392,8 @@ const ProductCard: React.FC<ProductCardProps> = ({
                       }}
                       title={colorLabel(col, lang)}
                       className={`relative rounded-full border-2 transition-all cursor-pointer overflow-hidden flex items-center justify-center ${
-                        selectedColor === col ? 'border-[#B96A73]' : 'border-zinc-200'
-                      } ${swatchImg ? 'w-6 h-6' : 'px-2 h-6 text-[9px] font-semibold whitespace-nowrap ' + (selectedColor === col ? 'text-[#B96A73] bg-[#FFF0F2]' : 'text-zinc-600')}`}
+                        selectedColor === col ? 'border-[#392A27]' : 'border-[#E7DDD6]'
+                      } ${swatchImg ? 'w-6 h-6' : 'px-2 h-6 text-[9px] font-semibold whitespace-nowrap ' + (selectedColor === col ? 'text-[#392A27] bg-[#EEDDE0]' : 'text-[#705F5B]')}`}
                     >
                       {swatchImg ? (
                         <>
@@ -452,16 +417,12 @@ const ProductCard: React.FC<ProductCardProps> = ({
               e.stopPropagation();
               handleAdd();
             }}
-            className={`w-full py-2 font-semibold text-xs transition-all duration-300 flex items-center justify-center gap-1.5 cursor-pointer shadow-xs ${
-              isMinimal ? 'rounded-none font-mono tracking-widest uppercase' : isVintage ? 'rounded-sm font-serif italic' : 'rounded-xl font-sans'
-            } ${
+            className={`w-full py-2 font-semibold text-xs transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer ${
               addedAnimation
-                ? 'bg-emerald-500 text-white shadow-emerald-100'
+                ? 'bg-[#4D3A36] text-[#F7F3EC]'
                 : sizeRequiredHint || colorRequiredHint
-                ? 'bg-red-400 text-white'
-                : isMinimal
-                ? 'bg-zinc-900 hover:bg-zinc-800 text-white'
-                : `${activeTheme.primaryBg} ${activeTheme.primaryHover} text-white hover:shadow-md ${activeTheme.btnShadow}`
+                ? 'bg-[#9E6F76] text-[#FFFDFB]'
+                : 'bg-[#392A27] hover:bg-[#2A1E1C] text-[#F7F3EC]'
             }`}
           >
             {addedAnimation ? (
@@ -485,77 +446,39 @@ const ProductCard: React.FC<ProductCardProps> = ({
         </div>
       </div>
 
-      {/* Details Section */}
-      <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
-        {/* Price tier, localized title and price */}
-        <div className="space-y-1">
-          <div className="flex items-center justify-between gap-2">
-            <span className={`product-tier text-[9px] font-bold uppercase tracking-[0.12em] ${activeTheme.accentText}`}>
-              {getPriceTier(product.price).emoji} {lang === 'zh' ? getPriceTier(product.price).zh : getPriceTier(product.price).en}
-            </span>
-            <span className="product-price font-mono text-xs text-zinc-400 shrink-0">
+      {/* Clean 2-Line Boutique Details (Taobao / Korean Showroom style) */}
+      <div className="pt-2.5 flex-1 flex flex-col justify-between space-y-1">
+        <h3 className={`${activeArchetype.fontTitle} font-medium text-[#392A27] text-sm leading-snug tracking-tight group-hover:text-[#9A7680] transition-colors duration-200 line-clamp-2`}>
+          <a href={`/?product=${encodeURIComponent(product.id)}`} onClick={(event) => { if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); handleCardClick(); }}>
+            {lang === 'zh' ? product.cnName : product.name}
+          </a>
+        </h3>
+        <div className="flex items-center justify-between gap-2 pt-0.5">
+          <div className="flex items-baseline gap-2 shrink-0">
+            <span className="product-price font-sans text-xs font-semibold text-[#392A27] whitespace-nowrap shrink-0">
               RM {product.price}
             </span>
+            <span className="text-[10px] text-[#9B8984] whitespace-nowrap">
+              {availableSizes.slice(0, 2).map(s => sizeLabel(s, storeLang)).join('/')}
+            </span>
           </div>
-          <h3 className={`${activeArchetype.fontTitle} font-bold text-zinc-800 text-sm md:text-base leading-snug tracking-tight group-hover:${activeTheme.primaryText} transition-colors duration-200`}>
-            <a href={`/?product=${encodeURIComponent(product.id)}`} onClick={(event) => { if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); handleCardClick(); }}>
-              {lang === 'zh' ? product.cnName : product.name}
-            </a>
-          </h3>
+          {showColorPicker && (
+            <div className="flex items-center gap-1 min-w-0 overflow-hidden justify-end">
+              {colorOptions.slice(0, 4).map((col) => {
+                const swatchImg = product.color_images?.[col];
+                return swatchImg ? (
+                  <span key={col} title={colorLabel(col, lang)} className="w-3.5 h-3.5 rounded-full overflow-hidden border border-[#D8CDC6] shrink-0">
+                    <img src={swatchImg} alt={colorLabel(col, lang)} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+                  </span>
+                ) : (
+                  <span key={col} title={colorLabel(col, lang)} className="text-[9px] text-[#8A7773] bg-[#F7F3EC] px-1.5 py-0.5 border border-[#E7DDD6] truncate max-w-[64px]">
+                    {colorLabel(col, lang)}
+                  </span>
+                );
+              })}
+            </div>
+          )}
         </div>
-
-        {/* Short description */}
-        {(lang === 'zh' && product.cnDescription ? product.cnDescription : product.description) && (
-          <p className={`product-description text-xs text-zinc-500 leading-relaxed text-justify line-clamp-2 ${activeArchetype.fontBody}`}>
-            {lang === 'zh' && product.cnDescription ? product.cnDescription : product.description}
-          </p>
-        )}
-
-        <div className="pt-1.5 mt-auto">
-          {/* Mobile: one unambiguous action. Variant products open their details. */}
-          <button
-            onClick={showColorPicker || availableSizes.length > 1 ? handleCardClick : handleAdd}
-            className={`cippy-product-mobile-action md:hidden w-full py-2.5 font-semibold text-xs transition-all duration-300 flex items-center justify-center gap-1.5 cursor-pointer shadow-xs ${
-              isMinimal ? 'rounded-none font-mono tracking-widest uppercase' : isVintage ? 'rounded-sm font-serif italic' : 'rounded-xl font-sans'
-            } ${
-              addedAnimation
-                ? 'bg-emerald-500 text-white shadow-emerald-100'
-                : isMinimal
-                ? 'bg-zinc-900 hover:bg-zinc-800 text-white'
-                : `${activeTheme.primaryBg} ${activeTheme.primaryHover} text-white hover:shadow-md ${activeTheme.btnShadow}`
-            }`}
-          >
-            {addedAnimation ? (
-              <>
-                <Check className="w-4 h-4" /> {lang === 'zh' ? '已加入购物袋！' : 'Added to Bag!'}
-              </>
-            ) : showColorPicker || availableSizes.length > 1 ? (
-              <>{lang === 'zh' ? '选择款式' : 'View Options'}</>
-            ) : (
-              <>
-                <ShoppingBag className="w-3.5 h-3.5" /> {selectedIsPreorder
-                  ? (lang === 'zh' ? '预购' : 'Preorder')
-                  : (lang === 'zh' ? '加入购物车' : 'Add to Cart')}
-              </>
-            )}
-          </button>
-
-          {/* Desktop: Quick Add is opt-in and no longer appears unexpectedly on hover. */}
-          <button
-            type="button"
-            onClick={() => setQuickAddOpen(open => !open)}
-            aria-expanded={quickAddOpen}
-            className={`hidden md:flex w-full py-2.5 font-semibold text-xs transition-all duration-300 items-center justify-center gap-1.5 cursor-pointer border ${
-              isMinimal ? 'rounded-none font-mono tracking-widest uppercase border-zinc-800' : isVintage ? 'rounded-sm font-serif italic border-amber-900/20' : 'rounded-xl font-sans border-[var(--theme-primary-soft)] text-zinc-700 hover:bg-[var(--theme-primary-soft)]/10'
-            }`}
-          >
-            <ShoppingBag className="w-3.5 h-3.5" />
-            {quickAddOpen
-              ? (lang === 'zh' ? '收起选项' : 'Close Options')
-              : (lang === 'zh' ? '快速加入' : 'Quick Add')}
-          </button>
-        </div>
-
       </div>
     </div>
   );

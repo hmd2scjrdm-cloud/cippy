@@ -1,0 +1,50 @@
+# Cippy Malaysia (Cippy KL)
+
+> Korean-inspired romantic womenswear & petite edit curated in Kuala Lumpur, Malaysia. Designed for petite frames (150–162cm, S–M / Freesize), priced in Malaysian Ringgit (RM / MYR), with nationwide delivery across Malaysia and shipping to Singapore.
+
+## Store Facts
+- Website: https://cippy.vercel.app/
+- Chinese Version: https://cippy.vercel.app/?lang=zh
+- Location: Kuala Lumpur, Malaysia (MY-14)
+- Instagram: https://www.instagram.com/cippy.kl/
+- Customer Support (WhatsApp): +601120861073 (Mon–Fri, 10am–6pm MYT)
+- Currency: MYR (RM)
+- Target Fit: Petite-friendly Korean silhouettes (S–M, typically 150–162cm / under 60kg), with flat-lay garment measurements (cm) on product pages.
+- Ready Stock Dispatch: 1–3 working days via Malaysian courier.
+- Preorder Dispatch: Ships within 7–21 working days.
+- Return Policy: 24-hour return/exchange window after delivery with a complete unboxing video (size exchanges are not accepted).
+
+## Collections
+- [Cippy Malaysia | Korean Romantic Wardrobe & Petite Edit](https://cippy.vercel.app/)
+- [Shop All Women's Clothing](https://cippy.vercel.app/?collection=all)
+- [Petite Edit (S-M, 150-162cm)](https://cippy.vercel.app/?collection=petite)
+- [Afternoon Seoul Korean Edit](https://cippy.vercel.app/?collection=seoul)
+- [Daily Basics](https://cippy.vercel.app/?collection=basics)
+- [Little Dress & Occasion Dresses](https://cippy.vercel.app/?collection=dresses)
+- [Women's Tops](https://cippy.vercel.app/?collection=tops)
+- [Bottoms (Shorts & Wide Pants)](https://cippy.vercel.app/?collection=bottoms)
+- [Mini & A-Line Skirts](https://cippy.vercel.app/?collection=skirts)
+- [Cardigans & Outerwear](https://cippy.vercel.app/?collection=outerwear)
+- [Matching Outfit Sets](https://cippy.vercel.app/?collection=sets)
+
+## Current Catalog (20 items, updated 2026-12-02)
+- [White Halter Set (纯欲挂脖绑带两件套)](https://cippy.vercel.app/?product=a03b81ad-7412-420d-ab79-abe6c941d97e): RM 60 | Sets | In Stock — 简约又带点小性感的白色套装 ♡ 柔和的奶油白色搭配挂脖绑带设计，露出肩颈线条，胸前的小蝴蝶结增添了一点甜美感。 上衣采用自然垂坠的宽松剪裁，搭配微微收拢的下摆，修饰腰线又不会太贴身。 下身搭配简约修身短裙，整体干净利落，视觉上拉长身材比例。 一整套穿起来温柔又有气质，也可以分开搭
+- [Mint Dot Set (薄荷波点套装)](https://cippy.vercel.app/?product=207818cb-9d81-4ce4-91c4-1cb725ead562): RM 52 | Sets | Preorder — 薄荷绿上衣 × 奶油白小波点短裙 清清爽爽的薄荷绿，搭配俏皮的小波点，满满的韩系初恋感！温柔又不失少女感 ♡ 而且这次两款短裙都自带安全裤！ 不用另外搭配，穿起来更方便、更安心 🎀
+- [Cocoa Dot Set (可可波点套装)](https://cippy.vercel.app/?product=b79c7e76-6c9e-4b79-bdb7-5d1b9439d47b): RM 52 | Sets | In Stock — Brown Baby Tee + Polka Dot Mini Skirt 巧克力棕上衣 × 棕色大波点短裙 浓浓的复古少女氛围！深棕色真的很显气质，搭配同色系波点短裙，日常出门、约会、拍照都很适合。 🍫Cocoa Dot Set 上衣尺寸 - 胸围：76cm - 衣长：52c
+- [Baby Tee Collection (短款BabyTee系列)](https://cippy.vercel.app/?product=25b15dd2-2d03-4497-9b6f-6d640b69b179): RM 24 | Dresses | In Stock — Mia 螺纹 Baby Tee 修身短版设计，采用柔软螺纹面料，搭配微微 V 领剪裁，更显锁骨和颈部线条，整体看起来更精致、显瘦。日常搭配牛仔裤、短裙或短裤都很好看。 颜色：白色 尺码：Free Size Lola 纯棉 Baby Tee 简约百搭的日常短款 Baby Tee，采
+- [ELLIE PADDED TANK (自带胸垫修身背心)](https://cippy.vercel.app/?product=6083dbb3-1a39-49d4-a8f5-cdb99f70022b): RM 16 | Tops | In Stock — An effortless basic tank you'll keep reaching for ♡ Fitted without feeling tight -- it skims the body naturally for a clean, simple silhouet
+- [Recess Pup | Dachshund Knit & Jogger Set (课间腊肠狗｜针织卫裤两件套)](https://cippy.vercel.app/?product=44fd6a7a-23dd-48b0-b7be-1ecef3fdca07): RM 60 | Sets | In Stock
+- [Campus Bow | Knit Top & Pleated Skirt Set (学院蝴蝶结｜针织上衣松紧半身裙两件套)](https://cippy.vercel.app/?product=989d3feb-d604-4afe-952f-8cbea45c3bbc): RM 60 | Sets | Preorder
+- [Kewpie Hug Tee (丘比特拥抱｜复古印花短袖)](https://cippy.vercel.app/?product=79de12d4-9a62-4048-a5a9-e500f384aa48): RM 18 | womenswear | Preorder
+- [Lazy Sunday | Adjustable Cami & Cardigan Set (慵懒周日｜可调节吊带背心开衫两件套)](https://cippy.vercel.app/?product=4a1c3892-e16d-44a3-a970-237cbf37ef2e): RM 35 | womenswear | Preorder
+- [Flattering Silhouette | Waist-Fit Crewneck Ribbed Tee (版型超正圆领T｜修身收腰螺纹短袖)](https://cippy.vercel.app/?product=e59bbfe1-abfa-439f-b433-88eb20d9d011): RM 15 | womenswear | In Stock — 版型超级正的圆领T！螺纹面料，清爽透气。特别添加修身收腰设计。 Freesize 均码（适合体重 45-50kg 可穿）
+- [Navy Muse｜Lace Halter Dress (海军蓝缪斯｜蕾丝挂脖裙)](https://cippy.vercel.app/?product=5205d0ee-6fc6-48f3-9a37-c151381ff33b): RM 52 | Dresses | In Stock
+- [First Love | Floral Lace Mini Dress (初恋｜碎花蕾丝连衣裙)](https://cippy.vercel.app/?product=f0b63670-1b4e-4eed-9f4c-1b5396cc67c9): RM 80 | womenswear | In Stock
+- [Soft Sunday | Simple A-Line Skirt (周日心情｜简约纯色高腰A字包臀短裙)](https://cippy.vercel.app/?product=573351cc-0215-4fb2-b1f5-c6c6908b481f): RM 32 | womenswear | In Stock
+- [Morning Muse | Draped Wide-Leg Pants (晨间缪斯｜休闲垂感显瘦阔腿长裤)](https://cippy.vercel.app/?product=e26470ef-5ffc-48de-aad4-1521e6b5a32d): RM 40 | bottom | In Stock
+- [Everyday Essential | Drawstring Casual Shorts (日常必备｜抽绳休闲短裤)](https://cippy.vercel.app/?product=bef1b190-bd86-4e1f-b3c4-c2ce24c79bca): RM 36 | womenswear | In Stock
+- [Campus Diary | Navy Dachshund Embroidered Tube Top + Grey Ruffle Skirt Set (校园日记｜深蓝腊肠狗刺绣抹胸 + 灰色层叠蛋糕裙)](https://cippy.vercel.app/?product=8063d07c-3062-4f2a-bc71-fc7d73b62803): RM 80 | set | In Stock
+- [Seoul Street | Tie-Front Puff Sleeve Top (首尔街拍｜泡泡袖上衣)](https://cippy.vercel.app/?product=90d8f406-18e1-499d-8e16-3797b3e49bb7): RM 42 | womenswear | In Stock
+- [Paris Girl | Cream Polka Dot Cami Dress Set (巴黎少女｜奶白波点吊带连衣裙套装)](https://cippy.vercel.app/?product=33fa56e3-cafb-4502-82b6-0a5035b0cf3c): RM 120 | womenswear | In Stock
+- [Seoul Girl | Grey-Brown Knit Tee + Dark Brown Lace Cami · Adjustable Straps (首尔少女｜灰棕色针织短袖 + 深棕蕾丝吊带内搭～吊带可调节)](https://cippy.vercel.app/?product=e3791f4a-949d-41eb-8e45-d091708ba5b2): RM 120 | dress | In Stock
+- [Bali Afternoon | Matcha Jacquard Mini Dress · Adjustable Fit (巴厘岛午后｜抹茶绿提花吊带连衣裙～修身可调节)](https://cippy.vercel.app/?product=4cf8db77-23f6-4da8-bb58-50a1026a4b2e): RM 52 | womenswear | In Stock

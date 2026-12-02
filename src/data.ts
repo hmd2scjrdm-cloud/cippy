@@ -3,46 +3,47 @@ import { Product, StoryChapter } from './types';
 export const storybookChapters: StoryChapter[] = [
   {
     id: 1,
-    title: "Chapter I: Silent Structures & Airy Grace",
-    cnTitle: "第一章：无声结构与纯净美学",
-    subtitle: "Absolute freedom of movement & muted elegance",
-    cnSubtitle: "自由舒展的剪裁与不费力优雅",
-    content: "At Cippy, we believe that garments should never confine you. Our loose-fitting philosophy is a love letter to the relaxed Korean aesthetic—tailored with premium drapes that flow with your body, creating a fairytale silhouette that is both high-end and deeply comforting.",
-    cnContent: "在 Cippy，我们深信衣物不该是拘束。我们的‘韩系宽松美学’是一首献给随性生活的抒情诗——选用高端垂坠面料，随着身体的律动起伏，营造出既高级又温暖舒适的童话廓形。",
+    title: "Seoul Afternoon · 首尔午后",
+    cnTitle: "首尔午后 · Seoul Afternoon",
+    subtitle: "Lace collars, soft knits & effortless daily silhouettes",
+    cnSubtitle: "蕾丝领口、软糯针织与随性韩系日常",
+    content: "At Cippy, everyday dressing starts with pieces you naturally reach for—soft lace trims, flattering waistlines, and airy Korean proportions made for cafe afternoons and unhurried days.",
+    cnContent: "在 Cippy，日常穿搭从让人感到自在又精致的细节开始——温柔蕾丝花边、利落收腰线条与宽松适度的韩系比例，轻松融入咖啡馆午后与每一个寻常日子。",
     illustrationType: "dress",
-    image: "/assets/journal/chapter-1.webp"
+    image: "/assets/brand/faux-real-hanger-single.webp"
   },
   {
     id: 2,
-    title: "Chapter II: Ready-to-Wear Magic",
-    cnTitle: "第二章：即穿即美的日常魔法",
-    subtitle: "Effortless styling for the modern dreamer",
-    cnSubtitle: "无需费心搭配，穿上即是梦境主角",
-    content: "True luxury is effortless. Every Cippy piece is meticulously curated to be the main character of your daily look. No complicated styling required—simply wear, adjust the delicate premium details, and step out into your day with confidence and whimsical beauty.",
-    cnContent: "真正的奢华是毫不费力的。Cippy 的每一件 Ready-to-Wear（成衣）都经过精心雕琢，旨在成为你日常穿搭的绝对主角。无需繁复的搭配技巧——轻轻穿上，系好带子，便能自信走入童话般的日常。",
+    title: "Art Studio Girl · 艺术系学姐",
+    cnTitle: "艺术系学姐 · Art Studio Girl",
+    subtitle: "Lace-collar knits, plaid skirts & effortless sets",
+    cnSubtitle: "复古学院格纹、方领蕾丝与温柔千金叠穿",
+    content: "Sweetness with effortless taste. From lace-collar long sleeves and plaid skirts to square-neck buttoned cardigans, every piece feels curated for gallery walks, cafe afternoons, and cozy weekends.",
+    cnContent: "不必用力打扮就有自己的味道。从蕾丝花边长袖、斜纹格半裙到方领纽扣针织，每件单品都能直接搭出温柔松弛的学院千金感。",
     illustrationType: "bow",
-    image: "/assets/journal/chapter-2.webp"
+    image: "/assets/brand/faux-real-exp5-floor.webp"
   },
   {
     id: 3,
-    title: "Chapter III: The S & M Fit Philosophy",
-    cnTitle: "第三章：专属于 S 与 M 的合身哲学",
-    subtitle: "REFINED PROPORTIONS FOR A BEAUTIFUL EVERYDAY FIT",
-    cnSubtitle: "为日常穿着反复调整的细腻比例",
-    content: "We focus on S and M sizing so every silhouette can be adjusted with greater attention to proportion. From the neckline and waist placement to the overall length and drape, each detail is considered to create a flattering fit that feels comfortable, feminine and easy to wear.",
-    cnContent: "我们专注于 S 与 M 两个尺码，让每一件衣服的比例都能获得更细致的调整。从领口、腰线到衣长与垂坠度，我们反复琢磨每一个细节，让衣服自然贴合身形，穿起来舒适、显比例，同时保留 Cippy 独有的温柔感。",
+    title: "Petite Edit · 小个子精选",
+    cnTitle: "小个子精选 · Petite Edit",
+    subtitle: "PROPORTIONS CURATED FOR 150–162CM FRAMES",
+    cnSubtitle: "为小个子反复考量衣长、裙长与腰线比例",
+    content: "We curate S and M proportions with petite frames in mind—checking skirt lengths, waistline placement, shoulder straps, and drape so you know how every piece sits before ordering.",
+    cnContent: "我们专注筛选更贴合 150–162cm 女生比例的 S 与 M 单品——标注真实衣长、裙长与腰线位置，减少线上挑衣的猜测，不用反复改衣也能穿出好比例。",
     illustrationType: "stars",
-    image: "/assets/journal/chapter-3.webp"
+    image: "/assets/brand/faux-real-4-mirror.webp"
   },
   {
     id: 4,
-    title: "Chapter IV: Made for Malaysian Days",
-    cnTitle: "第四章：为马来西亚日常而选",
-    subtitle: "Breathable weaves tailored for year-round comfort",
-    cnSubtitle: "专为热带气温与冷气房甄选的柔顺触感",
-    content: "Curated for life in Malaysia—from sunny afternoons and café dates to cool classrooms and air-conditioned spaces. Cippy pieces are selected to feel light, comfortable and easy to layer, so you can look lovely without dressing too formally.",
-    cnContent: "为马来西亚的日常生活而精选——从炎热午后、咖啡店约会，到冷气充足的教室与商场。Cippy 重视轻盈、舒适与容易叠穿，让你既可以穿去打卡，也能自然融入上课、逛街和普通生活，不必穿得过分隆重。",
-    illustrationType: "cloud"
+    title: "Little Dress · 温柔大小姐",
+    cnTitle: "温柔大小姐 · Little Dress",
+    subtitle: "Satin & lace mini dresses for birthdays, dates & sweet occasions",
+    cnSubtitle: "为生日拍照、约会晚餐与重要时刻准备的小礼服",
+    content: "From warm afternoon dates to birthday photos and celebrations, Cippy curates bright, romantic little dresses with delicate bows, lace trims, and flattering petite proportions.",
+    cnContent: "从午后约会到生日拍照与特别聚会，Cippy 挑选轻盈梦幻的韩系小礼服——用缎带蝴蝶结、蕾丝细节与小个子友好裙长，留住最温柔的时刻。",
+    illustrationType: "cloud",
+    image: "/assets/brand/faux-real-exp7-stack.webp"
   }
 ];
 

@@ -18,10 +18,9 @@ export default function Logo({ className = "", size = "md" }: LogoProps) {
   return (
     <div className={`flex flex-col items-center select-none ${className}`}>
       <img
-        src="https://pub-0c1693782698482098fa2ba7577d4409.r2.dev/logo/cippylogo.svg.PNG"
+        src="/assets/brand/cippy-logo-cocoa.png"
         alt="Cippy Malaysia"
         className={`${heightClass} w-auto object-contain transition-all duration-300`}
-        referrerPolicy="no-referrer"
       />
     </div>
   );
