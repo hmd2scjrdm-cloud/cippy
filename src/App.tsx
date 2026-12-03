@@ -2755,6 +2755,15 @@ export default function App() {
                 </div>
               ) : isChaewon ? (
                 <div className="cippy-editorial-home">
+                  {/* Brand New Cippy Vol. 01 Drop Teaser (Top Hero) */}
+                  <Vol01TeaserSection
+                    lang={lang}
+                    onBrowseCurrentStock={() => {
+                      selectCollectionCategory('all');
+                      document.getElementById('shop-wall')?.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                  />
+
                   {/* 3-Column Full 3:4 Faux-Real Lookbook Gallery (Uncropped, Taobao/Korean Boutique Feel) */}
                   <div className="cippy-editorial-gallery">
                     <div
@@ -2802,15 +2811,6 @@ export default function App() {
                       ))}
                     </div>
                   </div>
-
-                  {/* Brand New Cippy Vol. 01 Drop Teaser */}
-                  <Vol01TeaserSection
-                    lang={lang}
-                    onBrowseCurrentStock={() => {
-                      selectCollectionCategory('all');
-                      document.getElementById('shop-wall')?.scrollIntoView({ behavior: 'smooth' });
-                    }}
-                  />
 
                   {/* Section 1: Vol. 01 / Vol. 02 Flatlay Collection Showcase */}
                   <section className="cippy-vol-section" aria-label={lang === 'zh' ? 'Vol. 平铺合集' : 'Vol. Flatlay Editions'}>
