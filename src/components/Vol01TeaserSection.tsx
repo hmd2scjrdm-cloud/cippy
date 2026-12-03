@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, Bell, Sparkles, X } from 'lucide-react';
+import { ArrowRight, Bell, X } from 'lucide-react';
 
 interface Vol01Piece {
   id: string;
@@ -38,7 +38,7 @@ const VOL01_PIECES: Vol01Piece[] = [
     descEn: 'Ribbed square-neck knit with adjustable empire drawstring bow for an effortless waist-cinched silhouette.',
     descZh: '方领露锁骨版型搭配可调节高腰抽绳蝴蝶结，显瘦收腰又温柔。',
     flatlayImage: '/assets/vol01/flat-bow-knit.webp',
-    onBodyImage: '/assets/vol01/hangers-3-skirt.webp',
+    onBodyImage: '/assets/vol01/flat-bow-knit.webp',
   },
   {
     id: 'ivory-collar-tee',
@@ -111,16 +111,10 @@ export default function Vol01TeaserSection({ lang, onBrowseCurrentStock }: Vol01
       <div className="cippy-teaser-hero">
         <div className="cippy-teaser-hero-media">
           <img
-            src="/assets/vol01/hangers-7.webp"
-            alt="Brand New Cippy Vol. 01 capsule tops on wooden hangers"
+            src="/assets/vol01/hangers-7-ig.webp"
+            alt="Brand New Cippy Vol. 01 — Dropping Tomorrow 04 Dec"
             loading="eager"
           />
-          <div className="cippy-teaser-media-overlay">
-            <span className="cippy-teaser-pill">
-              <Sparkles className="w-3.5 h-3.5" />
-              {lang === 'zh' ? '明日上线 · 12月4日' : 'DROPPING TOMORROW · 04 DEC'}
-            </span>
-          </div>
         </div>
 
         <div className="cippy-teaser-hero-body">
@@ -187,27 +181,31 @@ export default function Vol01TeaserSection({ lang, onBrowseCurrentStock }: Vol01
       </div>
 
       <div className="cippy-teaser-grid">
-        {VOL01_PIECES.map((piece) => (
-          <button
-            key={piece.id}
-            type="button"
-            onClick={() => setSelectedPiece(piece)}
-            className="cippy-teaser-card"
-          >
-            <div className={`cippy-teaser-card-media ${viewMode === 'flatlay' ? 'is-flatlay' : ''}`}>
-              <img
-                src={viewMode === 'onBody' ? piece.onBodyImage : piece.flatlayImage}
-                alt={lang === 'zh' ? piece.titleZh : piece.titleEn}
-                loading="lazy"
-              />
-              <span className="cippy-teaser-card-num">PIECE {piece.num}</span>
-            </div>
-            <div className="cippy-teaser-card-body">
-              <div className="cippy-teaser-card-tag">{lang === 'zh' ? piece.tagZh : piece.tagEn}</div>
-              <div className="cippy-teaser-card-title">{lang === 'zh' ? piece.titleZh : piece.titleEn}</div>
-            </div>
-          </button>
-        ))}
+        {VOL01_PIECES.map((piece) => {
+          const activeImage = viewMode === 'onBody' ? piece.onBodyImage : piece.flatlayImage;
+          const isFlatlayDisplay = viewMode === 'flatlay' || activeImage === piece.flatlayImage;
+          return (
+            <button
+              key={piece.id}
+              type="button"
+              onClick={() => setSelectedPiece(piece)}
+              className="cippy-teaser-card"
+            >
+              <div className={`cippy-teaser-card-media ${isFlatlayDisplay ? 'is-flatlay' : ''}`}>
+                <img
+                  src={activeImage}
+                  alt={lang === 'zh' ? piece.titleZh : piece.titleEn}
+                  loading="lazy"
+                />
+                <span className="cippy-teaser-card-num">PIECE {piece.num}</span>
+              </div>
+              <div className="cippy-teaser-card-body">
+                <div className="cippy-teaser-card-tag">{lang === 'zh' ? piece.tagZh : piece.tagEn}</div>
+                <div className="cippy-teaser-card-title">{lang === 'zh' ? piece.titleZh : piece.titleEn}</div>
+              </div>
+            </button>
+          );
+        })}
       </div>
 
       {/* Quick Preview Modal */}
