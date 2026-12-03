@@ -101,8 +101,8 @@ export default function Vol01TeaserSection({ lang, onBrowseCurrentStock }: Vol01
 
   const notifyHref = `https://wa.me/601120861073?text=${encodeURIComponent(
     lang === 'zh'
-      ? 'Hi Cippy! 我想预约明天 Brand New Cippy Vol.01 的上新提醒 🤍'
-      : "Hi Cippy! Please remind me when Brand New Cippy Vol. 01 drops tomorrow 🤍"
+      ? 'Hi Cippy! 我想预约 12月6日 Brand New Cippy Vol.01 的上新提醒 🤍'
+      : "Hi Cippy! Please remind me when Brand New Cippy Vol. 01 drops on 06 Dec 🤍"
   )}`;
 
   return (
@@ -112,14 +112,14 @@ export default function Vol01TeaserSection({ lang, onBrowseCurrentStock }: Vol01
         <div className="cippy-teaser-hero-media">
           <img
             src="/assets/vol01/hangers-7-ig.webp"
-            alt="Brand New Cippy Vol. 01 — Dropping Tomorrow 04 Dec"
+            alt="Brand New Cippy Vol. 01 — Launching 06 Dec"
             loading="eager"
           />
         </div>
 
         <div className="cippy-teaser-hero-body">
           <div>
-            <p className="cippy-editorial-kicker">BRAND NEW CIPPY &middot; VOL. 01 TEASER</p>
+            <p className="cippy-editorial-kicker">BRAND NEW CIPPY &middot; DROPPING 06 DEC</p>
             <div className="cippy-teaser-script cippy-script">Brand New Cippy</div>
             <h2 className="cippy-teaser-title">
               {lang === 'zh'
@@ -128,8 +128,8 @@ export default function Vol01TeaserSection({ lang, onBrowseCurrentStock }: Vol01
             </h2>
             <p className="cippy-teaser-desc">
               {lang === 'zh'
-                ? '全新企划第一期明天正式上新。6 款围绕蕾丝花边、方领抽绳蝴蝶结、奶咖撞色与波点开叉裤裙的日常小礼服感单品，延续 S 码小个子友好比例，马来西亚现货首发。'
-                : 'Our first Brand New Cippy capsule drops tomorrow. Six silhouettes in warm cocoa, blush rose, and cream polka dots—curated for petite Size S frames and ready stock in Malaysia.'}
+                ? '全新企划第一期将于 12月6日正式上新。6 款围绕蕾丝花边、方领抽绳蝴蝶结、奶咖撞色与波点开叉裤裙的日常小礼服感单品，延续 S 码小个子友好比例，马来西亚现货首发。'
+                : 'Our first Brand New Cippy capsule drops on 06 Dec. Six silhouettes in warm cocoa, blush rose, and cream polka dots—curated for petite Size S frames and ready stock in Malaysia.'}
             </p>
           </div>
 
@@ -141,7 +141,7 @@ export default function Vol01TeaserSection({ lang, onBrowseCurrentStock }: Vol01
               className="cippy-teaser-btn-primary"
             >
               <Bell className="w-4 h-4" />
-              <span>{lang === 'zh' ? 'WhatsApp 预约明日上新提醒' : 'Remind Me on WhatsApp'}</span>
+              <span>{lang === 'zh' ? 'WhatsApp 预约 12月6日上新提醒' : 'Remind Me for 06 Dec'}</span>
             </a>
             <button
               type="button"
@@ -248,7 +248,7 @@ export default function Vol01TeaserSection({ lang, onBrowseCurrentStock }: Vol01
               <div className="p-6 md:p-8 flex flex-col justify-between">
                 <div>
                   <p className="cippy-editorial-kicker">
-                    BRAND NEW CIPPY · PIECE {selectedPiece.num} · DROPPING TOMORROW
+                    BRAND NEW CIPPY · PIECE {selectedPiece.num} · DROPPING 06 DEC
                   </p>
                   <h3 className="mt-2 font-serif text-2xl text-[#392a27]">
                     {lang === 'zh' ? selectedPiece.titleZh : selectedPiece.titleEn}
@@ -282,8 +282,8 @@ export default function Vol01TeaserSection({ lang, onBrowseCurrentStock }: Vol01
                   <a
                     href={`https://wa.me/601120861073?text=${encodeURIComponent(
                       lang === 'zh'
-                        ? `Hi Cippy! 我想抢先咨询/预约 Vol.01 的 Piece ${selectedPiece.num} (${selectedPiece.titleZh}) 🤍`
-                        : `Hi Cippy! I'd love a reminder for Vol.01 Piece ${selectedPiece.num} (${selectedPiece.titleEn}) tomorrow 🤍`
+                        ? `Hi Cippy! 我想抢先咨询/预约 12月6日 Vol.01 的 Piece ${selectedPiece.num} (${selectedPiece.titleZh}) 🤍`
+                        : `Hi Cippy! I'd love a reminder for Vol.01 Piece ${selectedPiece.num} (${selectedPiece.titleEn}) on 06 Dec 🤍`
                     )}`}
                     target="_blank"
                     rel="noreferrer"
