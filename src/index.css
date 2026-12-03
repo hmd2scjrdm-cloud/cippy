@@ -66,6 +66,324 @@
   gap: 18px;
 }
 
+.cippy-teaser-section {
+  max-width: 1380px;
+  margin: 26px auto 0;
+  padding: 36px clamp(16px, 4vw, 64px) 44px;
+  background: #fffdfb;
+  border-top: 1px solid #e7ddd6;
+  border-bottom: 1px solid #e7ddd6;
+}
+
+.cippy-teaser-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  gap: 32px;
+  background: #f7f3ec;
+  border: 1px solid #e7ddd6;
+  overflow: hidden;
+}
+
+.cippy-teaser-hero-media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background: #2f2320;
+  overflow: hidden;
+}
+
+.cippy-teaser-hero-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cippy-teaser-media-overlay {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+}
+
+.cippy-teaser-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(57, 42, 39, 0.88);
+  color: #fffdfb;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.cippy-teaser-hero-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px 32px 32px 0;
+  gap: 24px;
+}
+
+.cippy-teaser-script {
+  margin-top: 8px;
+  font-size: clamp(34px, 3.6vw, 48px);
+  line-height: 1;
+  color: #c99fa5;
+}
+
+.cippy-teaser-title {
+  margin-top: 6px;
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 2.5vw, 34px);
+  font-weight: 500;
+  line-height: 1.2;
+  color: #392a27;
+}
+
+.cippy-teaser-desc {
+  margin-top: 14px;
+  max-width: 58ch;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #705f5b;
+}
+
+.cippy-teaser-swatches {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.cippy-teaser-swatches-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8a7671;
+}
+
+.cippy-teaser-swatch-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cippy-teaser-swatch-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(57, 42, 39, 0.22);
+}
+
+.cippy-teaser-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cippy-teaser-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 22px;
+  background: #392a27;
+  color: #fffdfb;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  transition: background-color 180ms ease;
+  cursor: pointer;
+}
+
+.cippy-teaser-btn-primary:hover {
+  background: #271c1a;
+}
+
+.cippy-teaser-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border: 1px solid #392a27;
+  background: #fffdfb;
+  color: #392a27;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  transition: background-color 180ms ease;
+  cursor: pointer;
+}
+
+.cippy-teaser-btn-secondary:hover {
+  background: #f7f3ec;
+}
+
+.cippy-teaser-strip-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 34px 0 18px;
+}
+
+.cippy-teaser-strip-head h3 {
+  margin-top: 4px;
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 500;
+  color: #392a27;
+}
+
+.cippy-teaser-toggle {
+  display: inline-flex;
+  border: 1px solid #e7ddd6;
+  background: #f7f3ec;
+  padding: 3px;
+}
+
+.cippy-teaser-toggle button {
+  padding: 7px 14px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #705f5b;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.cippy-teaser-toggle button.is-active {
+  background: #392a27;
+  color: #fffdfb;
+}
+
+.cippy-teaser-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cippy-teaser-card {
+  display: flex;
+  flex-direction: column;
+  background: #faf6f4;
+  border: 1px solid #e7ddd6;
+  text-align: left;
+  transition: border-color 180ms ease, transform 180ms ease;
+  cursor: pointer;
+}
+
+.cippy-teaser-card:hover {
+  border-color: #c99fa5;
+  transform: translateY(-2px);
+}
+
+.cippy-teaser-card-media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #ede4dc;
+}
+
+.cippy-teaser-card-media.is-flatlay {
+  background: #f7f3ec;
+  padding: 14px;
+}
+
+.cippy-teaser-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 360ms ease;
+}
+
+.cippy-teaser-card-media.is-flatlay img {
+  object-fit: contain;
+  filter: drop-shadow(0 10px 14px rgba(57, 42, 39, 0.12));
+}
+
+.cippy-teaser-card:hover .cippy-teaser-card-media img {
+  transform: scale(1.03);
+}
+
+.cippy-teaser-card-num {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  padding: 4px 8px;
+  background: rgba(255, 253, 251, 0.92);
+  border: 1px solid #e7ddd6;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #392a27;
+}
+
+.cippy-teaser-card-body {
+  padding: 12px 12px 14px;
+}
+
+.cippy-teaser-card-tag {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #a47c82;
+}
+
+.cippy-teaser-card-title {
+  margin-top: 4px;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #392a27;
+}
+
+@media (max-width: 900px) {
+  .cippy-teaser-section {
+    margin-top: 18px;
+    padding: 22px 16px 26px;
+  }
+
+  .cippy-teaser-hero {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .cippy-teaser-hero-media {
+    aspect-ratio: 4 / 5;
+  }
+
+  .cippy-teaser-hero-body {
+    padding: 20px 18px 22px;
+    gap: 16px;
+  }
+
+  .cippy-teaser-strip-head {
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 24px 0 14px;
+  }
+
+  .cippy-teaser-grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 64%;
+    grid-template-columns: none;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    gap: 10px;
+    scrollbar-width: none;
+  }
+
+  .cippy-teaser-grid::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 .cippy-category-spotlight {
   max-width: 1380px;
   margin: 0 auto;

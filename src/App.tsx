@@ -8,6 +8,7 @@ import ProductCard from './components/ProductCard';
 import ShoppingBagDrawer from './components/ShoppingBag';
 import CheckoutPage from './components/CheckoutPage';
 import ProductDetailModal from './components/ProductDetailModal';
+import Vol01TeaserSection from './components/Vol01TeaserSection';
 import { supabase } from './lib/supabase';
 import { opt, optAll } from './lib/optimizeImage';
 import { loadSiteConfig } from './lib/siteConfig';
@@ -2802,12 +2803,21 @@ export default function App() {
                     </div>
                   </div>
 
-                  {/* Section 1: Vol. 01 / Vol. 02 Flatlay Collection Showcase */}
-                  <section className="cippy-vol-section" aria-label={lang === 'zh' ? 'Vol. 平铺合集' : 'Vol. Flatlay Editions'}>
+                  {/* Brand New Cippy Vol. 01 Drop Teaser */}
+                  <Vol01TeaserSection
+                    lang={lang}
+                    onBrowseCurrentStock={() => {
+                      selectCollectionCategory('all');
+                      document.getElementById('shop-wall')?.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                  />
+
+                  {/* Section 1: Ready Stock Flatlay Archive */}
+                  <section className="cippy-vol-section" aria-label={lang === 'zh' ? '现售平铺合集' : 'Ready Stock Flatlay Archive'}>
                     <div className="cippy-category-spotlight-head">
                       <div>
-                        <p className="cippy-editorial-kicker">VOL. EDITIONS &middot; FLATLAY ARCHIVE</p>
-                        <h2>{lang === 'zh' ? 'Vol. 系列平铺合集' : 'Vol. 01 & Vol. 02'}</h2>
+                        <p className="cippy-editorial-kicker">READY STOCK &middot; FLATLAY ARCHIVE</p>
+                        <h2>{lang === 'zh' ? '现售系列平铺合集' : 'Ready Stock Archive'}</h2>
                       </div>
                       <button
                         type="button"
@@ -2824,34 +2834,34 @@ export default function App() {
                     <div className="cippy-vol-grid">
                       {[
                         {
-                          id: 'vol-01',
+                          id: 'classic-edit',
                           cat: 'all' as CatalogCategory,
                           image: '/assets/brand/faux-real-exp5-floor.webp',
-                          imageAlt: 'Cippy Vol. 01 flatlay collection collage',
-                          badgeEn: 'VOL. 01 · LIVE NOW',
-                          badgeZh: 'VOL. 01 · 现货上新',
-                          script: 'Vol. 01',
-                          titleZh: '第一期平铺合集 · 现货全部',
-                          titleEn: 'Vol. 01 · Flatlay Collection',
-                          descEn: 'Ready stock in Malaysia · Tap to shop the full edition',
-                          descZh: '当期现货平铺合集 · 点击查看本期全部单品',
-                          ctaEn: 'Shop Vol. 01',
-                          ctaZh: '逛 Vol. 01',
+                          imageAlt: 'Cippy ready stock flatlay collection collage',
+                          badgeEn: 'READY STOCK · LIVE NOW',
+                          badgeZh: '现货在售 · LIVE NOW',
+                          script: 'Classic Edit',
+                          titleZh: '往期平铺合集 · 现货全部',
+                          titleEn: 'Classic Edit · Flatlay Collection',
+                          descEn: 'Ready stock in Malaysia · Tap to shop the current collection',
+                          descZh: '当期现货平铺合集 · 点击查看全部现售单品',
+                          ctaEn: 'Shop Ready Stock',
+                          ctaZh: '逛现货单品',
                         },
                         {
                           id: 'vol-02',
                           cat: 'bottoms' as CatalogCategory,
                           image: '/assets/brand/faux-real-exp7-stack.webp',
-                          imageAlt: 'Cippy Vol. 02 upcoming flatlay collection collage',
-                          badgeEn: 'VOL. 02 · NEXT DROP',
-                          badgeZh: 'VOL. 02 · 下期平铺',
-                          script: 'Vol. 02',
-                          titleZh: '第二期平铺合集 · 筹备中',
-                          titleEn: 'Vol. 02 · Next Flatlay Edit',
-                          descEn: 'New flatlay collage slot · Coming next from Seoul',
-                          descZh: '下期平铺合集预留位 · 敬请期待',
-                          ctaEn: 'Preview latest',
-                          ctaZh: '抢先看新品',
+                          imageAlt: 'Cippy bottom essentials flatlay collection collage',
+                          badgeEn: 'EVERYDAY BOTTOMS · IN STOCK',
+                          badgeZh: '百搭下装 · 现货精选',
+                          script: 'Bottoms Edit',
+                          titleZh: '休闲半裙与长裤 · 百搭显瘦',
+                          titleEn: 'Skirts & Wide-Leg Bottoms',
+                          descEn: 'Petite-friendly A-line skirts, shorts & draped trousers',
+                          descZh: '小个子友好高腰半裙、休闲短裤与垂感阔腿裤',
+                          ctaEn: 'Shop Bottoms',
+                          ctaZh: '逛百搭下装',
                         },
                       ].map((vol) => (
                         <button
