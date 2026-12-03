@@ -347,15 +347,15 @@ export default function App() {
   const [googleToken, setGoogleToken] = useState<string | null>(getGmailToken());
   const [googleEmail, setGoogleEmail] = useState<string | null>(getGmailEmail());
   
-  // Prepopulated subscribers list including the user's actual email (christinechong235@gmail.com) for real tests!
-  const [subscribers, setSubscribers] = useState([
-    { name: 'Christine Chong', email: 'christinechong235@gmail.com', tier: 'Gold VIP', joined: '2026-03-12' },
-    { name: 'Pearly Yap', email: 'pearly.yap@cippy.my', tier: 'Classic Member', joined: '2026-05-18' },
-    { name: 'Lim Wei Ni', email: 'weini.lim@gmail.com', tier: 'Platinum VIP', joined: '2026-02-05' },
-    { name: 'Jun SEO', email: 'seo.jun@outlook.com', tier: 'Classic Member', joined: '2026-06-22' },
-    { name: 'Suki Low', email: 'sukilow.styling@gmail.com', tier: 'Gold VIP', joined: '2026-04-30' },
-  ]);
-  const [selectedEmails, setSelectedEmails] = useState<string[]>(['christinechong235@gmail.com', 'pearly.yap@cippy.my', 'weini.lim@gmail.com', 'seo.jun@outlook.com', 'sukilow.styling@gmail.com']);
+  const [subscribers, setSubscribers] = useState<{ name: string; email: string; tier: string; joined: string }[]>(() => {
+    try {
+      const saved = localStorage.getItem('cippy_subscribers');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+  const [selectedEmails, setSelectedEmails] = useState<string[]>([]);
   const [alertProduct, setAlertProduct] = useState<any>(products[0]);
   const [alertTemplate, setAlertTemplate] = useState<'rose' | 'coffee' | 'midnight'>('rose');
   const [alertSubject, setAlertSubject] = useState('🌸 Cippy New Arrival Alert: {product_name} is live! 🌸');
@@ -377,28 +377,17 @@ export default function App() {
   const [alertStatusMessage, setAlertStatusMessage] = useState<{ type: 'success' | 'error' | 'info'; text: string } | null>(null);
 
   // Campaign History & Resend Center logs
-  const [campaignHistory, setCampaignHistory] = useState([
-    {
-      id: 'CAMP-9824',
-      productName: 'Paris Girl | Cream Polka Dot Cami Dress Set',
-      subject: '✨ Restock Alert: Paris Polka Dot Set back in S/M sizes!',
-      sentAt: '2026-07-15T14:30:00Z',
-      recipientsCount: 4,
-      status: 'success',
-      template: 'rose',
-      emails: ['christinechong235@gmail.com', 'weini.lim@gmail.com', 'sukilow.styling@gmail.com', 'seo.jun@outlook.com']
-    },
-    {
-      id: 'CAMP-7751',
-      productName: 'Everyday Essential | Drawstring Casual Shorts',
-      subject: '🚚 Cippy Essentials: Direct Restock from KL Dispatch Center',
-      sentAt: '2026-07-12T09:15:00Z',
-      recipientsCount: 3,
-      status: 'success',
-      template: 'coffee',
-      emails: ['christinechong235@gmail.com', 'pearly.yap@cippy.my', 'weini.lim@gmail.com']
-    }
-  ]);
+  const [campaignHistory, setCampaignHistory] = useState<{
+    id: string;
+    productName: string;
+    subject: string;
+    sentAt: string;
+    recipientsCount: number;
+    status: string;
+    template: 'rose' | 'coffee' | 'midnight';
+    emails: string[];
+    messageTemplate?: string;
+  }[]>([]);
 
   const handleGoogleGmailSignIn = async () => {
     try {
@@ -630,7 +619,7 @@ export default function App() {
           </div>
           <div class="footer">
             <p>This is a VIP arrival alert sent on behalf of ${brandName} via Google Workspace Integration.</p>
-            <p>&copy; 2026 Cippy Studio. KL Boutique. Direct inquiries to <a href="mailto:christinechong235@gmail.com">christinechong235@gmail.com</a></p>
+            <p>&copy; 2026 Cippy Studio. KL Boutique. Direct inquiries to <a href="mailto:cippy.kl@gmail.com">cippy.kl@gmail.com</a></p>
           </div>
         </div>
       </body>
@@ -648,7 +637,7 @@ export default function App() {
     }
 
     const recipientsToProcess = isTest 
-      ? [{ name: 'Test Recipient', email: testEmailInput || 'christinechong235@gmail.com', tier: 'Tester' }]
+      ? [{ name: 'Test Recipient', email: testEmailInput || googleEmail || 'cippy.kl@gmail.com', tier: 'Tester' }]
       : subscribers.filter(s => selectedEmails.includes(s.email));
 
     if (recipientsToProcess.length === 0) {
@@ -1374,26 +1363,6 @@ export default function App() {
     setTimeout(() => setToastMessage(null), 2500);
   };
 
-  const handleUpdateOrderStatus = async (orderId: string, nextStatus: string) => {
-    if (!supabase) return;
-    try {
-      const { error } = await supabase
-        .from('orders')
-        .update({ status: nextStatus })
-        .eq('id', orderId);
-        
-      if (error) {
-        console.error("Error updating order status:", error);
-      } else {
-        setUserOrders(prev => prev.map(o => o.id === orderId ? { ...o, status: nextStatus } : o));
-        setToastMessage(lang === 'zh' ? '✨ 物流追踪状态已更新！' : '✨ Delivery tracking status updated!');
-        setTimeout(() => setToastMessage(null), 2500);
-      }
-    } catch (err) {
-      console.error("Failed to update status in Supabase:", err);
-    }
-  };
-
   // Effect 1: Load Dynamic Products from Supabase
   React.useEffect(() => { loadSiteConfig(); loadSiteContent(); }, []);
 
@@ -1629,7 +1598,7 @@ export default function App() {
   const [selectedTemplateStyle, setSelectedTemplateStyle] = useState<'rose' | 'coffee' | 'midnight'>('rose');
   const [composerMessageZH, setComposerMessageZH] = useState('亲爱的闺蜜，Cippy 严选甄选的成衣新品 {product_name} 正式发布啦！这次的新品融合了我们最具标志性的剪裁美学，无论是蕾丝花边、棉麻垂感，还是精美蝴蝶结，都能为您带来绝妙的温润质感。欢迎点击下方链接查看新品详情与一键下单。');
   const [composerMessage, setComposerMessage] = useState('Hi there, Cippy’s new piece {product_name} has just landed! Curated for our Korean romantic wardrobe with thoughtful S–M proportions and soft feminine details. View sizing and shop via the link below.');
-  const [selectedRecipientEmails, setSelectedRecipientEmails] = useState<string[]>(['christinechong235@gmail.com', 'pearly.yap@cippy.my', 'weini.lim@gmail.com']);
+  const [selectedRecipientEmails, setSelectedRecipientEmails] = useState<string[]>([]);
   const [customNewSubscriberEmail, setCustomNewSubscriberEmail] = useState('');
   const [isSendingGmail, setIsSendingGmail] = useState(false);
   const [campaignProgress, setCampaignProgress] = useState<{ current: number; total: number; logs: string[] }>({ current: 0, total: 0, logs: [] });
@@ -4508,391 +4477,6 @@ export default function App() {
                     </div>
                   </div>
 
-                  {/* Gmail New Arrival Alerts & Broadcaster Hub — admin only */}
-                  {isAdminUser && (
-                  <div className="bg-white border border-[#FBEBF0] rounded-3xl p-6 md:p-8 space-y-8 shadow-xs">
-                    <div className="border-b pb-4 border-zinc-100">
-                      <div className="flex items-center justify-between">
-                        <div className="space-y-0.5">
-                          <h4 className="font-serif text-lg font-bold text-zinc-800 flex items-center gap-2">
-                            <Mail className="w-5 h-5 text-[#B96A73]" />
-                            {lang === 'zh' ? '上新邮件速递中心 / Arrival Alerts' : 'New Arrival Gmail Alerts'}
-                          </h4>
-                          <p className="text-xs text-zinc-400 font-sans">
-                            {lang === 'zh' ? '使用 Gmail 接口向订阅会员发送新品上市通知' : 'Connect your Gmail account to broadcast or resend new arrival notifications directly to subscribers.'}
-                          </p>
-                        </div>
-                        <span className="text-[10px] font-mono font-bold bg-[#FFF0F2] text-[#B96A73] px-2.5 py-1 rounded-full uppercase">
-                          Gmail API Live
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                      {/* Left Part: Customer Subscription Control (5 cols) */}
-                      <div className="lg:col-span-5 bg-[#FFFDFC]/60 border border-[#FBEBF0]/80 rounded-2xl p-6 flex flex-col justify-between space-y-6 relative overflow-hidden">
-                        <div className="absolute top-0 right-0 w-24 h-24 bg-[#FFF0F2]/50 rounded-bl-full -z-10" />
-                        <div className="space-y-4">
-                          <div className="inline-flex items-center gap-1.5 bg-rose-50 text-[#B96A73] border border-rose-100 px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold uppercase">
-                            <Bell className="w-3 h-3" />
-                            {lang === 'zh' ? '客户通知偏好' : 'Customer Alert Preference'}
-                          </div>
-
-                          <div className="space-y-2">
-                            <h5 className="font-serif font-bold text-[#392A27] text-sm">
-                              {lang === 'zh' ? '订阅新品上市提醒邮件' : 'Subscribe to New Arrival Alerts'}
-                            </h5>
-                            <p className="text-[11px] text-zinc-500 leading-relaxed font-sans">
-                              {lang === 'zh' ? '开启后，每当 Cippy 上新全新高级剪裁成衣时，您的 Gmail 邮箱将会第一时间收到带有严选甄选手记和穿搭故事的精美 HTML 邮件！' : 'Be the absolute first to receive custom layout catalogs, story chapter cards, and purchase links whenever a new Cippy item lands.'}
-                            </p>
-                          </div>
-
-                          {/* Subscription Status Badge */}
-                          <div className="py-2.5 px-3 bg-white border border-zinc-100 rounded-xl flex items-center justify-between">
-                            <div className="space-y-0.5">
-                              <span className="text-[9px] font-mono text-zinc-400 block uppercase">{lang === 'zh' ? '我的状态' : 'My Status'}</span>
-                              <span className={`text-xs font-bold ${isSubscribedToAlerts ? 'text-emerald-600' : 'text-zinc-500'}`}>
-                                {isSubscribedToAlerts 
-                                  ? (lang === 'zh' ? '🌸 已开启新品提醒' : '🌸 Active Subscriber') 
-                                  : (lang === 'zh' ? '💤 未开启提醒' : '💤 Unsubscribed')}
-                              </span>
-                            </div>
-
-                            <button
-                              type="button"
-                              onClick={handleToggleSubscribe}
-                              className={`text-[10px] font-bold px-3 py-1.5 rounded-lg cursor-pointer transition-all duration-300 ${
-                                isSubscribedToAlerts 
-                                  ? 'bg-zinc-150 hover:bg-zinc-200 text-zinc-700 border border-zinc-200' 
-                                  : 'bg-[#B96A73] hover:bg-[#a15a62] text-white shadow-xs'
-                              }`}
-                            >
-                              {isSubscribedToAlerts 
-                                ? (lang === 'zh' ? '取消订阅' : 'Unsubscribe') 
-                                : (lang === 'zh' ? '开启订阅' : 'Subscribe Now')}
-                            </button>
-                          </div>
-                        </div>
-
-                        <div className="text-[10px] text-[#9A7680] bg-[#FAF5F3] border border-[#EEDDE0] p-3 rounded-xl italic font-serif">
-                          {lang === 'zh' 
-                            ? '“Romantic, a little sultry, effortlessly put-together.” —— Cippy KL' 
-                            : '"Romantic, a little sultry, effortlessly put-together." — Cippy KL'}
-                        </div>
-                      </div>
-
-                      {/* Right Part: Broadcaster (7 cols) */}
-                      <div className="lg:col-span-7 space-y-6">
-                        {/* 1. Google Sender Auth Panel */}
-                        <div className="border border-[#FBEBF0] rounded-2xl p-5 bg-zinc-50/30 space-y-4">
-                          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-                            <div className="space-y-0.5">
-                              <span className="text-[9px] font-mono text-[#D89CA2] tracking-widest uppercase font-bold flex items-center gap-1">
-                                <ShieldAlert className="w-3 h-3 text-[#B96A73]" />
-                                {lang === 'zh' ? 'MERCHANT GMAIL 账户发件授权' : 'MERCHANT GMAIL AUTHORIZATION'}
-                              </span>
-                              <h5 className="text-xs font-bold text-zinc-700">
-                                {googleEmail 
-                                  ? (lang === 'zh' ? `已连接发件人：${googleEmail}` : `Sender Connected: ${googleEmail}`) 
-                                  : (lang === 'zh' ? '授权您的 Google 发件箱发送邮件' : 'Authorize Gmail API Sender Account')}
-                              </h5>
-                            </div>
-
-                            {googleEmail ? (
-                              <button
-                                type="button"
-                                onClick={handleGoogleGmailSignOut}
-                                className="inline-flex items-center gap-1.5 text-[10px] bg-white hover:bg-rose-50 text-rose-600 border border-rose-100 font-bold px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
-                              >
-                                <LogOut className="w-3 h-3" />
-                                <span>{lang === 'zh' ? '退出断开' : 'Disconnect'}</span>
-                              </button>
-                            ) : (
-                              <button
-                                type="button"
-                                onClick={handleGoogleGmailSignIn}
-                                className="inline-flex items-center gap-1.5 text-[10px] bg-[#3F2B2B] hover:bg-zinc-800 text-white font-bold px-3.5 py-1.5 rounded-lg shadow-sm transition-all cursor-pointer transform hover:-translate-y-0.5"
-                              >
-                                <Globe className="w-3.5 h-3.5 text-pink-300 animate-spin" />
-                                <span>{lang === 'zh' ? '授权 Google 发件箱' : 'Authorize Google Sender'}</span>
-                              </button>
-                            )}
-                          </div>
-
-                          <p className="text-[10px] text-zinc-400 font-sans leading-relaxed">
-                            {lang === 'zh' 
-                              ? '为符合 RFC 安全协议，群发新品提醒需使用您的个人/商业 Gmail API 授权。系统不会存储您的密码，仅在本地缓存临时 Token 以便通过官方 OAuth 发信。' 
-                              : 'To securely broadcast or resend alerts, authorize Cippy to communicate via the Gmail Send API. Access tokens are kept safe in memory.'}
-                          </p>
-                        </div>
-
-                        {/* 2. Broadcast Campaign Controller (only interactive if auth complete) */}
-                        <div className={`border rounded-2xl p-5 space-y-5 transition-all duration-300 ${
-                          googleEmail ? 'border-[#FBEBF0] bg-white shadow-xs' : 'border-dashed border-zinc-200 bg-zinc-50/50 opacity-70'
-                        }`}>
-                          <div className="flex items-center justify-between border-b pb-2 border-zinc-100">
-                            <span className="text-[10px] font-mono tracking-widest text-[#B96A73] font-bold uppercase flex items-center gap-1">
-                              <Sparkles className="w-3.5 h-3.5 text-yellow-500" />
-                              {lang === 'zh' ? '新品邮件广播控制台' : 'AIRALERT BROADCASTER CONTROL'}
-                            </span>
-                            {!googleEmail && (
-                              <span className="text-[9px] font-mono font-bold bg-amber-50 text-amber-600 border border-amber-100 px-2 py-0.5 rounded">
-                                {lang === 'zh' ? '🔒 等待 Google 授权' : '🔒 Waiting for Auth'}
-                              </span>
-                            )}
-                          </div>
-
-                          {/* Select Dress / Product */}
-                          <div className="space-y-1.5">
-                            <label className="block text-[10px] font-mono font-bold text-zinc-400 uppercase">
-                              {lang === 'zh' ? '选择要推荐的新品成衣 / Select New Garment' : 'Feature New Arrival'}
-                            </label>
-                            <select
-                              disabled={!googleEmail}
-                              value={alertProduct?.id || ''}
-                              onChange={(e) => {
-                                const prod = dbProducts.find(p => p.id === e.target.value);
-                                if (prod) setAlertProduct(prod);
-                              }}
-                              className="w-full bg-zinc-50 border border-zinc-200/60 rounded-xl px-3 py-2 text-xs font-sans text-zinc-700 focus:outline-none focus:border-[#B96A73] disabled:cursor-not-allowed"
-                            >
-                              {dbProducts.map(p => (
-                                <option key={p.id} value={p.id}>
-                                  {lang === 'zh' ? `【RM ${p.price}】${p.cnName} (${p.name})` : `[RM ${p.price}] ${p.name}`}
-                                </option>
-                              ))}
-                            </select>
-                          </div>
-
-                          {/* Email Preview Card */}
-                          {alertProduct && (
-                            <div className="bg-[#FFFDFD] border border-dashed border-[#FBEBF0] rounded-xl p-3.5 space-y-2.5 text-xs">
-                              <span className="text-[9px] font-mono font-bold text-zinc-400 block uppercase">{lang === 'zh' ? '邮件预览草稿' : 'LIVE MAIL TEMPLATE PREVIEW'}</span>
-                              <div className="space-y-1">
-                                <p className="font-sans text-zinc-600">
-                                  <strong>Subject:</strong> 🌸 Cippy {lang === 'zh' ? '新品速递' : 'New Arrival'}: {lang === 'zh' ? alertProduct.cnName : alertProduct.name} {lang === 'zh' ? '梦幻登场!' : 'is Here!'} 👗
-                                </p>
-                                <p className="font-sans text-zinc-400 text-[11px] line-clamp-1">
-                                  <strong>Sender:</strong> {googleEmail || 'me'}
-                                </p>
-                              </div>
-                              <div className="border-t pt-2.5 flex items-center gap-3">
-                                <div className="w-12 h-12 rounded bg-pink-50 border border-pink-100 overflow-hidden shrink-0">
-                                  {alertProduct.imageUrl ? (
-                                    <img loading="lazy" decoding="async" src={alertProduct.imageUrl} alt="" className="w-full h-full object-cover" />
-                                  ) : '👗'}
-                                </div>
-                                <div className="space-y-0.5">
-                                  <h6 className="font-bold text-zinc-700 leading-tight">
-                                    {lang === 'zh' ? alertProduct.cnName : alertProduct.name}
-                                  </h6>
-                                  <p className="text-[10px] text-[#B96A73] font-mono font-bold">
-                                    RM {alertProduct.price.toFixed(2)}
-                                  </p>
-                                  <p className="text-[9px] text-zinc-400 line-clamp-1 italic font-serif">
-                                    {lang === 'zh' ? alertProduct.cnStory : alertProduct.story}
-                                  </p>
-                                </div>
-                              </div>
-                            </div>
-                          )}
-
-                          {/* Subscribers List Manager */}
-                          <div className="space-y-2.5">
-                            <label className="block text-[10px] font-mono font-bold text-zinc-400 uppercase">
-                              {lang === 'zh' ? `VIP 订阅闺蜜名单 (${subscribers.length} 位)` : `Active Fairy Subscribers (${subscribers.length})`}
-                            </label>
-
-                            <div className="flex gap-2">
-                              <div className="flex-1 flex gap-2">
-                                <input
-                                  type="text"
-                                  disabled={!googleEmail}
-                                  placeholder={lang === 'zh' ? '姓名 / Name' : 'Name'}
-                                  value={newSubName}
-                                  onChange={(e) => setNewSubName(e.target.value)}
-                                  className="w-1/3 bg-zinc-50 border border-zinc-200/60 rounded-xl px-3 py-2 text-xs font-sans text-zinc-700 focus:outline-none focus:border-[#B96A73] disabled:cursor-not-allowed"
-                                />
-                                <input
-                                  type="email"
-                                  disabled={!googleEmail}
-                                  placeholder={lang === 'zh' ? '邮箱地址 / Email' : 'Email address'}
-                                  value={newSubEmail}
-                                  onChange={(e) => setNewSubEmail(e.target.value)}
-                                  onKeyDown={(e) => {
-                                    if (e.key === 'Enter') {
-                                      e.preventDefault();
-                                      handleAddSubscriber(newSubEmail, newSubName);
-                                    }
-                                  }}
-                                  className="flex-1 bg-zinc-50 border border-zinc-200/60 rounded-xl px-3 py-2 text-xs font-sans text-zinc-700 focus:outline-none focus:border-[#B96A73] disabled:cursor-not-allowed"
-                                />
-                              </div>
-                              <button
-                                type="button"
-                                disabled={!googleEmail}
-                                onClick={() => handleAddSubscriber(newSubEmail, newSubName)}
-                                className="bg-[#3F2B2B] hover:bg-zinc-800 disabled:bg-zinc-200 disabled:text-zinc-400 text-white font-bold p-2.5 rounded-xl transition-colors cursor-pointer shrink-0 inline-flex items-center justify-center"
-                              >
-                                <Plus className="w-4 h-4" />
-                              </button>
-                            </div>
-
-                            {/* Scrolling list */}
-                            <div className="max-h-[140px] overflow-y-auto border border-zinc-100 rounded-xl divide-y divide-zinc-50 bg-white">
-                              {subscribers.map((sub) => (
-                                <div key={sub.email} className="flex items-center justify-between px-3 py-2 text-[11px] font-sans">
-                                  <div className="space-y-0.5">
-                                    <div className="flex items-center gap-1.5">
-                                      <span className="font-bold text-zinc-700">{sub.name}</span>
-                                      <span className="text-[9px] font-bold bg-amber-50 text-amber-700 border border-amber-100/50 px-1.5 py-0.2 rounded font-mono">
-                                        {sub.tier}
-                                      </span>
-                                    </div>
-                                    <span className="text-zinc-500 font-mono text-[10px] block">{sub.email}</span>
-                                  </div>
-                                  <button
-                                    type="button"
-                                    disabled={!googleEmail}
-                                    onClick={() => handleRemoveSubscriber(sub.email)}
-                                    className="text-zinc-400 hover:text-rose-600 transition-colors p-1"
-                                    title={lang === 'zh' ? '删除订阅者' : 'Remove Subscriber'}
-                                  >
-                                    <Trash2 className="w-3.5 h-3.5" />
-                                  </button>
-                                </div>
-                              ))}
-                            </div>
-                          </div>
-
-                          {/* Submit / Send Action Button */}
-                          <div className="flex flex-col sm:flex-row gap-3 pt-1">
-                            <button
-                              type="button"
-                              disabled={!googleEmail || isSendingAlerts}
-                              onClick={async () => {
-                                const confirmed = window.confirm(
-                                  lang === 'zh'
-                                    ? `🌸 确认要向 ${subscribers.length} 位订阅闺蜜群发新品 [${alertProduct?.cnName || alertProduct?.name}] 的 Gmail 提醒邮件吗？`
-                                    : `🌸 Are you sure you want to broadcast the Gmail alert for [${alertProduct?.name}] to ${subscribers.length} recipient(s)?`
-                                );
-                                if (confirmed) {
-                                  await handleSendCampaign(false);
-                                }
-                              }}
-                              className={`flex-1 font-serif font-bold text-xs uppercase tracking-widest text-white py-3.5 rounded-xl transition-all duration-300 transform shadow-xs hover:shadow-md flex items-center justify-center gap-2 cursor-pointer ${
-                                googleEmail 
-                                  ? 'bg-[#B96A73] hover:bg-[#a15a62] hover:-translate-y-0.5' 
-                                  : 'bg-zinc-300 cursor-not-allowed'
-                              }`}
-                            >
-                              {isSendingAlerts ? (
-                                <>
-                                  <RefreshCw className="w-4 h-4 animate-spin text-white" />
-                                  <span>{lang === 'zh' ? '仙女群发中...' : 'BROADCASTING...'}</span>
-                                </>
-                              ) : (
-                                <>
-                                  <Send className="w-4 h-4 text-pink-100" />
-                                  <span>
-                                    {lang === 'zh' 
-                                      ? `📢 群发提醒 (${subscribers.length}人)` 
-                                      : `📢 Broadcast (${subscribers.length} Recip.)`}
-                                  </span>
-                                </>
-                              )}
-                            </button>
-
-                            <button
-                              type="button"
-                              disabled={!googleEmail || isSendingAlerts}
-                              onClick={async () => {
-                                await handleSendCampaign(true, googleEmail || undefined);
-                              }}
-                              className={`px-4 py-3.5 font-serif font-bold text-xs uppercase tracking-wider rounded-xl transition-all border shrink-0 flex items-center justify-center gap-1.5 cursor-pointer ${
-                                googleEmail 
-                                  ? 'bg-zinc-50 hover:bg-zinc-100 text-zinc-700 border-zinc-200' 
-                                  : 'bg-zinc-100 text-zinc-400 border-zinc-150 cursor-not-allowed'
-                              }`}
-                              title={lang === 'zh' ? '发送单封测试邮件到您的发件箱邮箱以验证格式' : 'Send a mock email to your own inbox to preview'}
-                            >
-                              <span>🧪 {lang === 'zh' ? '发测试信' : 'Send Test'}</span>
-                            </button>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Resend Center & Campaign Logs */}
-                    <div className="border-t pt-6 border-zinc-100 space-y-4">
-                      <div className="flex items-center justify-between">
-                        <div className="space-y-0.5">
-                          <h5 className="font-serif font-bold text-zinc-800 text-sm flex items-center gap-1.5">
-                            <ClipboardList className="w-4 h-4 text-zinc-400" />
-                            {lang === 'zh' ? '历史群发与一键重发中心' : 'Campaign Logs & One-Click Resend'}
-                          </h5>
-                          <p className="text-[10px] text-zinc-400 font-sans">
-                            {lang === 'zh' ? '查看通过 Google SDK 成功发送的历史邮件，并可一键重新激活推送' : 'Review historic campaigns sent securely, and re-trigger with zero manual input.'}
-                          </p>
-                        </div>
-                      </div>
-
-                      {/* History list */}
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        {campaignHistory.map((camp) => (
-                          <div key={camp.id} className="bg-zinc-50/50 border border-zinc-150/50 rounded-2xl p-4 flex flex-col justify-between space-y-3">
-                            <div className="space-y-1.5">
-                              <div className="flex items-center justify-between">
-                                <span className="text-[10px] font-mono font-bold bg-[#3F2B2B] text-cream-50 px-2 py-0.5 rounded uppercase">
-                                  {camp.id}
-                                </span>
-                                <span className="text-[10px] font-mono text-zinc-400">
-                                  {new Date(camp.sentAt).toLocaleDateString()}
-                                </span>
-                              </div>
-                              <h6 className="text-xs font-bold text-zinc-700 line-clamp-1">
-                                {camp.productName}
-                              </h6>
-                              <p className="text-[10px] text-zinc-500 font-sans line-clamp-1">
-                                <strong>Subject:</strong> {camp.subject}
-                              </p>
-                              <p className="text-[9px] text-zinc-400">
-                                <strong>Recipients ({camp.recipientsCount}):</strong> {camp.emails.join(', ')}
-                              </p>
-                            </div>
-
-                            <div className="flex items-center justify-between pt-1 border-t border-zinc-100/60">
-                              <span className="text-[10px] font-mono text-emerald-600 font-bold flex items-center gap-1">
-                                <CheckCircle2 className="w-3 h-3" />
-                                {lang === 'zh' ? '发送成功' : 'Delivered'}
-                              </span>
-
-                              <button
-                                type="button"
-                                disabled={!googleEmail || isSendingAlerts}
-                                onClick={async () => {
-                                  const confirmed = window.confirm(
-                                    lang === 'zh'
-                                      ? `🌸 确认要重新对这 ${camp.recipientsCount} 位订阅者一键群发历史提醒 [${camp.id}] 吗？`
-                                      : `🌸 Re-trigger campaign [${camp.id}]? This will securely resend alerts to ${camp.recipientsCount} subscribers.`
-                                  );
-                                  if (confirmed) {
-                                    await handleResendCampaign(camp);
-                                  }
-                                }}
-                                className="inline-flex items-center gap-1 text-[10px] font-bold text-[#B96A73] hover:text-[#a15a62] disabled:text-zinc-300 transition-colors cursor-pointer"
-                              >
-                                <RefreshCw className="w-3 h-3" />
-                                <span>{lang === 'zh' ? '一键重发' : 'One-Click Resend'}</span>
-                              </button>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                  )}
-
                   {/* Monthly Spending Trends Section */}
                   <div className="bg-white border border-[#FBEBF0] rounded-3xl p-6 md:p-8 space-y-6">
                     <div className="border-b pb-3 border-zinc-100 flex items-center justify-between">
@@ -5067,30 +4651,14 @@ export default function App() {
                                 </div>
                               </div>
 
-                              {/* Dynamic Visual Step-by-Step Progress Timeline */}
-                              <div className="bg-[#FFFDFC]/80 border border-[#FBEBF0] rounded-2xl p-4 md:p-5 space-y-4 shadow-2xs">
-                                <div className="flex items-center justify-between">
-                                  <span className="text-[10px] font-mono tracking-widest text-[#B96A73] font-bold uppercase flex items-center gap-1.5">
-                                    <Truck className="w-3.5 h-3.5 text-[#B96A73] animate-bounce" />
-                                    {lang === 'zh' ? '实时物流状态追踪 / Delivery Progress' : 'Live Delivery Tracking Timeline'}
-                                  </span>
-                                  {/* Delivery progress controller for user testing */}
-                                  <div className="flex items-center gap-1.5 bg-pink-50/50 border border-pink-100/55 rounded-lg px-2 py-1">
-                                    <span className="text-[9px] font-medium text-pink-500 font-mono">
-                                      {lang === 'zh' ? '测试物流模拟:' : 'Test Sim:'}
+                                {/* Delivery progress */}
+                                <div className="bg-[#FFFDFC]/80 border border-[#FBEBF0] rounded-2xl p-4 md:p-5 space-y-4 shadow-2xs">
+                                  <div className="flex items-center justify-between">
+                                    <span className="text-[10px] font-mono tracking-widest text-[#B96A73] font-bold uppercase flex items-center gap-1.5">
+                                      <Truck className="w-3.5 h-3.5 text-[#B96A73] animate-bounce" />
+                                      {lang === 'zh' ? '实时物流状态追踪 / Delivery Progress' : 'Live Delivery Tracking Timeline'}
                                     </span>
-                                    <select
-                                      value={statusStr}
-                                      onChange={(e) => handleUpdateOrderStatus(ord.id, e.target.value)}
-                                      className="bg-transparent border-none text-[9px] font-semibold text-zinc-600 focus:outline-none cursor-pointer"
-                                    >
-                                      <option value="pending">{lang === 'zh' ? '1. 已下单' : '1. Placed'}</option>
-                                      <option value="processing">{lang === 'zh' ? '2. 配货包装' : '2. Packing'}</option>
-                                      <option value="shipped">{lang === 'zh' ? '3. 已寄出 SPX' : '3. Shipped'}</option>
-                                      <option value="delivered">{lang === 'zh' ? '4. 已签收' : '4. Delivered'}</option>
-                                    </select>
                                   </div>
-                                </div>
 
                                 {/* Timeline Steps (Desktop Row / Mobile Column) */}
                                 <div className="relative pt-2">
@@ -5334,7 +4902,7 @@ export default function App() {
                 <div className="space-y-1.5 max-w-2xl">
                   <div className="inline-flex items-center gap-1.5 bg-[#FFF0F2] text-[#B96A73] px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-widest">
                     <Sparkles className="w-3 h-3 text-[#B96A73]" />
-                    {lang === 'zh' ? '会员专属 · 邮件群发与一键重发中心' : 'Cippy Alert & Resend System'}
+                    {lang === 'zh' ? '管理员专属 · 邮件群发与一键重发中心' : 'Cippy Admin Alert & Resend System'}
                   </div>
                   <h3 className="font-serif text-2xl font-bold text-zinc-800">
                     {lang === 'zh' ? 'Cippy 新品群发与重发中心' : 'Cippy Alerts & Resend Center'}
@@ -5635,10 +5203,10 @@ export default function App() {
                   {/* Recipient status metrics */}
                   <div className="pt-4 border-t border-zinc-100 bg-pink-50/10 p-3 rounded-2xl border mt-4 text-[11px] font-sans space-y-1">
                     <p className="text-zinc-500">
-                      Primary Tester: <span className="font-bold text-zinc-700 select-all font-mono font-medium">christinechong235@gmail.com</span>
+                      {lang === 'zh' ? '已勾选收件人' : 'Selected Recipients'}: <span className="font-bold text-zinc-700 font-mono">{selectedEmails.length}</span>
                     </p>
                     <p className="text-zinc-400 font-normal">
-                      Only active checkboxes will receive the broadcast during checkout or bulk resending.
+                      {lang === 'zh' ? '仅已勾选的订阅邮箱会收到本次新品广播邮件。' : 'Only active checkboxes will receive the broadcast during resending.'}
                     </p>
                   </div>
                 </div>
