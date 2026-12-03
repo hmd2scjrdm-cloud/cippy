@@ -97,10 +97,61 @@
   object-fit: cover;
 }
 
+.cippy-teaser-hero-browse-pill {
+  position: absolute;
+  right: 6.4%;
+  bottom: 4.8%;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: #fffdfb;
+  color: #392a27;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+  transition: transform 180ms ease, background-color 180ms ease;
+  cursor: pointer;
+}
+
+.cippy-teaser-hero-browse-pill:hover {
+  background: #f7f3ec;
+  transform: translateY(-1px);
+}
+
 .cippy-teaser-media-overlay {
   position: absolute;
   left: 16px;
   bottom: 16px;
+}
+
+.cippy-teaser-cover-cta {
+  position: absolute;
+  right: 22px;
+  bottom: 22px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: #fffdfb;
+  color: #392a27;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
+  transition: transform 160ms ease, background-color 160ms ease;
+  cursor: pointer;
+}
+
+.cippy-teaser-cover-cta:hover {
+  background: #f7f3ec;
+  transform: translateY(-1px);
 }
 
 .cippy-teaser-pill {

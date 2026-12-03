@@ -115,6 +115,14 @@ export default function Vol01TeaserSection({ lang, onBrowseCurrentStock }: Vol01
             alt="Brand New Cippy Vol. 01 — Launching 06 Dec"
             loading="eager"
           />
+          <button
+            type="button"
+            onClick={onBrowseCurrentStock}
+            className="cippy-teaser-hero-browse-pill"
+          >
+            <span>{lang === 'zh' ? '浏览全部单品' : 'Browse All Pieces'}</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
         </div>
 
         <div className="cippy-teaser-hero-body">
@@ -143,14 +151,6 @@ export default function Vol01TeaserSection({ lang, onBrowseCurrentStock }: Vol01
               <Bell className="w-4 h-4" />
               <span>{lang === 'zh' ? 'WhatsApp 预约 12月6日上新提醒' : 'Remind Me for 06 Dec'}</span>
             </a>
-            <button
-              type="button"
-              onClick={onBrowseCurrentStock}
-              className="cippy-teaser-btn-secondary"
-            >
-              <span>{lang === 'zh' ? '浏览全部单品' : 'Browse All Pieces'}</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
           </div>
         </div>
       </div>
