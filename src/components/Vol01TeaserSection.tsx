@@ -148,7 +148,7 @@ export default function Vol01TeaserSection({ lang, onBrowseCurrentStock }: Vol01
               onClick={onBrowseCurrentStock}
               className="cippy-teaser-btn-secondary"
             >
-              <span>{lang === 'zh' ? '逛现售现货' : 'Shop Ready Stock'}</span>
+              <span>{lang === 'zh' ? '浏览全部单品' : 'Browse All Pieces'}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
