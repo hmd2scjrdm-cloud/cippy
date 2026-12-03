@@ -26,7 +26,7 @@ const VOL01_PIECES: Vol01Piece[] = [
     descEn: 'Faux two-piece bolero silhouette with delicate ivory lace along the neckline, cuffs, and hem.',
     descZh: '温柔显瘦假两件披肩廓形，领口、袖口与下摆点缀细腻白蕾丝花边。',
     flatlayImage: '/assets/vol01/flat-bolero.webp',
-    onBodyImage: '/assets/vol01/look-bolero.webp',
+    onBodyImage: '/assets/vol01/mirror-bolero.webp',
   },
   {
     id: 'bow-knit',
