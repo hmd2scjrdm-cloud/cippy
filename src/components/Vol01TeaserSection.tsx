@@ -38,7 +38,7 @@ const VOL01_PIECES: Vol01Piece[] = [
     descEn: 'Ribbed square-neck knit with adjustable empire drawstring bow for an effortless waist-cinched silhouette.',
     descZh: '方领露锁骨版型搭配可调节高腰抽绳蝴蝶结，显瘦收腰又温柔。',
     flatlayImage: '/assets/vol01/flat-bow-knit.webp',
-    onBodyImage: '/assets/vol01/flat-bow-knit.webp',
+    onBodyImage: '/assets/vol01/look-bow-knit.webp',
   },
   {
     id: 'ivory-collar-tee',
