@@ -86,7 +86,7 @@ const VOL01_PIECES: Vol01Piece[] = [
     descEn: 'Cream polka-dot mini skort with a clean high waist, subtle front slit, and built-in shorts lining.',
     descZh: '奶油杏底小黑波点A字短裤裙，高腰显腿长搭配心机前开叉与内置安全裤，日常约会都自在。',
     flatlayImage: '/assets/vol01/flat-polka-skort.webp',
-    onBodyImage: '/assets/vol01/look-paris-dot.webp',
+    onBodyImage: '/assets/vol01/look-polka-skort.webp',
   },
 ];
 
