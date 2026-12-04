@@ -56,9 +56,9 @@ export function getSeoData({ category = null, product = null, lang = 'en' } = {}
   }
 
   return {
-    title: lang === 'zh' ? 'Cippy Malaysia | 韩系浪漫衣橱 & 小个子精选' : 'Cippy Malaysia | Korean Romantic Wardrobe & Petite Edit',
+    title: lang === 'zh' ? 'Cippy Malaysia | 马来西亚韩系女装 & 小个子精选' : 'Cippy Malaysia | Korean Romantic Wardrobe & Petite Edit',
     description: lang === 'zh'
-      ? 'Cippy 为马来西亚女生精选韩系浪漫日常女装、约会小礼服与小个子友好单品，价格以 RM 显示。'
+      ? 'Cippy 为马来西亚女生精选好穿的韩系日常女装、约会连衣裙与小个子 S–M 单品，附实测尺寸与 RM 价格，全马现货发货。'
       : 'Cippy Malaysia curates Korean romantic womenswear, little dresses and petite-friendly silhouettes for everyday life in Malaysia. Shop in RM.',
     url: `${SITE_URL}/`,
     image: `${SITE_URL}/assets/brand/cippy-hero-wardrobe.jpg`,

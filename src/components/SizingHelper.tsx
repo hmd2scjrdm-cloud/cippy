@@ -67,10 +67,10 @@ export default function SizingHelper({ activeTheme: activeThemeProp, activeArche
 
     if (rec === 'S') {
       fitDescription = `Based on the measurements entered, S is the closer starting point. Please still compare the garment's bust, waist, hip and length before ordering.`;
-      cnFitDescription = `根据您输入的数据，S 码是较接近的起点。下单前仍需对照商品的胸围、腰围、臀围与衣长。`;
+      cnFitDescription = `按你的数据来看，S 码会比较接近；不过每件版型不太一样，下单前记得对照商品页的实测胸围、腰围和衣长。`;
     } else {
       fitDescription = `Based on the measurements entered, M is the closer starting point. Fit varies by garment, so compare its actual measurements before ordering.`;
-      cnFitDescription = `根据您输入的数据，M 码是较接近的起点。不同商品版型会有差异，下单前请对照实际尺寸。`;
+      cnFitDescription = `按你的数据来看，M 码会比较接近；不同款式松紧和版型不一样，下单前记得再对照实测尺寸。`;
     }
 
     return {
@@ -94,17 +94,17 @@ export default function SizingHelper({ activeTheme: activeThemeProp, activeArche
             isVintage ? 'rounded-md' : 'rounded-full'
           } text-xs tracking-widest font-sans font-medium uppercase mb-2`}>
             <Sparkles className={`w-3.5 h-3.5 ${activeTheme.starFill}`} /> 
-            {isVintage ? 'Atelier Sizing Scroll // 骨相度量' : 'Petite Fit Guide · 小个子比例助手'}
+            {isVintage ? 'Atelier Sizing · 尺码参考' : 'Petite Fit Guide · 小个子选码参考'}
           </span>
         )}
         <h2 className={`text-3xl ${activeArchetype.fontTitle} font-bold text-zinc-800 tracking-tight`}>
           {isMinimal
-            ? (lang === 'zh' ? '比例计算器' : 'PROPORTION CALCULATOR')
-            : (lang === 'zh' ? '找到你的完美宽松尺码' : 'Find Your Perfect Loose Fit')}
+            ? (lang === 'zh' ? '尺码参考' : 'PROPORTION CALCULATOR')
+            : (lang === 'zh' ? '小个子选码参考' : 'Find Your Perfect Loose Fit')}
         </h2>
         <p className={`text-sm ${activeArchetype.fontBody} text-zinc-400 mt-1 max-w-lg mx-auto`}>
           {lang === 'zh'
-            ? '输入身形数据取得一般尺码建议。结果不能代替每件商品的实际尺寸。'
+            ? '输入身高体重和围度看 S / M 建议，最后还是以每件衣服的实测尺寸为准。'
             : 'Enter your measurements for a general size guide. Always compare the garment measurements before ordering.'}
         </p>
       </div>
@@ -259,11 +259,11 @@ export default function SizingHelper({ activeTheme: activeThemeProp, activeArche
           
           <div className="space-y-4 relative z-10">
             <span className="text-xs font-mono tracking-widest text-zinc-400 uppercase">
-              {lang === 'zh' ? 'AI 智能推荐' : 'AI SIZE MATCH'}
+              {lang === 'zh' ? '建议尺码' : 'AI SIZE MATCH'}
             </span>
 
             <div className="space-y-1">
-              <span className="text-[#705F5B] text-xs font-sans block">{lang === 'zh' ? '您的推荐尺码' : 'Your Recommended Size'}</span>
+              <span className="text-[#705F5B] text-xs font-sans block">{lang === 'zh' ? '参考尺码' : 'Your Recommended Size'}</span>
               <span className={`text-[#9E6F76] text-xs ${activeArchetype.fontTitle} italic block`}>Petite S–M Fit Match</span>
               
               {/* Huge animated size badge */}

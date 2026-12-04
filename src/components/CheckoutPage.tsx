@@ -227,7 +227,7 @@ export default function CheckoutPage({
         price_myr: 10,
         qty: 1,
         name: "Luxury Gift Wrapping",
-        name_zh: "奢华礼盒包装",
+        name_zh: "定制丝带礼盒包装",
       });
     }
     return items;
@@ -240,7 +240,7 @@ export default function CheckoutPage({
 
   const validateForm = () => {
     if (!fullName.trim() || !phone.trim() || !address1.trim() || !city.trim() || !state || !postalCode.trim()) {
-      setErrorMsg(tx("Please fill in all required delivery details!", "请填写所有必填的配送信息哦。"));
+      setErrorMsg(tx("Please fill in all required delivery details!", "请先填写完整的收件信息。"));
       return false;
     }
     if (needsAddressConfirmation && !addressConfirmed) {

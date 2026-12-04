@@ -1444,8 +1444,8 @@ export default function App() {
       if (params.get('activated') === 'true' || hashParams.get('type') === 'signup' || params.get('type') === 'signup') {
         setAuthMode('signin');
         setAuthStatus({
-          message: lang === 'zh' 
-            ? '🎉 邮箱双重确认成功！您已成功激活 Cippy 会员账户。现在请输入您的邮箱与密码进行登录。' 
+          message: lang === 'zh'
+            ? '邮箱验证成功，现在可以输入邮箱和密码登录。'
             : '🎉 Email double-confirmation successful! You have successfully activated your Cippy Fairytale Member account. Please enter your email and password to log in.',
           isError: false
         });
@@ -1480,8 +1480,8 @@ export default function App() {
           setCurrentUser(null);
           setAuthMode('signin');
           setAuthStatus({
-            message: lang === 'zh' 
-              ? '🎉 邮箱双重确认成功！您已成功激活 Cippy 会员账户。现在请输入您的邮箱与密码进行登录。' 
+            message: lang === 'zh'
+              ? '邮箱验证成功，现在可以输入邮箱和密码登录。'
               : '🎉 Email double-confirmation successful! You have successfully activated your Cippy Fairytale Member account. Please enter your email and password to log in.',
             isError: false
           });
@@ -1689,7 +1689,7 @@ export default function App() {
     // Show custom toast notification
     setToastMessage(
       lang === 'zh'
-        ? `✨ "${product.cnName}" (${size}) 已加入您的童话购物袋！`
+        ? `已加入购物袋：${product.cnName} (${size})`
         : `✨ "${product.name}" (${size}) added to your Storybook Bag!`
     );
     setTimeout(() => {
@@ -1894,7 +1894,7 @@ export default function App() {
               >
                 <div className="w-2 h-2 rounded-full bg-[#C99FA5]" />
                 <span>
-                  {lang === 'zh' ? `会员: ${currentUser.email?.split('@')[0]} (${userProfile?.tier || 'Classic'} Tier - ${userProfile?.points || 0} pts)` : `Hi, ${currentUser.email?.split('@')[0]} (${userProfile?.tier || 'Classic'} Tier - ${userProfile?.points || 0} pts)`}
+                  {lang === 'zh' ? `你好，${currentUser.email?.split('@')[0]}（${userProfile?.points || 0} 积分）` : `Hi, ${currentUser.email?.split('@')[0]} (${userProfile?.tier || 'Classic'} Tier - ${userProfile?.points || 0} pts)`}
                 </span>
               </button>
             ) : (
@@ -1907,7 +1907,7 @@ export default function App() {
                 className="flex items-center gap-1 hover:opacity-80 transition-opacity cursor-pointer font-bold"
               >
                 <User className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">{lang === 'zh' ? '会员登录 / 注册' : 'Member Portal'}</span>
+                <span className="hidden sm:inline">{lang === 'zh' ? '登录 / 注册' : 'Member Portal'}</span>
               </button>
             )}
           </div>
@@ -2065,7 +2065,7 @@ export default function App() {
                     activeTab === 'rtw' && collectionOpen ? 'text-[#392A27] border-b-2 border-[#392A27] pb-1' : 'text-[#705F5B] hover:text-[#392A27] pb-1 border-b-2 border-transparent'
                   }`}
                 >
-                  {lang === 'zh' ? '成衣目录' : 'COLLECTION'}
+                  {lang === 'zh' ? '全部款式' : 'COLLECTION'}
                 </button>
                 <button
                   onClick={() => {
@@ -2076,7 +2076,7 @@ export default function App() {
                     activeTab === 'journal' ? 'text-[#392A27] border-b-2 border-[#392A27] pb-1' : 'text-[#705F5B] hover:text-[#392A27] pb-1 border-b-2 border-transparent'
                   }`}
                 >
-                  {lang === 'zh' ? '品牌故事' : 'OUR STORY'}
+                  {lang === 'zh' ? '关于 Cippy' : 'OUR STORY'}
                 </button>
               </div>
 
@@ -2124,7 +2124,7 @@ export default function App() {
                     activeTab === 'policies' ? 'text-[#392A27] border-b-2 border-[#392A27] pb-1' : 'text-[#705F5B] hover:text-[#392A27] pb-1 border-b-2 border-transparent'
                   }`}
                 >
-                  {lang === 'zh' ? '配送与退换' : 'DELIVERY & RETURNS'}
+                  {lang === 'zh' ? '购物须知' : 'DELIVERY & RETURNS'}
                 </button>
                 {isAdminUser && (
                   <button
@@ -2148,7 +2148,7 @@ export default function App() {
                     activeTab === 'account' ? 'text-[#392A27] border-b-2 border-[#392A27] pb-1' : 'text-[#705F5B] hover:text-[#392A27] pb-1 border-b-2 border-transparent'
                   }`}
                 >
-                  {lang === 'zh' ? '会员中心' : 'ACCOUNT'}
+                  {lang === 'zh' ? '我的账号' : 'ACCOUNT'}
                 </button>
                 <button
                   onClick={() => setIsCartOpen(true)}
@@ -2745,9 +2745,9 @@ export default function App() {
                       }}
                     >
                       {([
-                        { key: 'hero.lookbookLeft', cat: 'tops' as CatalogCategory, num: '01', en: '01 · Tops', zh: '01 · 上装针织', alt: 'Cippy tops on wooden hangers' },
-                        { key: 'hero.lookbookCenter', cat: 'sets' as CatalogCategory, num: '02', en: '02 · Sets & Skirts', zh: '02 · 套装半裙', alt: 'Cippy lace top and plaid skirt flatlay' },
-                        { key: 'hero.lookbookRight', cat: 'bottoms' as CatalogCategory, num: '03', en: '03 · Bottoms', zh: '03 · 休闲下装', alt: 'Cippy wide-leg drawstring pants stack' },
+                        { key: 'hero.lookbookLeft', cat: 'tops' as CatalogCategory, num: '01', en: '01 · Tops', zh: '01 · 上衣', alt: 'Cippy tops on wooden hangers' },
+                        { key: 'hero.lookbookCenter', cat: 'sets' as CatalogCategory, num: '02', en: '02 · Sets & Skirts', zh: '02 · 套装 & 短裙', alt: 'Cippy lace top and plaid skirt flatlay' },
+                        { key: 'hero.lookbookRight', cat: 'bottoms' as CatalogCategory, num: '03', en: '03 · Bottoms', zh: '03 · 下装', alt: 'Cippy wide-leg drawstring pants stack' },
                       ]).map((card) => (
                         <button
                           key={card.key}
@@ -2782,11 +2782,11 @@ export default function App() {
                   </div>
 
                   {/* Section 1: Vol. 01 / Vol. 02 Flatlay Collection Showcase */}
-                  <section className="cippy-vol-section" aria-label={lang === 'zh' ? 'Vol. 平铺合集' : 'Vol. Flatlay Editions'}>
+                  <section className="cippy-vol-section" aria-label={lang === 'zh' ? '精选系列' : 'Vol. Flatlay Editions'}>
                     <div className="cippy-category-spotlight-head">
                       <div>
-                        <p className="cippy-editorial-kicker">VOL. EDITIONS &middot; FLATLAY ARCHIVE</p>
-                        <h2>{lang === 'zh' ? 'Vol. 系列平铺合集' : 'Vol. 01 & Vol. 02'}</h2>
+                        <p className="cippy-editorial-kicker">VOL. EDITIONS &middot; CURATED ARCHIVE</p>
+                        <h2>{lang === 'zh' ? '精选系列' : 'Vol. 01 & Vol. 02'}</h2>
                       </div>
                       <button
                         type="button"
@@ -2808,14 +2808,14 @@ export default function App() {
                           image: '/assets/brand/faux-real-exp5-floor.webp',
                           imageAlt: 'Cippy Vol. 01 flatlay collection collage',
                           badgeEn: 'VOL. 01 · LIVE NOW',
-                          badgeZh: 'VOL. 01 · 现货上新',
+                          badgeZh: 'VOL. 01 · 现货上线',
                           script: 'Vol. 01',
-                          titleZh: '第一期平铺合集 · 现货全部',
+                          titleZh: '第一期 · 本期现货',
                           titleEn: 'Vol. 01 · Flatlay Collection',
                           descEn: 'Ready stock in Malaysia · Tap to shop the full edition',
-                          descZh: '当期现货平铺合集 · 点击查看本期全部单品',
+                          descZh: '大马现货直发，点开直接逛全部单品',
                           ctaEn: 'Shop Vol. 01',
-                          ctaZh: '逛 Vol. 01',
+                          ctaZh: '逛逛 Vol. 01',
                         },
                         {
                           id: 'vol-02',
@@ -2823,14 +2823,14 @@ export default function App() {
                           image: '/assets/brand/faux-real-exp7-stack.webp',
                           imageAlt: 'Cippy Vol. 02 upcoming flatlay collection collage',
                           badgeEn: 'VOL. 02 · NEXT DROP',
-                          badgeZh: 'VOL. 02 · 下期平铺',
+                          badgeZh: 'VOL. 02 · 下期上新',
                           script: 'Vol. 02',
-                          titleZh: '第二期平铺合集 · 筹备中',
+                          titleZh: '第二期 · 筹备中',
                           titleEn: 'Vol. 02 · Next Flatlay Edit',
-                          descEn: 'New flatlay collage slot · Coming next from Seoul',
-                          descZh: '下期平铺合集预留位 · 敬请期待',
+                          descEn: 'New arrivals in the works · Coming next from Seoul',
+                          descZh: '新款已经在路上了，先逛逛目前热门下装',
                           ctaEn: 'Preview latest',
-                          ctaZh: '抢先看新品',
+                          ctaZh: '先看热门款',
                         },
                       ].map((vol) => (
                         <button
@@ -2863,11 +2863,11 @@ export default function App() {
                   </section>
 
                   {/* Section 2: 2x2 Curated Edits (Afternoon Seoul / Daily Basics / Little Dress / Petite Edit) */}
-                  <section className="cippy-category-spotlight" aria-label={lang === 'zh' ? '风格专场' : 'Curated Edits'}>
+                  <section className="cippy-category-spotlight" aria-label={lang === 'zh' ? '按风格挑衣服' : 'Curated Edits'}>
                     <div className="cippy-category-spotlight-head">
                       <div>
                         <p className="cippy-editorial-kicker">CURATED EDITS &middot; STYLE & FIT</p>
-                        <h2>{lang === 'zh' ? '风格与身形专场' : 'Curated by Style & Fit'}</h2>
+                        <h2>{lang === 'zh' ? '按风格挑衣服' : 'Curated by Style & Fit'}</h2>
                       </div>
                       <button
                         type="button"
@@ -2877,7 +2877,7 @@ export default function App() {
                         }}
                         className="cippy-editorial-link"
                       >
-                        {lang === 'zh' ? '查看全部单品' : 'View all pieces'} <ArrowRight className="h-4 w-4" />
+                        {lang === 'zh' ? '查看全部' : 'View all pieces'} <ArrowRight className="h-4 w-4" />
                       </button>
                     </div>
 
@@ -2886,45 +2886,45 @@ export default function App() {
                         {
                           cat: 'seoul' as CatalogCategory,
                           script: 'Afternoon Seoul',
-                          titleZh: '韩风日常 · Afternoon Seoul',
-                          titleEn: '韩风日常 · Korean Edit',
+                          titleZh: '韩系日常',
+                          titleEn: 'Afternoon Seoul · Korean Edit',
                           descEn: 'Lace-collar knits, puff sleeves & effortless Seoul layering',
-                          descZh: '韩系蕾丝针织、泡泡袖上衣与日常温柔叠穿',
+                          descZh: '蕾丝领针织、泡泡袖上衣，出门轻松搭出韩系感',
                           ctaEn: 'Shop edit',
-                          ctaZh: '逛韩风日常',
+                          ctaZh: '看看这组',
                           featured: false,
                         },
                         {
                           cat: 'basics' as CatalogCategory,
                           script: 'Daily Basics',
-                          titleZh: '显瘦百搭基础款',
-                          titleEn: '百搭基础 · Everyday Fit',
+                          titleZh: '显瘦基础款',
+                          titleEn: 'Daily Basics · Everyday Fit',
                           descEn: 'Waist-fit baby tees, A-line skirts, shorts & wide-leg pants',
-                          descZh: '收腰 Baby Tee、纯色 A 字裙、抽绳短裤与垂感阔腿裤',
+                          descZh: '收腰 Baby Tee、A 字短裙、抽绳短裤和显高阔腿裤',
                           ctaEn: 'Shop edit',
-                          ctaZh: '逛基础款',
+                          ctaZh: '看看这组',
                           featured: false,
                         },
                         {
                           cat: 'dresses' as CatalogCategory,
                           script: 'Little Dress',
-                          titleZh: '约会 & 生日小礼服',
-                          titleEn: '约会礼服 · Little Dress',
+                          titleZh: '约会连衣裙',
+                          titleEn: 'Little Dress · Occasion Edit',
                           descEn: 'Floral lace, polka-dot cami & halter dresses for celebrations',
-                          descZh: '碎花蕾丝、波点吊带与挂脖小礼服，约会拍照刚刚好',
+                          descZh: '碎花蕾丝、波点吊带和挂脖短裙，约会生日拍照很出片',
                           ctaEn: 'Shop edit',
-                          ctaZh: '逛小礼服',
+                          ctaZh: '看看这组',
                           featured: false,
                         },
                         {
                           cat: 'petite' as CatalogCategory,
                           script: 'Petite Edit',
-                          titleZh: '小个子精选 · 150–162cm',
-                          titleEn: '小个子精选 · Petite Edit',
+                          titleZh: '150–162cm 小个子精选',
+                          titleEn: 'Petite Edit · S–M Proportions',
                           descEn: 'Proportions curated for 150–162cm S–M frames',
-                          descZh: '专为 150–162cm 挑选的衣长、裙长与腰线比例',
+                          descZh: '帮小个子核对好衣长、裙长和腰线，不用再去改裤脚',
                           ctaEn: 'Shop edit',
-                          ctaZh: '逛小个子精选',
+                          ctaZh: '看看这组',
                           featured: true,
                         },
                       ].map((card) => (
@@ -2957,7 +2957,7 @@ export default function App() {
                       <p className="cippy-editorial-kicker">CIPPY &middot; VOL. 01 &middot; KUALA LUMPUR</p>
                       <h1>
                         {lang === 'zh' ? (
-                          <>韩系日常衣橱</>
+                          <>好穿的韩系日常女装</>
                         ) : (
                           <>
                             <span className="cippy-script text-[1.25em] text-[#C99FA5] mr-2 align-baseline">The</span>
@@ -2967,7 +2967,7 @@ export default function App() {
                       </h1>
                       <p className="cippy-editorial-subtitle">
                         {lang === 'zh'
-                          ? '150–162cm 小个子友好比例 · 马来西亚现货直发'
+                          ? '150–162cm 小个子友好版型 · 全马现货发货'
                           : 'Curated Korean pieces for petite S–M frames · Ready stock in Malaysia.'}
                       </p>
                     </div>
@@ -2980,13 +2980,13 @@ export default function App() {
                   <nav className="cippy-top-categories" aria-label={lang === 'zh' ? '商品品类筛选' : 'Shop by Category'}>
                     <div className="cippy-top-categories-inner">
                       {[
-                        { id: 'all', label: 'All Arrivals', cnLabel: '全部上新' },
-                        { id: 'tops', label: 'Tops', cnLabel: '上装' },
+                        { id: 'all', label: 'All Arrivals', cnLabel: '全部' },
+                        { id: 'tops', label: 'Tops', cnLabel: '上衣' },
                         { id: 'bottoms', label: 'Bottoms', cnLabel: '下装' },
                         { id: 'sets', label: 'Sets', cnLabel: '套装' },
                         { id: 'skirts', label: 'Skirts', cnLabel: '半身裙' },
                         { id: 'dresses', label: 'Dresses', cnLabel: '连衣裙' },
-                        { id: 'outerwear', label: 'Outerwear', cnLabel: '开衫外套' },
+                        { id: 'outerwear', label: 'Outerwear', cnLabel: '外套 / 开衫' },
                         { id: 'wishlist', label: `Saves (${wishlist.length})`, cnLabel: `收藏 (${wishlist.length})` },
                       ].map((cat) => (
                         <button
@@ -3012,16 +3012,16 @@ export default function App() {
                         <h2 className="font-serif text-xl sm:text-2xl font-medium text-[#392A27]">
                           {(() => {
                             const names: Record<CatalogCategory, { en: string; zh: string }> = {
-                              all: { en: 'All Arrivals', zh: '全部上新' },
+                              all: { en: 'All Arrivals', zh: '全部款式' },
                               petite: { en: 'Petite Edit', zh: '小个子精选' },
-                              seoul: { en: 'Afternoon Seoul', zh: '韩风日常 · Afternoon Seoul' },
-                              basics: { en: 'Daily Basics', zh: '显瘦百搭基础款' },
-                              tops: { en: 'Tops', zh: '上装' },
+                              seoul: { en: 'Afternoon Seoul', zh: '韩系日常' },
+                              basics: { en: 'Daily Basics', zh: '显瘦基础款' },
+                              tops: { en: 'Tops', zh: '上衣' },
                               bottoms: { en: 'Bottoms', zh: '下装' },
                               sets: { en: 'Sets', zh: '套装' },
                               skirts: { en: 'Skirts', zh: '半身裙' },
-                              dresses: { en: 'Little Dress', zh: '约会小礼服 · Dresses' },
-                              outerwear: { en: 'Outerwear', zh: '开衫外套' },
+                              dresses: { en: 'Little Dress', zh: '约会连衣裙' },
+                              outerwear: { en: 'Outerwear', zh: '外套 / 开衫' },
                               wishlist: { en: 'Saved Items', zh: '我的收藏' },
                             };
                             return lang === 'zh' ? names[selectedCategory].zh : names[selectedCategory].en;
@@ -3105,13 +3105,13 @@ export default function App() {
                         </div>
                         <div className="lg:col-span-5 space-y-5">
                           <div>
-                            <p className="cippy-editorial-kicker">SHOP THE LOOK &middot; 上身实穿参考</p>
+                            <p className="cippy-editorial-kicker">SHOP THE LOOK &middot; 上身穿搭参考</p>
                             <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[#392A27] mt-1">
-                              {lang === 'zh' ? '不用想怎么搭，直接照着穿' : 'Put-together looks, zero guesswork'}
+                              {lang === 'zh' ? '照着穿就很顺眼' : 'Put-together looks, zero guesswork'}
                             </h2>
                             <p className="text-xs text-[#705F5B] mt-2 leading-relaxed">
                               {lang === 'zh'
-                                ? '保留真实试穿比例与自然光线。点开单品即可看衣长、裙长和 S / M 实测尺寸。'
+                                ? '自然光实拍上身效果。点开单品就能看衣长、裙长和 S / M 实测尺寸。'
                                 : 'Honest everyday fit checks in natural light. Tap any piece below for exact measurements and S / M sizing.'}
                             </p>
                           </div>
@@ -3261,11 +3261,11 @@ export default function App() {
                 <div className="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-6 border-b border-[#E8E0E2] pb-6">
                   <div>
                     <h2 className="text-2xl md:text-3xl font-serif text-zinc-800">
-                      {lang === 'zh' ? 'Collection · 精选成衣' : 'The Collection'}
+                      {lang === 'zh' ? '全部款式' : 'The Collection'}
                     </h2>
                     <p className="text-xs text-zinc-500 font-sans mt-1 leading-relaxed">
                       {lang === 'zh'
-                        ? '看得见的价格、尺码和现货状态。慢慢挑一件真正会穿的。'
+                        ? '价格、尺码和现货状态一目了然。'
                         : 'Everyday pieces with clear prices, sizes and availability.'}
                     </p>
                   </div>
@@ -3275,15 +3275,15 @@ export default function App() {
                     {/* Filter Tabs */}
                     <div className={`cippy-catalog-filters flex flex-wrap gap-1.5 flex-1 xl:flex-initial ${lang === 'zh' ? 'cippy-catalog-filters-zh' : ''}`}>
                       {[
-                        { id: 'all', label: 'All Pieces', cnLabel: '全部商品' },
-                        { id: 'tops', label: 'Tops', cnLabel: '上装' },
+                        { id: 'all', label: 'All Pieces', cnLabel: '全部' },
+                        { id: 'tops', label: 'Tops', cnLabel: '上衣' },
                         { id: 'bottoms', label: 'Bottoms', cnLabel: '下装' },
-                        { id: 'sets', label: 'Sets', cnLabel: '套装搭配' },
+                        { id: 'sets', label: 'Sets', cnLabel: '套装' },
                         { id: 'skirts', label: 'Skirts', cnLabel: '半身裙' },
                         { id: 'dresses', label: 'Dresses', cnLabel: '连衣裙' },
-                        { id: 'outerwear', label: 'Outerwear', cnLabel: '开衫外套' },
+                        { id: 'outerwear', label: 'Outerwear', cnLabel: '外套 / 开衫' },
                         { id: 'petite', label: 'Petite Edit', cnLabel: '小个子精选' },
-                        { id: 'wishlist', label: `Saves (${wishlist.length})`, cnLabel: '我的收藏' },
+                        { id: 'wishlist', label: `Saves (${wishlist.length})`, cnLabel: `收藏 (${wishlist.length})` },
                       ].map((cat) => (
                         <button
                           key={cat.id}
@@ -3370,7 +3370,7 @@ export default function App() {
                           }}
                           className="text-xs text-[#9E6F76] underline font-sans cursor-pointer hover:text-[#392A27] font-semibold"
                         >
-                          {lang === 'zh' ? '返回浏览全部成衣' : 'View All Shelves · 返回浏览全部'}
+                          {lang === 'zh' ? '查看全部款式' : 'View All Shelves'}
                         </button>
                       )}
                     </div>
@@ -3400,13 +3400,13 @@ export default function App() {
           {/* The Journal Tab */}
           {activeTab === 'journal' && (
             <div className="cippy-editorial-story animate-fade-in">
-              <img src={homeImage('hero.lookbookLeft', siteContent)} alt={lang === 'zh' ? 'Cippy 韩系浪漫衣橱' : 'Cippy romantic wardrobe'} className="cippy-editorial-story-image" />
+              <img src={homeImage('hero.lookbookLeft', siteContent)} alt={lang === 'zh' ? 'Cippy 韩系日常女装' : 'Cippy romantic wardrobe'} className="cippy-editorial-story-image" />
               <div className="cippy-editorial-story-copy">
                 <p className="cippy-editorial-kicker">CIPPY &middot; KUALA LUMPUR &middot; ROMANTIC WARDROBE</p>
-                <h2>{lang === 'zh' ? '甜而不腻，穿得刚刚好。' : 'Romantic, a little sultry, effortless.'}</h2>
-                <p>{lang === 'zh' ? 'Cippy 是一个面向马来西亚女生的韩系浪漫衣橱——既有日常咖啡馆与约会可穿的蕾丝针织、收腰廓形，也有留给生日与重要夜晚的小礼服。' : 'Cippy is a Korean romantic wardrobe curated in Malaysia—balancing daily sweet-and-sultry staples with delicate little dresses for dates and celebrations.'}</p>
-                <p>{lang === 'zh' ? '通过「Petite Edit 小个子精选」，我们为 S–M 身形把关衣长、腰线与实测尺寸，让好比例不需要碰运气。' : 'With our Petite Edit, every S–M piece lists clear lengths, waistline notes and real garment measurements so fit never feels like guesswork.'}</p>
-                <button type="button" className="cippy-editorial-link" onClick={() => navigateToCollection('all')}>{lang === 'zh' ? '浏览 Collection' : 'Shop the collection'} <ArrowRight className="h-4 w-4" /></button>
+                <h2>{lang === 'zh' ? '每天都能穿出门的温柔韩系。' : 'Romantic, a little sultry, effortless.'}</h2>
+                <p>{lang === 'zh' ? 'Cippy 为马来西亚女生挑选日常实穿的韩系女装——不管是去咖啡馆、周末约会，还是生日聚会，都能找到轻松合身的那一件。' : 'Cippy is a Korean romantic wardrobe curated in Malaysia—balancing daily sweet-and-sultry staples with delicate little dresses for dates and celebrations.'}</p>
+                <p>{lang === 'zh' ? '在「小个子精选」里，我们都会实际测量 S–M 的衣长、腰线与裙长，让 150–162cm 的女生不用盲买，也不用再去改衣服。' : 'With our Petite Edit, every S–M piece lists clear lengths, waistline notes and real garment measurements so fit never feels like guesswork.'}</p>
+                <button type="button" className="cippy-editorial-link" onClick={() => navigateToCollection('all')}>{lang === 'zh' ? '逛逛全部款式' : 'Shop the collection'} <ArrowRight className="h-4 w-4" /></button>
               </div>
             </div>
           )}
@@ -3871,11 +3871,11 @@ export default function App() {
 
                       <div className="space-y-2">
                         <h3 className="text-lg font-serif text-zinc-800 font-bold">
-                          {lang === 'zh' ? '🌸 双重激活邮件已发送' : '🌸 Verification Email Sent'}
+                          {lang === 'zh' ? '验证邮件已发送' : '🌸 Verification Email Sent'}
                         </h3>
                         <p className="text-xs text-zinc-500 max-w-sm mx-auto leading-relaxed">
-                          {lang === 'zh' 
-                            ? `我们已向您的邮箱 ${authEmail} 发送了一封激活验证邮件。请检查您的收件箱（或垃圾邮件箱），并点击邮件中的激活链接。` 
+                          {lang === 'zh'
+                            ? `已向 ${authEmail} 发送了一封验证邮件，请检查收件箱或垃圾邮件箱并点击确认链接。`
                             : `We have sent an activation email to ${authEmail}. Please check your inbox (or spam folder) and click the activation link.`}
                         </p>
                       </div>
@@ -3883,22 +3883,22 @@ export default function App() {
                       <div className="bg-[#FFFDFC] border border-[#FBEBF0] rounded-2xl p-4 text-left text-xs space-y-3">
                         <h4 className="font-bold text-zinc-700 flex items-center gap-1.5">
                           <Sparkles className="w-4 h-4 text-[#B96A73]" />
-                          {lang === 'zh' ? '接下来该怎么做？' : 'What to do next?'}
+                          {lang === 'zh' ? '接下来的步骤' : 'What to do next?'}
                         </h4>
                         <ol className="list-decimal pl-4 text-zinc-500 space-y-1.5 leading-relaxed">
                           <li>
-                            {lang === 'zh' 
-                              ? '打开您的电子邮箱，寻找来自 Cippy Malaysia 的双重激活验证邮件。' 
+                            {lang === 'zh'
+                              ? '打开邮箱，找到来自 Cippy Malaysia 的验证邮件。'
                               : 'Open your mailbox and look for the verification email from Cippy Malaysia.'}
                           </li>
                           <li>
-                            {lang === 'zh' 
-                              ? '点击邮件中的“确认您的邮箱” (Confirm your email) 激活链接。' 
+                            {lang === 'zh'
+                              ? '点击邮件里的 "Confirm your email" 按钮完成验证。'
                               : 'Click the "Confirm your email" activation link inside the message.'}
                           </li>
                           <li>
-                            {lang === 'zh' 
-                              ? '链接点击后您将被重定向回当前会员登录页面，您即可安全登录您的专属会员账户！' 
+                            {lang === 'zh'
+                              ? '页面跳转回来后，就可以直接登录你的账号了。'
                               : 'After clicking, you will be redirected back here where you can securely log in and access your member account.'}
                           </li>
                         </ol>
@@ -3995,13 +3995,13 @@ export default function App() {
                       <div className="text-center space-y-1">
                         <span className="font-serif italic text-xs text-[#D89CA2]">
                           {authMode === 'signin'
-                            ? (lang === 'zh' ? '欢迎回来，亲爱的' : 'Welcome back, dreamer')
-                            : (lang === 'zh' ? '开启您的童话之旅' : 'Begin your storybook journey')}
+                            ? (lang === 'zh' ? '欢迎回来' : 'Welcome back, dreamer')
+                            : (lang === 'zh' ? '注册 Cippy 账号' : 'Begin your storybook journey')}
                         </span>
                         <h3 className="text-xl font-serif text-zinc-800 tracking-tight">
                           {authMode === 'signin'
-                            ? (lang === 'zh' ? 'Cippy 专属会员中心' : 'Cippy Member Account')
-                            : (lang === 'zh' ? '开启您的童话旅程' : 'Create Fairy Account')}
+                            ? (lang === 'zh' ? '登录我的账号' : 'Cippy Member Account')
+                            : (lang === 'zh' ? '创建会员账号' : 'Create Fairy Account')}
                         </h3>
                       </div>
 
@@ -4011,12 +4011,12 @@ export default function App() {
                           <div className="flex justify-center items-center gap-2">
                             <div className="w-4 h-4 border-2 border-[#B96A73]/30 border-t-[#B96A73] rounded-full animate-spin" />
                             <span className="text-xs font-bold text-[#B96A73]">
-                              {lang === 'zh' ? '会员注册安全连接中...' : 'Connecting register services...'}
+                              {lang === 'zh' ? '正在提交注册...' : 'Connecting register services...'}
                             </span>
                           </div>
                           <p className="text-[10px] text-zinc-500 leading-relaxed">
-                            {lang === 'zh' 
-                              ? '✨ 我们正在为您连接 Supabase 安全服务器并派发双重激活邮件。这通常需要几秒钟，请勿关闭或刷新此页面。' 
+                            {lang === 'zh'
+                              ? '正在发送验证邮件，请稍等几秒，先别关闭页面。'
                               : '✨ We are connecting to Supabase cloud and issuing a verification email. This takes a few seconds. Please do not close or refresh.'}
                           </p>
                         </div>
@@ -4038,7 +4038,7 @@ export default function App() {
                         {authMode === 'signup' && (
                           <div className="space-y-1.5">
                             <label className="text-[10px] uppercase tracking-wider font-mono text-zinc-400 block font-bold">
-                              {lang === 'zh' ? '您的姓名 / Name' : 'Name'}
+                              {lang === 'zh' ? '姓名' : 'Name'}
                             </label>
                             <div className="relative">
                               <input
@@ -4055,7 +4055,7 @@ export default function App() {
 
                         <div className="space-y-1.5">
                           <label className="text-[10px] uppercase tracking-wider font-mono text-zinc-400 block font-bold">
-                            {lang === 'zh' ? '电子邮箱地址 / Email Address' : 'Email Address'}
+                            {lang === 'zh' ? '电子邮箱' : 'Email Address'}
                           </label>
                           <div className="relative">
                             <input
@@ -4073,7 +4073,7 @@ export default function App() {
                           <div className="space-y-1.5">
                             <div className="flex justify-between items-center">
                               <label className="text-[10px] uppercase tracking-wider font-mono text-zinc-400 font-bold">
-                                {lang === 'zh' ? '密码 / Password (6+ digits)' : 'Password (6+ characters)'}
+                                {lang === 'zh' ? '密码（至少 6 位）' : 'Password (6+ characters)'}
                               </label>
                               {authMode === 'signin' && (
                                 <button
@@ -4120,31 +4120,31 @@ export default function App() {
                               <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                               <span>
                                 {authMode === 'signup'
-                                  ? (lang === 'zh' ? '正在进行安全注册...' : 'REGISTERING...')
-                                  : (lang === 'zh' ? '安全登录中...' : 'CONNECTING...')}
+                                  ? (lang === 'zh' ? '注册中...' : 'REGISTERING...')
+                                  : (lang === 'zh' ? '登录中...' : 'CONNECTING...')}
                               </span>
                             </>
                           ) : (
                             <span>
                               {authMode === 'signin'
-                                ? (lang === 'zh' ? '安全登录 / Sign In' : 'Sign In Securely')
+                                ? (lang === 'zh' ? '登录' : 'Sign In Securely')
                                 : authMode === 'signup'
-                                ? (lang === 'zh' ? '立即注册 / Join Club' : 'Register & Join Club')
-                                : (lang === 'zh' ? '发送重置链接 / Reset' : 'Send Reset Link')}
+                                ? (lang === 'zh' ? '立即注册' : 'Register & Join Club')
+                                : (lang === 'zh' ? '发送重设密码链接' : 'Send Reset Link')}
                             </span>
                           )}
                         </button>
                       </form>
 
-                      {/* Fairytale Benefit disclaimer */}
+                      {/* Loyalty benefits */}
                       <div className="border-t border-zinc-100 pt-4 space-y-2 text-[10px] text-zinc-400 leading-relaxed font-sans">
                         <p className="font-bold text-zinc-500 uppercase tracking-wider text-center">
-                          🌟 {lang === 'zh' ? 'Cippy 会员尊享特权' : 'CIPPY LOYALTY PRIVILEGES'}
+                          {lang === 'zh' ? 'Cippy 会员权益' : 'CIPPY LOYALTY PRIVILEGES'}
                         </p>
                         <ul className="list-disc pl-4 space-y-1">
-                          <li>{lang === 'zh' ? '下单自动积分：每消费 RM1 累积 1 积分，返现立等可用' : 'Earn 1 Loyalty Point for every RM1 spent on ready-to-wear.'}</li>
-                          <li>{lang === 'zh' ? '等级成长：积分越高享永久折扣越丰厚（最高白金卡永久9折）' : 'Level up to Gold or Platinum for lifetime automated cashbacks.'}</li>
-                          <li>{lang === 'zh' ? '订单云存储：随时登录追踪物流、发货包裹与开箱记录' : 'Access order timelines, courier tracking codes, and packaging choices.'}</li>
+                          <li>{lang === 'zh' ? '每消费 RM1 累积 1 积分，可用于兑换折扣券或免邮券' : 'Earn 1 Loyalty Point for every RM1 spent on ready-to-wear.'}</li>
+                          <li>{lang === 'zh' ? '累计消费升级 Gold / Platinum 等级，最高享全店 9 折' : 'Level up to Gold or Platinum for lifetime automated cashbacks.'}</li>
+                          <li>{lang === 'zh' ? '随时登录查看订单记录、包裹运单号与物流进度' : 'Access order timelines, courier tracking codes, and packaging choices.'}</li>
                         </ul>
                       </div>
                     </>
@@ -4220,7 +4220,7 @@ export default function App() {
                         className="flex items-center gap-1.5 px-4 py-2.5 bg-white border border-rose-200/60 hover:bg-rose-50 text-rose-500 rounded-xl text-xs font-bold font-sans transition-all cursor-pointer shadow-xs"
                       >
                         <LogOut className="w-3.5 h-3.5" />
-                        <span>{lang === 'zh' ? '安全退出' : 'Logout'}</span>
+                        <span>{lang === 'zh' ? '退出登录' : 'Logout'}</span>
                       </button>
                     </div>
                   </div>
@@ -4232,10 +4232,10 @@ export default function App() {
                       <div className="space-y-1">
                         <h4 className="font-serif text-lg font-bold text-zinc-800 flex items-center gap-2">
                           <Award className="w-5 h-5 text-[#C99FA5]" />
-                          {lang === 'zh' ? '尊贵会员卡 / Cippy VIP Pass' : 'Cippy Romantic VIP Pass'}
+                          {lang === 'zh' ? 'Cippy 会员卡' : 'Cippy Romantic VIP Pass'}
                         </h4>
                         <p className="text-xs text-zinc-400 font-sans">
-                          {lang === 'zh' ? 'Cippy 马来西亚专属会员凭证，记录您的每一次上新礼遇。' : 'Your membership pass issued by Cippy Malaysia.'}
+                          {lang === 'zh' ? '你的 Cippy 会员等级与积分记录。' : 'Your membership pass issued by Cippy Malaysia.'}
                         </p>
                       </div>
 
@@ -4290,19 +4290,19 @@ export default function App() {
                       {/* Tier benefits overview details */}
                       <div className="bg-zinc-50 border border-zinc-100 p-4 rounded-2xl text-[11px] text-zinc-500 space-y-1.5 font-sans leading-relaxed">
                         <span className="font-bold text-[#B96A73] uppercase tracking-wider block">
-                          {lang === 'zh' ? '✦ 等级成长与永久权益 ✦' : '✦ Tier Benefits Matrix ✦'}
+                          {lang === 'zh' ? '会员等级说明' : '✦ Tier Benefits Matrix ✦'}
                         </span>
                         <div className="flex justify-between border-b pb-1 border-zinc-100">
-                          <span className="font-semibold text-zinc-700">{lang === 'zh' ? 'Classic (初始等级):' : 'Classic (Starter):'}</span>
-                          <span>{lang === 'zh' ? '享 1:1 下单积分返现' : '1:1 Point Reward back'}</span>
+                          <span className="font-semibold text-zinc-700">{lang === 'zh' ? 'Classic（初始）：' : 'Classic (Starter):'}</span>
+                          <span>{lang === 'zh' ? '消费 RM1 累积 1 积分' : '1:1 Point Reward back'}</span>
                         </div>
                         <div className="flex justify-between border-b pb-1 border-zinc-100">
-                          <span className="font-semibold text-[#C88E93]">{lang === 'zh' ? 'Gold (满 RM150):' : 'Gold (Over RM150):'}</span>
-                          <span>{lang === 'zh' ? '享全店成衣永久 9.5 折特权' : 'Lifetime 5% Off discount'}</span>
+                          <span className="font-semibold text-[#C88E93]">{lang === 'zh' ? 'Gold（满 RM150）：' : 'Gold (Over RM150):'}</span>
+                          <span>{lang === 'zh' ? '全店享永久 9.5 折' : 'Lifetime 5% Off discount'}</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="font-semibold text-purple-600">{lang === 'zh' ? 'Platinum (最高级):' : 'Platinum (Highest):'}</span>
-                          <span>{lang === 'zh' ? '享全店成衣永久 9.0 折特权' : 'Lifetime 10% Off discount'}</span>
+                          <span className="font-semibold text-purple-600">{lang === 'zh' ? 'Platinum（最高级）：' : 'Platinum (Highest):'}</span>
+                          <span>{lang === 'zh' ? '全店享永久 9 折' : 'Lifetime 10% Off discount'}</span>
                         </div>
                       </div>
                     </div>
@@ -4313,17 +4313,17 @@ export default function App() {
                     <div className="border-b pb-3 border-zinc-100">
                       <h4 className="font-serif text-lg font-bold text-zinc-800 flex items-center gap-2">
                         <Award className="w-5 h-5 text-amber-500" />
-                        {lang === 'zh' ? '已解锁的会员奖励仓库 / Unlocked Rewards Vault' : 'Your Unlocked Rewards Vault'}
+                        {lang === 'zh' ? '我的优惠券' : 'Your Unlocked Rewards Vault'}
                       </h4>
                       <p className="text-xs text-zinc-400 font-sans mt-0.5">
-                        {lang === 'zh' ? '已成功兑换的专属折扣码、运费券与礼盒升级凭证记录：' : 'Review and copy your active loyalty discount codes and voucher passes:'}
+                        {lang === 'zh' ? '已兑换的折扣码、免邮券和礼盒券，结账时直接输入即可：' : 'Review and copy your active loyalty discount codes and voucher passes:'}
                       </p>
                     </div>
 
                     {unlockedCoupons.length === 0 ? (
                       <div className="text-center py-8 bg-[#FFF5F7]/10 rounded-2xl border border-dashed border-zinc-200/80">
-                        <p className="text-xs text-zinc-400 italic">
-                          {lang === 'zh' ? '🌸 仓库里空荡荡的。点击下方“积分好礼”兑换，即可解锁并保存您的折扣码！' : '🌸 Your vault is empty. Redeem items below to fill your fairytale vault!'}
+                        <p className="text-xs text-zinc-400">
+                          {lang === 'zh' ? '暂时还没有优惠券，可以用下方积分兑换折扣码。' : '🌸 Your vault is empty. Redeem items below to fill your fairytale vault!'}
                         </p>
                       </div>
                     ) : (
@@ -4395,10 +4395,10 @@ export default function App() {
                     <div className="border-b pb-3 border-zinc-100">
                       <h4 className="font-serif text-lg font-bold text-zinc-800 flex items-center gap-2">
                         <Sparkles className="w-5 h-5 text-yellow-400" />
-                        {lang === 'zh' ? '积分好礼限时兑换 / Point Rewards' : 'Point Redemption Boutique'}
+                        {lang === 'zh' ? '积分兑换' : 'Point Redemption Boutique'}
                       </h4>
                       <p className="text-xs text-zinc-400 font-sans mt-0.5">
-                        {lang === 'zh' ? '用您在 Cippy 的消费积分解锁仙女礼盒升级和独家成衣折扣券：' : 'Redeem your loyalty points for direct cart benefits and special upgrades:'}
+                        {lang === 'zh' ? '用积分兑换礼盒升级、免邮券或现金折扣：' : 'Redeem your loyalty points for direct cart benefits and special upgrades:'}
                       </p>
                     </div>
 
@@ -4407,22 +4407,22 @@ export default function App() {
                       <div className="border border-zinc-100 p-4 rounded-2xl bg-[#FFFDFD] space-y-3 flex flex-col justify-between shadow-2xs">
                         <div className="space-y-1">
                           <span className="text-[9px] tracking-wider font-mono bg-[#FFF0F2] text-[#B96A73] px-1.5 py-0.5 rounded-sm uppercase font-bold">Gift wrapping</span>
-                          <h5 className="text-xs font-bold text-zinc-800 mt-1">{lang === 'zh' ? '免费升级豪华定制礼盒' : 'Free Luxury Gift Box Upgrade'}</h5>
-                          <p className="text-[11px] text-zinc-400 leading-relaxed font-sans">{lang === 'zh' ? '单笔订单不限消费额直接免费升级价值 RM15 包装' : 'Receive complimentary silk wrapping for your entire bag.'}</p>
+                          <h5 className="text-xs font-bold text-zinc-800 mt-1">{lang === 'zh' ? '免费升级定制丝带礼盒' : 'Free Luxury Gift Box Upgrade'}</h5>
+                          <p className="text-[11px] text-zinc-400 leading-relaxed font-sans">{lang === 'zh' ? '不限订单金额，直接免费升级丝带礼盒包装' : 'Receive complimentary silk wrapping for your entire bag.'}</p>
                         </div>
                         <div className="flex items-center justify-between pt-1 border-t border-zinc-50">
                           <span className="text-xs font-serif font-bold text-[#B96A73]">150 pts</span>
                           <button
                             type="button"
                             onClick={() => handleRedeemReward(
-                              150, 
-                              "CIPGIFT150", 
-                              "💖 兑换成功！专属免邮码 [CIPGIFT150] 已复制到您的已解锁会员奖励仓库！", 
+                              150,
+                              "CIPGIFT150",
+                              "兑换成功，礼盒券 [CIPGIFT150] 已保存到你的优惠券里。",
                               "💖 Redeemed successfully! Pass [CIPGIFT150] added to your active rewards vault."
                             )}
                             className="text-[10px] bg-zinc-950 text-white font-bold px-3 py-1.5 rounded-md hover:bg-[#B96A73] transition-colors cursor-pointer"
                           >
-                            {lang === 'zh' ? '立即兑换' : 'Redeem'}
+                            {lang === 'zh' ? '兑换' : 'Redeem'}
                           </button>
                         </div>
                       </div>
@@ -4431,22 +4431,22 @@ export default function App() {
                       <div className="border border-zinc-100 p-4 rounded-2xl bg-[#FFFDFD] space-y-3 flex flex-col justify-between shadow-2xs">
                         <div className="space-y-1">
                           <span className="text-[9px] tracking-wider font-mono bg-amber-50 text-amber-700 px-1.5 py-0.5 rounded-sm uppercase font-bold">Cash voucher</span>
-                          <h5 className="text-xs font-bold text-zinc-800 mt-1">{lang === 'zh' ? 'RM15 立折现金抵扣券' : 'RM15 Off Cash Coupon'}</h5>
-                          <p className="text-[11px] text-zinc-400 leading-relaxed font-sans">{lang === 'zh' ? '无门槛现金抵扣券，全店成衣皆可折上折抵扣' : 'Direct cash rebate on any ready-to-wear catalog item.'}</p>
+                          <h5 className="text-xs font-bold text-zinc-800 mt-1">{lang === 'zh' ? 'RM15 现金折扣券' : 'RM15 Off Cash Coupon'}</h5>
+                          <p className="text-[11px] text-zinc-400 leading-relaxed font-sans">{lang === 'zh' ? '全店款式通用，结账时直接抵扣 RM15' : 'Direct cash rebate on any ready-to-wear catalog item.'}</p>
                         </div>
                         <div className="flex items-center justify-between pt-1 border-t border-zinc-50">
                           <span className="text-xs font-serif font-bold text-amber-700">300 pts</span>
                           <button
                             type="button"
                             onClick={() => handleRedeemReward(
-                              300, 
-                              "CIPTEN300", 
-                              "💖 兑换成功！专属抵扣码 [CIPTEN300] 已生成，已保存至您的会员奖励仓库！", 
+                              300,
+                              "CIPTEN300",
+                              "兑换成功，折扣码 [CIPTEN300] 已保存到你的优惠券里。",
                               "💖 Redeemed successfully! Voucher [CIPTEN300] added to your active rewards vault."
                             )}
                             className="text-[10px] bg-zinc-950 text-white font-bold px-3 py-1.5 rounded-md hover:bg-amber-600 transition-colors cursor-pointer"
                           >
-                            {lang === 'zh' ? '立即兑换' : 'Redeem'}
+                            {lang === 'zh' ? '兑换' : 'Redeem'}
                           </button>
                         </div>
                       </div>
@@ -4455,22 +4455,22 @@ export default function App() {
                       <div className="border border-zinc-100 p-4 rounded-2xl bg-[#FFFDFD] space-y-3 flex flex-col justify-between shadow-2xs">
                         <div className="space-y-1">
                           <span className="text-[9px] tracking-wider font-mono bg-purple-50 text-purple-700 px-1.5 py-0.5 rounded-sm uppercase font-bold">Free shipping</span>
-                          <h5 className="text-xs font-bold text-zinc-800 mt-1">{lang === 'zh' ? '全马免运费无限折抵券' : 'Free Shipping Direct Pass'}</h5>
-                          <p className="text-[11px] text-zinc-400 leading-relaxed font-sans">{lang === 'zh' ? '支持西马/东马/新加坡，直接免除整笔包裹快递邮费' : 'Waiver of standard courier postage fees for Malaysian deliveries.'}</p>
+                          <h5 className="text-xs font-bold text-zinc-800 mt-1">{lang === 'zh' ? '全马免运费券' : 'Free Shipping Direct Pass'}</h5>
+                          <p className="text-[11px] text-zinc-400 leading-relaxed font-sans">{lang === 'zh' ? '适用全马邮寄，结账直接免除运费' : 'Waiver of standard courier postage fees for Malaysian deliveries.'}</p>
                         </div>
                         <div className="flex items-center justify-between pt-1 border-t border-zinc-50">
                           <span className="text-xs font-serif font-bold text-purple-700">200 pts</span>
                           <button
                             type="button"
                             onClick={() => handleRedeemReward(
-                              200, 
-                              "CIPSHIP200", 
-                              "💖 兑换成功！免邮代码 [CIPSHIP200] 已生成，已保存至您的会员奖励仓库！", 
+                              200,
+                              "CIPSHIP200",
+                              "兑换成功，免邮券 [CIPSHIP200] 已保存到你的优惠券里。",
                               "💖 Redeemed successfully! Pass [CIPSHIP200] added to your active rewards vault."
                             )}
                             className="text-[10px] bg-zinc-950 text-white font-bold px-3 py-1.5 rounded-md hover:bg-purple-600 transition-colors cursor-pointer"
                           >
-                            {lang === 'zh' ? '立即兑换' : 'Redeem'}
+                            {lang === 'zh' ? '兑换' : 'Redeem'}
                           </button>
                         </div>
                       </div>
@@ -4483,10 +4483,10 @@ export default function App() {
                       <div className="space-y-0.5">
                         <h4 className="font-serif text-lg font-bold text-zinc-800 flex items-center gap-2">
                           <TrendingUp className="w-5 h-5 text-[#B96A73]" style={{ color: getThemeHexColor() }} />
-                          {lang === 'zh' ? '月度消费趋势 / Monthly Spending' : 'Your Monthly Spending Trends'}
+                          {lang === 'zh' ? '月度消费记录' : 'Your Monthly Spending Trends'}
                         </h4>
                         <p className="text-xs text-zinc-400 font-sans">
-                          {lang === 'zh' ? '基于您在 Cippy 的历史订单，自动分析近 6 个月的消费金额趋势：' : 'Visualize your purchase amounts across the last 6 months:'}
+                          {lang === 'zh' ? '近 6 个月的消费金额统计：' : 'Visualize your purchase amounts across the last 6 months:'}
                         </p>
                       </div>
                       <span className="text-xs font-mono font-bold bg-zinc-50 border px-3 py-1 text-zinc-500 rounded-lg shrink-0">
@@ -4545,10 +4545,10 @@ export default function App() {
                       <div className="space-y-0.5">
                         <h4 className="font-serif text-lg font-bold text-zinc-800 flex items-center gap-2">
                           <ClipboardList className="w-5 h-5 text-[#B96A73]" />
-                          {lang === 'zh' ? '我的历史成衣订单 / Order History' : 'Your Fairytale Order History'}
+                          {lang === 'zh' ? '历史订单' : 'Your Fairytale Order History'}
                         </h4>
                         <p className="text-xs text-zinc-400 font-sans">
-                          {lang === 'zh' ? '购买过的 Cippy 成衣、包装礼盒与物流状态云记录：' : 'Review previous checkout items, gift-wrapping choices, and statuses:'}
+                          {lang === 'zh' ? '查看已购买的订单、包装方式和发货进度：' : 'Review previous checkout items, gift-wrapping choices, and statuses:'}
                         </p>
                       </div>
                       <span className="text-xs font-mono font-bold bg-zinc-50 border px-3 py-1 text-zinc-500 rounded-lg shrink-0">
@@ -4561,10 +4561,10 @@ export default function App() {
                       <div className="text-center py-16 bg-[#FFF5F7]/15 rounded-2xl border border-[#FBEBF0]/40 space-y-3">
                         <ShoppingBag className="w-10 h-10 text-[#D89CA2] mx-auto animate-bounce" />
                         <h5 className="font-serif italic text-zinc-700 text-xs font-bold">
-                          {lang === 'zh' ? '您的会员衣柜空空的' : 'Your Storybook Wardrobe is Empty'}
+                          {lang === 'zh' ? '还没有订单记录' : 'Your Storybook Wardrobe is Empty'}
                         </h5>
                         <p className="text-[11px] text-zinc-400 max-w-xs mx-auto leading-relaxed">
-                          {lang === 'zh' ? '您还没有购买过 Cippy 的童话服饰。现在就前往我们的 Ready-to-Wear 产品系列中探索吧！' : 'You have not made any purchases yet. Head back to the collection to start your fairytale.'}
+                          {lang === 'zh' ? '下单后，你的物流追踪和订单记录都会同步显示在这里。' : 'You have not made any purchases yet. Head back to the collection to start your fairytale.'}
                         </p>
                         <button
                           type="button"
@@ -4574,7 +4574,7 @@ export default function App() {
                           }}
                           className="mt-2 text-xs bg-[#B96A73] text-white font-sans px-5 py-2 rounded-xl hover:bg-[#A85B64] transition-all cursor-pointer"
                         >
-                          {lang === 'zh' ? '浏览全部成衣' : 'Explore Ready-to-Wear'}
+                          {lang === 'zh' ? '去逛逛全部款式' : 'Explore Ready-to-Wear'}
                         </button>
                       </div>
                     ) : (
@@ -4686,7 +4686,7 @@ export default function App() {
                                         titleEN: "Order Placed",
                                         titleZH: "订单已提交",
                                         descEN: "Preparing boutique items",
-                                        descZH: "童话衣橱配发中",
+                                        descZH: "正在核对并备货",
                                         icon: Clock
                                       },
                                       {
@@ -4694,7 +4694,7 @@ export default function App() {
                                         titleEN: "Ribbon Packing",
                                         titleZH: "配货包装中",
                                         descEN: "Perfumed ribbon box wrapping",
-                                        descZH: "手折蝴蝶结香氛礼盒",
+                                        descZH: "细心打包准备寄出",
                                         icon: Package
                                       },
                                       {
@@ -4853,7 +4853,7 @@ export default function App() {
                                   </div>
                                   <div>
                                     <strong className="text-zinc-700 font-bold">{lang === 'zh' ? '包装方案: ' : 'Packaging: '}</strong>
-                                    <span>{ord.gift_wrap ? (lang === 'zh' ? '🎁 豪华仙女礼盒包' : '🎁 Luxury Gift Box') : (lang === 'zh' ? '🌿 绿色环保简约包' : '🌿 Eco-friendly wrap')}</span>
+                                    <span>{ord.gift_wrap ? (lang === 'zh' ? '🎁 定制丝带礼盒' : '🎁 Luxury Gift Box') : (lang === 'zh' ? '🌿 简约环保包装' : '🌿 Eco-friendly wrap')}</span>
                                   </div>
                                 </div>
                                 <div className="sm:text-right">
@@ -5471,7 +5471,7 @@ export default function App() {
                 </button>
               </div>
               <div className="md:w-1/3 text-center md:text-right tracking-wider text-[#705F5B] uppercase">
-                {lang === 'zh' ? '吉隆坡 · 韩系浪漫衣橱 & 小个子精选' : 'KUALA LUMPUR · ROMANTIC WARDROBE & PETITE EDIT'}
+                {lang === 'zh' ? '吉隆坡 · 韩系日常女装 & 小个子精选' : 'KUALA LUMPUR · ROMANTIC WARDROBE & PETITE EDIT'}
               </div>
             </div>
           ) : (

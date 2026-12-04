@@ -41,7 +41,7 @@ export const storybookChapters: StoryChapter[] = [
     subtitle: "Satin & lace mini dresses for birthdays, dates & sweet occasions",
     cnSubtitle: "为生日拍照、约会晚餐与重要时刻准备的小礼服",
     content: "From warm afternoon dates to birthday photos and celebrations, Cippy curates bright, romantic little dresses with delicate bows, lace trims, and flattering petite proportions.",
-    cnContent: "从午后约会到生日拍照与特别聚会，Cippy 挑选轻盈梦幻的韩系小礼服——用缎带蝴蝶结、蕾丝细节与小个子友好裙长，留住最温柔的时刻。",
+    cnContent: "从午后约会、生日拍照到平时出门聚会，Cippy 挑选好穿又上镜的韩系连衣裙——用缎带蝴蝶结、蕾丝细节和小个子友好裙长，轻松穿出温柔感。",
     illustrationType: "cloud",
     image: "/assets/brand/faux-real-exp7-stack.webp"
   }

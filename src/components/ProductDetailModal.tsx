@@ -423,18 +423,38 @@ export default function ProductDetailModal({
                 )}</li>}
               </ul>
               {sizeGuide.length > 0 && (
-                <div className="mt-3 overflow-x-auto">
-                  <table className="min-w-full border-collapse text-center text-[10px]">
-                    <thead><tr>
-                      <th className="border border-[#E7DDD6] px-2 py-1">{tx('Size', '尺码')}</th>
-                      {populatedMeasurements.map(([key, label]) => <th key={key} className="border border-[#E7DDD6] px-2 py-1 whitespace-nowrap">{label} (cm)</th>)}
-                    </tr></thead>
-                    <tbody>{sizeGuide.map(row => <tr key={row.size}>
-                      <th className="border border-[#E7DDD6] px-2 py-1">{sizeLabel(row.size, lang)}</th>
-                      {populatedMeasurements.map(([key]) => <td key={key} className="border border-[#E7DDD6] px-2 py-1">{row[key] ?? '—'}</td>)}
-                    </tr>)}</tbody>
-                  </table>
-                  <p className="mt-2 text-zinc-400">{tx('Manual measurement; allow a 1–3cm difference.', '手工测量，1–3cm 误差属正常范围。')}</p>
+                <div className="mt-3 rounded-xl border border-[#E7DDD6] bg-[#FAF6F4]/80 p-3 space-y-2">
+                  <div className="flex items-center justify-between text-[10px] text-[#8A7773]">
+                    <span className="font-semibold text-[#392A27] uppercase tracking-wider">{tx('Size Guide', '实测尺码表')}</span>
+                    <span className="px-2 py-0.5 rounded-full bg-[#FFFDFB] border border-[#E7DDD6]">{tx('Unit: cm', '单位：cm')}</span>
+                  </div>
+                  <div className="rounded-lg bg-[#FFFDFB] border border-[#EDE4DC] px-2.5 py-1 overflow-x-auto">
+                    <table className="min-w-full border-collapse text-center text-[11px]">
+                      <thead>
+                        <tr className="text-[#8A7773] border-b border-[#EDE4DC]">
+                          <th className="py-1.5 pr-2 text-left text-[10px] font-medium uppercase tracking-wider">{tx('Size', '尺码')}</th>
+                          {populatedMeasurements.map(([key, label]) => (
+                            <th key={key} className="py-1.5 px-2 text-[10px] font-medium whitespace-nowrap">{label}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {sizeGuide.map(row => (
+                          <tr key={row.size} className="border-b border-[#F5EFEA] last:border-b-0 text-[#392A27]">
+                            <th className="py-1.5 pr-2 text-left font-normal">
+                              <span className="inline-flex items-center justify-center min-w-[24px] px-2 py-0.5 rounded-full bg-[#F7F3EC] border border-[#E7DDD6] text-[10px] font-serif font-semibold">
+                                {sizeLabel(row.size, lang)}
+                              </span>
+                            </th>
+                            {populatedMeasurements.map(([key]) => (
+                              <td key={key} className="py-1.5 px-2 tabular-nums font-medium">{row[key] ?? '—'}</td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <p className="text-[10px] text-[#8A7773]">{tx('Flat-lay measurement; allow 1–3cm difference.', '手工平铺测量，1–3cm 误差属正常范围。')}</p>
                 </div>
               )}
               <a href="https://wa.me/601120861073" target="_blank" rel="noreferrer" className="mt-3 inline-flex font-semibold text-[#9A7680] underline">
@@ -463,7 +483,7 @@ export default function ProductDetailModal({
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5 text-xs font-semibold text-[#392A27]">
                   <Scale className="w-4 h-4 text-[#9A7680]" />
-                  <span>{tx("Petite Fit Guide", "小个子比例助选")}</span>
+                  <span>{tx("Petite Fit Guide", "小个子选码参考")}</span>
                 </div>
                 {sizeGuide.length > 0 && (() => {
                   const sRow = sizeGuide.find(r => r.size === 'S') || sizeGuide[0];
@@ -553,7 +573,7 @@ export default function ProductDetailModal({
                 <div className="border-t border-[#E7DDD6] pt-4 space-y-2.5">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9A7680]">
-                      {tx('Paired With · 搭配推荐', 'Paired With · 整套搭配推荐')}
+                      {tx('Paired With · Complete the look', '搭配推荐')}
                     </span>
                   </div>
                   <div className="grid grid-cols-2 gap-2.5">

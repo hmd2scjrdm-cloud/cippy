@@ -63,7 +63,7 @@ export default function ShoppingBagDrawer({
             <div className="flex items-center gap-2">
               <ShoppingBag className="w-5 h-5 text-[#9E6F76]" />
               <h2 className="text-lg font-serif font-semibold text-[#392A27]">
-                {tx("Your Shopping Bag", "您的购物袋")}
+                {tx("Your Shopping Bag", "购物袋")}
               </h2>
             </div>
             <button
@@ -84,14 +84,14 @@ export default function ShoppingBagDrawer({
                   <ShoppingBag className="w-8 h-8 text-[#C99FA5]" />
                 </div>
                 <div className="space-y-1">
-                  <p className="text-[#392A27] font-serif font-medium text-sm">{tx("Your shopping bag is empty.", "购物袋里空荡荡的")}</p>
-                  <p className="text-xs text-[#8A7773] font-sans">{tx("Let's add some lovely Korean styles inside!", "先去逛逛韩系单品，选一件喜欢的放进来吧～")}</p>
+                  <p className="text-[#392A27] font-serif font-medium text-sm">{tx("Your shopping bag is empty.", "购物袋还是空的")}</p>
+                  <p className="text-xs text-[#8A7773] font-sans">{tx("Let's add some lovely Korean styles inside!", "先去逛逛款式，挑一件喜欢的加进来吧。")}</p>
                 </div>
                 <button
                   onClick={onClose}
                   className="px-5 py-2.5 bg-[#392A27] hover:bg-[#4D3A36] text-[#F7F3EC] rounded-xl text-xs font-semibold font-sans transition-all cursor-pointer"
                 >
-                  {tx("Explore Collections", "前往浏览挑选")}
+                  {tx("Explore Collections", "去逛逛")}
                 </button>
               </div>
             ) : (
@@ -203,10 +203,10 @@ export default function ShoppingBagDrawer({
                     <Gift className="w-4 h-4 text-[#9E6F76] shrink-0" />
                     <div className="flex-1 space-y-0.5">
                       <div className="flex justify-between items-center text-xs font-semibold text-[#392A27]">
-                        <span>{tx("Signature Ribbon Gift Box (+ RM 10)", "Cippy 定制丝带礼盒包装 (+ RM 10)")}</span>
+                        <span>{tx("Signature Ribbon Gift Box (+ RM 10)", "定制丝带礼盒包装 (+ RM 10)")}</span>
                       </div>
                       <p className="text-[10px] text-[#8A7773] leading-normal">
-                        {tx("Includes cream keepsake box, scented tissue paper, and hand-tied dusty rose ribbon.", "内含奶油白定制礼盒、香氛雪梨纸与手工灰玫瑰缎带。")}
+                        {tx("Includes cream keepsake box, scented tissue paper, and hand-tied dusty rose ribbon.", "包含奶油白定制礼盒、香氛雪梨纸和手工缎带。")}
                       </p>
                     </div>
                   </label>
@@ -228,18 +228,18 @@ export default function ShoppingBagDrawer({
                 </div>
                 {giftBoxTopup && (
                   <div className="flex justify-between text-[#705F5B]">
-                    <span>{tx("Luxury Gift Wrapping:", "奢华礼盒:")}</span>
+                    <span>{tx("Luxury Gift Wrapping:", "礼盒包装:")}</span>
                     <span className="font-mono text-[#392A27]">RM 10.00</span>
                   </div>
                 )}
                 <div className="flex justify-between text-[#705F5B]">
-                  <span>{tx("Malaysian Shipping:", "快递运费:")}</span>
+                  <span>{tx("Malaysian Shipping:", "运费:")}</span>
                   <span className="font-mono text-[#392A27]">
-                    {isFreeShipping ? tx("FREE", "包邮") : `RM ${shippingCost}.00`}
+                    {isFreeShipping ? tx("FREE", "免邮") : `RM ${shippingCost}.00`}
                   </span>
                 </div>
                 <div className="flex justify-between items-end border-t border-[#E7DDD6] pt-2 text-sm">
-                  <span className="font-serif font-semibold text-[#392A27]">{tx("Total Charged:", "实付总额:")}</span>
+                  <span className="font-serif font-semibold text-[#392A27]">{tx("Total Charged:", "合计:")}</span>
                   <span className="font-mono text-xl font-bold text-[#392A27]">RM {grandTotal}.00</span>
                 </div>
               </div>
@@ -266,12 +266,12 @@ export default function ShoppingBagDrawer({
                 onClick={onProceedToCheckout}
                 className="w-full bg-[#392A27] hover:bg-[#4D3A36] text-[#F7F3EC] font-sans font-semibold text-xs py-3 rounded-xl transition-all duration-300 flex items-center justify-center gap-1.5 shadow-sm hover:shadow-md cursor-pointer"
               >
-                <span>{tx("Proceed to Secure Checkout", "前往安全结账")}</span>
+                <span>{tx("Proceed to Secure Checkout", "去结账")}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
               <p className="text-[10px] text-[#8A7773] text-center leading-normal">
-                {tx("Secure SSL checkout with Cippy. Safe transit and perfect presentation.", "Cippy 安全结账保障，防撞防皱双层细心包装寄送。")}
+                {tx("Secure SSL checkout with Cippy. Safe transit and perfect presentation.", "安全加密结账 · 双层防皱仔细包装寄出。")}
               </p>
             </div>
           )}
