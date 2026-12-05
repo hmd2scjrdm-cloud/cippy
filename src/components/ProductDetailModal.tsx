@@ -366,12 +366,21 @@ export default function ProductDetailModal({
               )}
               <div>
                 <span className="text-zinc-400 font-mono">{tx("STOCK:", "状态:")}</span>
-                <strong className={`ml-1 ${(product.stock || 0) > 0 ? 'text-emerald-600' : 'text-zinc-400'}`}>
-                  {selectedIsPreorder
-                    ? tx('Preorder (ships in 7–21 working days)', '预购（预计 7–21 个工作日发货）')
-                    : (product.stock || 0) > 0
-                    ? tx(`In stock (${availableSizes.map(size => sizeLabel(size, lang)).join(', ')})`, `现货 (${availableSizes.map(size => sizeLabel(size, lang)).join('、')})`)
-                    : tx('Preorder (ships in 7–21 working days)', '预购（预计 7–21 个工作日发货）')}
+                <strong className={`ml-1 ${!selectedIsPreorder && (product.stock || 0) > 0 ? 'text-emerald-600' : 'text-[#9E6F76]'}`}>
+                  {(() => {
+                    const inStockSizes = isColorProduct
+                      ? availableSizes.filter(sz => !isPreorderSelection(product.sizes, selectedColor, sz))
+                      : availableSizes;
+                    if (selectedIsPreorder) {
+                      return isColorProduct && selectedSize
+                        ? tx('Sold out · Preorder (7–21 working days)', '现货已售罄 · 需预购（7–21 个工作日发货）')
+                        : tx('Preorder (ships in 7–21 working days)', '预购（预计 7–21 个工作日发货）');
+                    }
+                    if ((product.stock || 0) > 0 && inStockSizes.length > 0) {
+                      return tx(`In stock (${inStockSizes.map(size => sizeLabel(size, lang)).join(', ')})`, `现货 (${inStockSizes.map(size => sizeLabel(size, lang)).join('、')})`);
+                    }
+                    return tx('Preorder (ships in 7–21 working days)', '预购（预计 7–21 个工作日发货）');
+                  })()}
                 </strong>
               </div>
               {product.lining && (
@@ -636,19 +645,27 @@ export default function ProductDetailModal({
             <div className="flex items-center justify-between text-xs font-sans pt-2">
               <span className="text-zinc-500 font-medium">{tx("Choose Size:", "选择尺码:")}</span>
               <div className="flex gap-2">
-                {availableSizes.map((sz) => (
-                  <button
-                    key={sz}
-                    onClick={() => setSelectedSize(sz)}
-                    className={`w-10 h-8 rounded-lg font-serif font-bold border transition-all cursor-pointer ${
-                      selectedSize === sz
-                        ? 'border-[#392A27] bg-[#392A27] text-[#F7F3EC]'
-                        : 'border-[#E7DDD6] text-[#705F5B] hover:border-[#C99FA5] hover:text-[#392A27]'
-                    }`}
-                  >
-                    {sizeLabel(sz, lang)}
-                  </button>
-                ))}
+                {availableSizes.map((sz) => {
+                  const szPreorder = isColorProduct && isPreorderSelection(product.sizes, selectedColor, sz);
+                  return (
+                    <button
+                      key={sz}
+                      onClick={() => setSelectedSize(sz)}
+                      className={`px-3 min-w-[40px] h-8 rounded-lg font-serif font-bold border transition-all cursor-pointer flex items-center justify-center gap-1 ${
+                        selectedSize === sz
+                          ? 'border-[#392A27] bg-[#392A27] text-[#F7F3EC]'
+                          : 'border-[#E7DDD6] text-[#705F5B] hover:border-[#C99FA5] hover:text-[#392A27]'
+                      }`}
+                    >
+                      <span>{sizeLabel(sz, lang)}</span>
+                      {szPreorder && (
+                        <span className={`font-sans text-[9px] font-normal ${selectedSize === sz ? 'text-[#EEDDE0]' : 'text-[#9E6F76]'}`}>
+                          {tx('Preorder', '售罄·预购')}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
               </div>
             </div>
             <p className="text-[10px] text-zinc-400 text-right -mt-3">

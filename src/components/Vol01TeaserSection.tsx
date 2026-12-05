@@ -11,6 +11,7 @@ interface SizeChartGroup {
 interface Vol01Piece {
   id: string;
   num: string;
+  price: number;
   titleEn: string;
   titleZh: string;
   tagEn: string;
@@ -27,6 +28,7 @@ const VOL01_PIECES: Vol01Piece[] = [
   {
     id: 'lace-bolero',
     num: '01',
+    price: 48,
     titleEn: 'Lace-Trim Bolero Top',
     titleZh: '深咖假两件蕾丝上衣',
     tagEn: 'Espresso & Ivory Lace · S / M',
@@ -52,6 +54,7 @@ const VOL01_PIECES: Vol01Piece[] = [
   {
     id: 'bow-knit',
     num: '02',
+    price: 48,
     titleEn: 'Square-Neck Bow Knit',
     titleZh: '方领抽绳蝴蝶结针织',
     tagEn: 'Petite Ribbed Knit · Freesize',
@@ -76,6 +79,7 @@ const VOL01_PIECES: Vol01Piece[] = [
   {
     id: 'ivory-collar-tee',
     num: '03',
+    price: 42,
     titleEn: 'Ivory Collar Ribbed Tee',
     titleZh: '蕾丝领口木耳边长袖',
     tagEn: 'Petite Everyday Knit · S / M',
@@ -101,6 +105,7 @@ const VOL01_PIECES: Vol01Piece[] = [
   {
     id: 'layered-scoop-set',
     num: '04',
+    price: 78,
     titleEn: 'Layered Scoop & Flare 3-Piece Set',
     titleZh: '奶咖撞色三件套',
     tagEn: 'Tank + Top + Flare Pants · S / M',
@@ -153,6 +158,7 @@ const VOL01_PIECES: Vol01Piece[] = [
   {
     id: 'rose-lace-cardigan',
     num: '05',
+    price: 48,
     titleEn: 'Rose Lace Button Cardigan',
     titleZh: '豆沙粉蕾丝排扣开衫',
     tagEn: 'Blush Lace Knit · S / M',
@@ -178,6 +184,7 @@ const VOL01_PIECES: Vol01Piece[] = [
   {
     id: 'polka-slit-skort',
     num: '06',
+    price: 48,
     titleEn: 'Polka-Dot Slit Skort',
     titleZh: '奶油波点开叉裤裙',
     tagEn: 'Built-in Shorts · S / M',
@@ -239,7 +246,7 @@ export default function Vol01TeaserSection({ lang, onBrowseCurrentStock }: Vol01
 
         <div className="cippy-teaser-hero-body">
           <div>
-            <p className="cippy-editorial-kicker">BRAND NEW CIPPY &middot; DROPPING 06 DEC</p>
+            <p className="cippy-editorial-kicker">BRAND NEW CIPPY &middot; DROPPING 06 DEC · 3PM</p>
             <div className="cippy-teaser-script cippy-script">Brand New Cippy</div>
             <h2 className="cippy-teaser-title">
               {lang === 'zh'
@@ -248,8 +255,8 @@ export default function Vol01TeaserSection({ lang, onBrowseCurrentStock }: Vol01
             </h2>
             <p className="cippy-teaser-desc">
               {lang === 'zh'
-                ? '12月6日正式上新。这期准备了 6 款小个子好穿的日常单品——蕾丝花边、方领蝴蝶结、奶咖撞色三件套和波点短裤裙，延续 S–M 修身比例，全马现货直接发。'
-                : 'Our first Brand New Cippy capsule drops on 06 Dec. Six silhouettes in warm cocoa, blush rose, and cream polka dots—curated for petite S–M frames and ready stock in Malaysia.'}
+                ? '12月6日 下午 3:00 正式上线。这期准备了 6 款小个子好穿的日常单品——蕾丝花边、方领蝴蝶结、奶咖撞色三件套和波点短裤裙，延续 S 码现货首发（M 码可预购）。'
+                : 'Dropping 06 Dec at 3:00 PM MYT. Six silhouettes in warm cocoa, blush rose, and cream polka dots—curated for petite frames (Size S ready stock, Size M available for preorder).'}
             </p>
           </div>
 
@@ -314,6 +321,7 @@ export default function Vol01TeaserSection({ lang, onBrowseCurrentStock }: Vol01
               <div className="cippy-teaser-card-body">
                 <div className="cippy-teaser-card-tag">{lang === 'zh' ? piece.tagZh : piece.tagEn}</div>
                 <div className="cippy-teaser-card-title">{lang === 'zh' ? piece.titleZh : piece.titleEn}</div>
+                <div className="mt-1 text-xs font-medium text-[#705F5B]">RM {piece.price}</div>
               </div>
             </button>
           );
@@ -359,14 +367,26 @@ export default function Vol01TeaserSection({ lang, onBrowseCurrentStock }: Vol01
 
               <div className="p-6 md:p-8 flex flex-col justify-between">
                 <div>
-                  <p className="cippy-editorial-kicker">
-                    BRAND NEW CIPPY · PIECE {selectedPiece.num} · DROPPING 06 DEC
-                  </p>
+                  <div className="flex items-center justify-between gap-2 pr-8">
+                    <p className="cippy-editorial-kicker">
+                      BRAND NEW CIPPY · PIECE {selectedPiece.num} · 06 DEC 3PM
+                    </p>
+                    <span className="text-xs font-mono font-semibold text-[#392a27]">
+                      RM {selectedPiece.price}
+                    </span>
+                  </div>
                   <h3 className="mt-2 font-serif text-2xl text-[#392a27]">
                     {lang === 'zh' ? selectedPiece.titleZh : selectedPiece.titleEn}
                   </h3>
                   <p className="mt-1 text-xs tracking-wider uppercase text-[#a47c82] font-semibold">
                     {lang === 'zh' ? selectedPiece.titleEn : selectedPiece.titleZh}
+                  </p>
+                  <p className="mt-2 text-[11px] font-medium text-[#705f5b]">
+                    {selectedPiece.sizeCharts[0]?.rows[0]?.sizeEn === 'Freesize'
+                      ? (lang === 'zh' ? '均码现货 1 件' : 'Freesize: 1 in stock')
+                      : lang === 'zh'
+                      ? 'S 码现货 1 件 · M 码现货售罄（可预购）'
+                      : 'Size S: 1 in stock · Size M: Sold out (Preorder)'}
                   </p>
                   <p className="mt-4 text-sm leading-relaxed text-[#705f5b]">
                     {lang === 'zh' ? selectedPiece.descZh : selectedPiece.descEn}

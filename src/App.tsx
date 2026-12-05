@@ -1381,9 +1381,27 @@ export default function App() {
         }
 
         if (data && data.length > 0) {
-          // Admin's "上架中" toggle sets in_stock=false to delist a product — hide those from customers.
-          const listed = data.filter((p: any) => p.in_stock !== false);
-          const mapped: Product[] = listed.map((p: any) => {
+          // Admin's "上架中" toggle sets in_stock=false to delist a product; also respect scheduled `launch_at:ISO` in notes.
+          const isReleased = (p: any, nowMs: number) => {
+            if (p.in_stock === false) return false;
+            const match = typeof p.notes === 'string' && p.notes.match(/launch_at:([^\s;]+)/);
+            if (match) {
+              const launchMs = Date.parse(match[1]);
+              if (!Number.isNaN(launchMs) && nowMs < launchMs) return false;
+            }
+            return true;
+          };
+          const nowMs = Date.now();
+          const listed = data.filter((p: any) => isReleased(p, nowMs));
+          const nextLaunchMs = data
+            .filter((p: any) => p.in_stock !== false)
+            .map((p: any) => {
+              const match = typeof p.notes === 'string' && p.notes.match(/launch_at:([^\s;]+)/);
+              return match ? Date.parse(match[1]) : NaN;
+            })
+            .filter((ms: number) => !Number.isNaN(ms) && ms > nowMs)
+            .sort((a: number, b: number) => a - b)[0];
+          const mapRows = (rows: any[]): Product[] => rows.map((p: any) => {
             const fallback = products.find(product => product.id === String(p.id));
             const englishDescription = p.description && !containsChinese(p.description)
               ? p.description
@@ -1427,7 +1445,12 @@ export default function App() {
             sizeGuide: Array.isArray(p.size_guide) ? p.size_guide : (fallback?.sizeGuide || [])
           };
           });
-          setDbProducts(mapped);
+          setDbProducts(mapRows(listed));
+          if (nextLaunchMs && nextLaunchMs - nowMs <= 7 * 86400_000) {
+            window.setTimeout(() => {
+              setDbProducts(mapRows(data.filter((p: any) => isReleased(p, Date.now()))));
+            }, nextLaunchMs - nowMs + 500);
+          }
         }
       } catch (err) {
         console.error("Failed to load live Supabase products. Falling back to data.ts", err);

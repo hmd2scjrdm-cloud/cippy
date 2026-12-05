@@ -69,7 +69,14 @@ for (const page of staticPages) {
   </url>`);
 }
 
+const nowMs = Date.now();
 for (const product of products) {
+  if (product.in_stock === false) continue;
+  const match = typeof product.notes === 'string' && product.notes.match(/launch_at:([^\s;]+)/);
+  if (match) {
+    const launchMs = Date.parse(match[1]);
+    if (!Number.isNaN(launchMs) && nowMs < launchMs) continue;
+  }
   const rawDate = product.updated_at || product.created_at;
   const lastmod = rawDate ? String(rawDate).split('T')[0] : today;
   const imageTag = product.image_url
