@@ -497,7 +497,7 @@ export default function ProductDetailModal({
                 {sizeGuide.length > 0 && (() => {
                   const sRow = sizeGuide.find(r => r.size === 'S') || sizeGuide[0];
                   const lenVal = sRow?.length ?? sRow?.skirt ?? sRow?.pants;
-                  const lenLabel = sRow?.skirt != null ? tx('Skirt', '裙长') : sRow?.pants != null ? tx('Pants', '裤长') : tx('Length', '衣长');
+                  const lenLabel = sRow?.length != null ? tx('Length', '衣长') : sRow?.skirt != null ? tx('Skirt', '裙长') : tx('Pants', '裤长');
                   return lenVal ? (
                     <span className="text-[10px] font-medium bg-[#EEDDE0] text-[#392A27] px-2 py-0.5 rounded-full">
                       {sizeLabel(sRow.size, lang)} {lenLabel} {lenVal}cm
