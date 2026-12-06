@@ -3,6 +3,7 @@ import React from 'react';
 import { CartItem } from '../types';
 import { X, ShoppingBag, Trash2, ArrowRight, Gift } from 'lucide-react';
 import { sizeLabel } from '../lib/productLocalization';
+import { hasDec12BatchItem, isDec12BatchProduct } from '../lib/vol01Dispatch';
 
 interface ShoppingBagProps {
   isOpen: boolean;
@@ -149,9 +150,13 @@ export default function ShoppingBagDrawer({
                         <p className="text-[10px] font-mono text-[#8A7773]">
                           {tx("Size:", "尺码:")} <strong className="text-[#392A27]">{sizeLabel(item.selectedSize, lang)}</strong>
                         </p>
-                        {item.product.isPreorder && (
+                        {item.product.isPreorder ? (
                           <p className="text-[10px] font-semibold text-[#9E6F76]">
                             {tx('Preorder · 7–21 working days', '预购 · 预计 7–21 个工作日')}
+                          </p>
+                        ) : isDec12BatchProduct(item.product) && (
+                          <p className="text-[10px] font-semibold text-[#9E6F76]">
+                            {tx('Vol. 01 · Ships before 12.12', '本批预计 12.12 前发出')}
                           </p>
                         )}
                       </div>
@@ -245,20 +250,30 @@ export default function ShoppingBagDrawer({
               </div>
 
               <div className="rounded-lg border border-[#E7DDD6] bg-[#FFFDFB] px-3 py-2 text-[10px] leading-relaxed text-[#705F5B]">
-                {hasPreorder
-                  ? hasReadyStock
-                    ? tx(
-                        `This bag contains ready-stock and preorder items. Preorder items ship in 7-21 working days; ready-stock items may ship together with them. West MY RM${siteConfig.shippingWest}, East MY RM${siteConfig.shippingEast}.`,
-                        `购物袋同时包含现货与预购商品。预购预计 7–21 个工作日发货，现货可能会等待预购到货后一起寄出。西马 RM${siteConfig.shippingWest}，东马 RM${siteConfig.shippingEast}。`
-                      )
-                    : tx(
-                        `This is a preorder bag. Expected dispatch is 7-21 working days after payment. West MY RM${siteConfig.shippingWest}, East MY RM${siteConfig.shippingEast}.`,
-                        `此购物袋全为预购商品，预计付款后 7–21 个工作日发货。西马 RM${siteConfig.shippingWest}，东马 RM${siteConfig.shippingEast}。`
-                      )
-                  : tx(
-                      `Shipping shown here uses the West Malaysia rate. Sabah, Sarawak and Labuan update to RM${siteConfig.shippingEast} after you select your state. Ready stock dispatches in 1-3 working days.`,
-                      `此处先按西马 RM${siteConfig.shippingWest} 显示；结账选择 Sabah、Sarawak 或 Labuan 后会自动更新为 RM${siteConfig.shippingEast}。现货于付款后 1–3 个工作日内发货。`
-                    )}
+                {(() => {
+                  const hasDec12 = hasDec12BatchItem(cartItems);
+                  if (hasPreorder) {
+                    return hasReadyStock
+                      ? tx(
+                          `This bag contains ready-stock${hasDec12 ? ' (Vol. 01 ships before 12.12)' : ''} and preorder items (7-21 working days); they may ship together. West MY RM${siteConfig.shippingWest}, East MY RM${siteConfig.shippingEast}.`,
+                          `购物袋包含现货${hasDec12 ? '（Vol. 01 预计 12.12 前发出）' : ''}与预购商品（预计 7–21 个工作日），可能会合并寄出。西马 RM${siteConfig.shippingWest}，东马 RM${siteConfig.shippingEast}。`
+                        )
+                      : tx(
+                          `This is a preorder bag. Expected dispatch is 7-21 working days after payment. West MY RM${siteConfig.shippingWest}, East MY RM${siteConfig.shippingEast}.`,
+                          `此购物袋全为预购商品，预计付款后 7–21 个工作日发货。西马 RM${siteConfig.shippingWest}，东马 RM${siteConfig.shippingEast}。`
+                        );
+                  }
+                  if (hasDec12) {
+                    return tx(
+                      `Vol. 01 batch in this bag is expected to ship out before 12.12. Shipping shown here uses West MY RM${siteConfig.shippingWest} (Sabah/Sarawak/Labuan RM${siteConfig.shippingEast}).`,
+                      `本批 Vol. 01 商品预计在 12.12 前寄出。运费先按西马 RM${siteConfig.shippingWest} 显示，结账选 Sabah/Sarawak/Labuan 会更新为 RM${siteConfig.shippingEast}。`
+                    );
+                  }
+                  return tx(
+                    `Shipping shown here uses the West Malaysia rate. Sabah, Sarawak and Labuan update to RM${siteConfig.shippingEast} after you select your state. Ready stock dispatches in 1-3 working days.`,
+                    `此处先按西马 RM${siteConfig.shippingWest} 显示；结账选择 Sabah、Sarawak 或 Labuan 后会自动更新为 RM${siteConfig.shippingEast}。现货于付款后 1–3 个工作日内发货。`
+                  );
+                })()}
               </div>
 
               {/* Action buttons */}

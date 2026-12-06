@@ -5,6 +5,7 @@ import { Landmark, CreditCard, ShieldCheck, Sparkles, ArrowLeft, CheckCircle2, X
 import { sizeLabel } from '../lib/productLocalization';
 import { useSiteConfig } from '../lib/siteConfig';
 import { splitStreetIntoLines } from '../lib/checkoutAddressImport';
+import { hasDec12BatchItem, isDec12BatchProduct } from '../lib/vol01Dispatch';
 
 interface CheckoutPageProps {
   cartItems: CartItem[];
@@ -370,9 +371,13 @@ export default function CheckoutPage({
             <div className="flex-1 min-w-0">
               <p className="truncate font-semibold text-[#392A27]">{tx(item.product.name, item.product.cnName)}</p>
               <p className="text-[#8A7773]">{sizeLabel(item.selectedSize, lang)} × {item.quantity}</p>
-              {item.product.isPreorder && (
+              {item.product.isPreorder ? (
                 <span className="mt-1 inline-flex rounded-full border border-[#DFC4C9] bg-[#EEDDE0]/50 px-2 py-0.5 text-[10px] font-bold text-[#9E6F76]">
                   {tx('PREORDER · 7–21 working days', '预购商品 · 预计 7–21 个工作日')}
+                </span>
+              ) : isDec12BatchProduct(item.product) && (
+                <span className="mt-1 inline-flex rounded-full border border-[#DFC4C9] bg-[#FAF6F4] px-2 py-0.5 text-[10px] font-bold text-[#9E6F76]">
+                  {tx('VOL. 01 · Ships before 12.12', '本批预计 12.12 前发出')}
                 </span>
               )}
             </div>
@@ -496,7 +501,11 @@ export default function CheckoutPage({
       </div>
 
       <div className="mb-6 grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] text-[#705F5B]">
-        <div className="rounded-xl border border-[#E7DDD6] bg-[#FFFDFB] px-3 py-2.5">{tx('Ready stock: dispatch in 1-3 working days', '现货：1–3 个工作日内发货')}</div>
+        <div className="rounded-xl border border-[#E7DDD6] bg-[#FFFDFB] px-3 py-2.5">
+          {hasDec12BatchItem(cartItems)
+            ? tx('Vol. 01 batch: ships before 12.12', '本批 Vol. 01 预计 12.12 前发出')
+            : tx('Ready stock: dispatch in 1-3 working days', '现货：1–3 个工作日内发货')}
+        </div>
         <div className="rounded-xl border border-[#E7DDD6] bg-[#FFFDFB] px-3 py-2.5">{tx(`West MY RM${siteConfig.shippingWest} · East MY RM${siteConfig.shippingEast} · Free from RM${siteConfig.freeShippingMin}`, `西马 RM${siteConfig.shippingWest} · 东马 RM${siteConfig.shippingEast} · 满 RM${siteConfig.freeShippingMin} 免邮`)}</div>
         <div className="rounded-xl border border-[#E7DDD6] bg-[#FFFDFB] px-3 py-2.5">{tx('Card via Stripe or DuitNow QR', 'Stripe 信用卡或 DuitNow QR')}</div>
       </div>

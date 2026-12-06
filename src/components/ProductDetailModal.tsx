@@ -10,6 +10,7 @@ import { sizeLabel, specLabel } from '../lib/productLocalization';
 import { trackProductView } from '../lib/productAnalytics';
 import { supabase } from '../lib/supabase';
 import { opt } from '../lib/optimizeImage';
+import { isDec12BatchProduct } from '../lib/vol01Dispatch';
 
 type DetailCopy = { url: string; zh?: { label?: string; headline?: string; explanation?: string; points?: string }; en?: { label?: string; headline?: string; explanation?: string; points?: string } };
 
@@ -377,7 +378,9 @@ export default function ProductDetailModal({
                         : tx('Preorder (ships in 7–21 working days)', '预购（预计 7–21 个工作日发货）');
                     }
                     if ((product.stock || 0) > 0 && inStockSizes.length > 0) {
-                      return tx(`In stock (${inStockSizes.map(size => sizeLabel(size, lang)).join(', ')})`, `现货 (${inStockSizes.map(size => sizeLabel(size, lang)).join('、')})`);
+                      return isDec12BatchProduct(product)
+                        ? tx(`In stock (${inStockSizes.map(size => sizeLabel(size, lang)).join(', ')} · Ships before 12.12)`, `现货 (${inStockSizes.map(size => sizeLabel(size, lang)).join('、')} · 预计 12.12 前发出)`)
+                        : tx(`In stock (${inStockSizes.map(size => sizeLabel(size, lang)).join(', ')})`, `现货 (${inStockSizes.map(size => sizeLabel(size, lang)).join('、')})`);
                     }
                     return tx('Preorder (ships in 7–21 working days)', '预购（预计 7–21 个工作日发货）');
                   })()}
@@ -412,7 +415,11 @@ export default function ProductDetailModal({
             <div className="text-[11px] text-[#705F5B] bg-[#FAF6F4] border border-[#E7DDD6] px-3.5 py-2.5 space-y-1">
               <div className="flex items-start gap-2">
                 <Truck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#9A7680]" />
-                <span>{tx(`Ready stock ships in 1–3 working days · West MY RM${siteConfig.shippingWest} / East MY RM${siteConfig.shippingEast} (Free over RM${siteConfig.freeShippingMin})`, `现货 1–3 个工作日发货 · 西马 RM${siteConfig.shippingWest} / 东马 RM${siteConfig.shippingEast}（满 RM${siteConfig.freeShippingMin} 免邮）`)}</span>
+                <span>
+                  {isDec12BatchProduct(product)
+                    ? tx(`This batch ships before 12.12 · West MY RM${siteConfig.shippingWest} / East MY RM${siteConfig.shippingEast} (Free over RM${siteConfig.freeShippingMin})`, `本批预计 12.12 前发出 · 西马 RM${siteConfig.shippingWest} / 东马 RM${siteConfig.shippingEast}（满 RM${siteConfig.freeShippingMin} 免邮）`)
+                    : tx(`Ready stock ships in 1–3 working days · West MY RM${siteConfig.shippingWest} / East MY RM${siteConfig.shippingEast} (Free over RM${siteConfig.freeShippingMin})`, `现货 1–3 个工作日发货 · 西马 RM${siteConfig.shippingWest} / 东马 RM${siteConfig.shippingEast}（满 RM${siteConfig.freeShippingMin} 免邮）`)}
+                </span>
               </div>
               <div className="flex items-start gap-2">
                 <RefreshCw className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#9A7680]" />

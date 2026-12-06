@@ -17,6 +17,7 @@ import { applyContentOverrides } from './lib/contentWalk';
 import { signInWithGoogleGmail, sendGmailMessage, logoutGmail, getGmailToken, getGmailEmail } from './lib/gmailService';
 import { containsChinese, specLabel } from './lib/productLocalization';
 import { applySeo, getSeoData, injectFaqSchema, setCollectionProducts } from './lib/seo';
+import { isDec12BatchProduct } from './lib/vol01Dispatch';
 import { ShoppingBag, Star, Sparkles, BookOpen, Heart, ArrowRight, CheckCircle2, ChevronRight, Globe, Compass, RefreshCw, User, Lock, Mail, CreditCard, ClipboardList, LogOut, Truck, Package, Clock, Check, Search, X, TrendingUp, ChevronDown, GitCompare, Award, Calendar, Copy, Send, Bell, ShieldAlert, Trash2, Plus, Users, Activity } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
@@ -4844,7 +4845,11 @@ export default function App() {
                                               Size: <strong className="text-zinc-600 font-mono font-bold">{itemSize}</strong> · Qty: <strong className="text-zinc-600 font-mono font-bold">{itemQty}</strong>
                                             </p>
                                             <span className={`text-[10px] font-semibold ${item.preorder ? 'text-violet-700' : 'text-emerald-700'}`}>
-                                              {item.preorder ? (lang === 'zh' ? '预订 · 预计 7–21 个工作日' : 'Preorder · 7–21 working days') : (lang === 'zh' ? '现货 · 预计 1–3 个工作日' : 'Ready stock · 1–3 working days')}
+                                              {item.preorder
+                                                ? (lang === 'zh' ? '预订 · 预计 7–21 个工作日' : 'Preorder · 7–21 working days')
+                                                : isDec12BatchProduct({ id: item.product_id || item.id, sku: item.sku })
+                                                ? (lang === 'zh' ? 'Vol. 01 · 预计 12.12 前发出' : 'Vol. 01 · Ships before 12.12')
+                                                : (lang === 'zh' ? '现货 · 预计 1–3 个工作日' : 'Ready stock · 1–3 working days')}
                                             </span>
                                           </div>
                                         </div>

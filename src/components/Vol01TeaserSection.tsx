@@ -255,8 +255,8 @@ export default function Vol01TeaserSection({ lang, onBrowseCurrentStock }: Vol01
             </h2>
             <p className="cippy-teaser-desc">
               {lang === 'zh'
-                ? '12月6日 下午 3:00 正式上线。这期准备了 6 款小个子好穿的日常单品——蕾丝花边、方领蝴蝶结、奶咖撞色三件套和波点短裤裙，延续 S 码现货首发（M 码可预购）。'
-                : 'Dropping 06 Dec at 3:00 PM MYT. Six silhouettes in warm cocoa, blush rose, and cream polka dots—curated for petite frames (Size S ready stock, Size M available for preorder).'}
+                ? '12月6日 下午 3:00 正式上线。这期准备了 6 款小个子好穿的日常单品——蕾丝花边、方领蝴蝶结、奶咖撞色三件套和波点短裤裙（每款 Size S 仅 1 件，本批预计 12.12 前发出；M 码可预购）。'
+                : 'Dropping 06 Dec at 3:00 PM MYT. Six silhouettes in warm cocoa, blush rose, and cream polka dots—curated for petite frames (Size S: 1 pc only, ships before 12.12; Size M: preorder).'}
             </p>
           </div>
 
@@ -383,10 +383,10 @@ export default function Vol01TeaserSection({ lang, onBrowseCurrentStock }: Vol01
                   </p>
                   <p className="mt-2 text-[11px] font-medium text-[#705f5b]">
                     {selectedPiece.sizeCharts[0]?.rows[0]?.sizeEn === 'Freesize'
-                      ? (lang === 'zh' ? '均码现货 1 件' : 'Freesize: 1 in stock')
+                      ? (lang === 'zh' ? '均码现货 1 件（预计 12.12 前发出）' : 'Freesize: 1 in stock (ships before 12.12)')
                       : lang === 'zh'
-                      ? 'S 码现货 1 件 · M 码现货售罄（可预购）'
-                      : 'Size S: 1 in stock · Size M: Sold out (Preorder)'}
+                      ? 'S 码现货 1 件（预计 12.12 前发出）· M 码现货售罄（可预购）'
+                      : 'Size S: 1 in stock (ships before 12.12) · Size M: Sold out (Preorder)'}
                   </p>
                   <p className="mt-4 text-sm leading-relaxed text-[#705f5b]">
                     {lang === 'zh' ? selectedPiece.descZh : selectedPiece.descEn}
