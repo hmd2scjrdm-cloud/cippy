@@ -105,7 +105,7 @@ const VOL01_PIECES: Vol01Piece[] = [
   {
     id: 'layered-scoop-set',
     num: '04',
-    price: 78,
+    price: 82,
     titleEn: 'Layered Scoop & Flare 3-Piece Set',
     titleZh: '奶咖撞色三件套',
     tagEn: 'Tank + Top + Flare Pants · S / M',
