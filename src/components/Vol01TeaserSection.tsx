@@ -385,8 +385,8 @@ export default function Vol01TeaserSection({ lang, onBrowseCurrentStock }: Vol01
                     {selectedPiece.sizeCharts[0]?.rows[0]?.sizeEn === 'Freesize'
                       ? (lang === 'zh' ? '均码现货 1 件（预计 12.12 前发出）' : 'Freesize: 1 in stock (ships before 12.12)')
                       : lang === 'zh'
-                      ? 'S 码现货 1 件（预计 12.12 前发出）· M 码现货售罄（可预购）'
-                      : 'Size S: 1 in stock (ships before 12.12) · Size M: Sold out (Preorder)'}
+                      ? 'S 码现货 1 件（预计 12.12 前发出）· M 码缺货 / 预购'
+                      : 'Size S: 1 in stock (ships before 12.12) · Size M: Out of stock / Preorder'}
                   </p>
                   <p className="mt-4 text-sm leading-relaxed text-[#705f5b]">
                     {lang === 'zh' ? selectedPiece.descZh : selectedPiece.descEn}

@@ -374,7 +374,7 @@ export default function ProductDetailModal({
                       : availableSizes;
                     if (selectedIsPreorder) {
                       return isColorProduct && selectedSize
-                        ? tx('Sold out · Preorder (7–21 working days)', '现货已售罄 · 需预购（7–21 个工作日发货）')
+                        ? tx('Out of stock / Preorder (7–21 working days)', '缺货 / 预购（7–21 个工作日发货）')
                         : tx('Preorder (ships in 7–21 working days)', '预购（预计 7–21 个工作日发货）');
                     }
                     if ((product.stock || 0) > 0 && inStockSizes.length > 0) {
@@ -667,7 +667,7 @@ export default function ProductDetailModal({
                       <span>{sizeLabel(sz, lang)}</span>
                       {szPreorder && (
                         <span className={`font-sans text-[9px] font-normal ${selectedSize === sz ? 'text-[#EEDDE0]' : 'text-[#9E6F76]'}`}>
-                          {tx('Preorder', '售罄·预购')}
+                          {tx('Out of stock / Preorder', '缺货 / 预购')}
                         </span>
                       )}
                     </button>
