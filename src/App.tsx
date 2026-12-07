@@ -2755,6 +2755,8 @@ export default function App() {
                       selectCollectionCategory('all');
                       document.getElementById('shop-wall')?.scrollIntoView({ behavior: 'smooth' });
                     }}
+                    liveProducts={dbProducts}
+                    onOpenProduct={(id) => { const p = dbProducts.find(x => x.id === id); if (p) openProduct(p); }}
                   />
 
                   {/* 3-Column Full 3:4 Faux-Real Lookbook Gallery (Uncropped, Taobao/Korean Boutique Feel) */}

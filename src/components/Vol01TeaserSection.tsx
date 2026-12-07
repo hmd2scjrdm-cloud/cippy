@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, Bell, Ruler, X } from 'lucide-react';
+import { ArrowRight, Bell, Ruler, ShoppingBag, X } from 'lucide-react';
 
 interface SizeChartGroup {
   labelEn?: string;
@@ -212,9 +212,16 @@ const VOL01_PIECES: Vol01Piece[] = [
 interface Vol01TeaserSectionProps {
   lang: 'en' | 'zh';
   onBrowseCurrentStock: () => void;
+  /** Live storefront products; once a Vol. 01 piece is listed here the teaser switches to "shop now". */
+  liveProducts?: { id: string; name: string }[];
+  onOpenProduct?: (productId: string) => void;
 }
 
-export default function Vol01TeaserSection({ lang, onBrowseCurrentStock }: Vol01TeaserSectionProps) {
+const VOL01_LAUNCH_MS = Date.parse('2026-12-06T15:00:00+08:00');
+
+export default function Vol01TeaserSection({ lang, onBrowseCurrentStock, liveProducts = [], onOpenProduct }: Vol01TeaserSectionProps) {
+  const isLive = Date.now() >= VOL01_LAUNCH_MS;
+  const liveIdFor = (piece: Vol01Piece) => liveProducts.find(p => p.name.trim() === piece.titleEn)?.id;
   const [viewMode, setViewMode] = useState<'onBody' | 'flatlay'>('onBody');
   const [selectedPiece, setSelectedPiece] = useState<Vol01Piece | null>(null);
 
@@ -246,7 +253,7 @@ export default function Vol01TeaserSection({ lang, onBrowseCurrentStock }: Vol01
 
         <div className="cippy-teaser-hero-body">
           <div>
-            <p className="cippy-editorial-kicker">BRAND NEW CIPPY &middot; DROPPING 06 DEC · 3PM</p>
+            <p className="cippy-editorial-kicker">{isLive ? 'BRAND NEW CIPPY · NOW LIVE' : 'BRAND NEW CIPPY · DROPPING 06 DEC · 3PM'}</p>
             <div className="cippy-teaser-script cippy-script">Brand New Cippy</div>
             <h2 className="cippy-teaser-title">
               {lang === 'zh'
@@ -254,13 +261,23 @@ export default function Vol01TeaserSection({ lang, onBrowseCurrentStock }: Vol01
                 : 'Vol. 01 — The Soft Lace & Cocoa Knit Edit'}
             </h2>
             <p className="cippy-teaser-desc">
-              {lang === 'zh'
+              {isLive
+                ? (lang === 'zh'
+                  ? '已正式上线！6 款小个子好穿的日常单品——蕾丝花边、方领蝴蝶结、奶咖撞色三件套和波点短裤裙（每款 Size S 仅 1 件，预计 12.12 前发出；M 码可预购）。'
+                  : 'Now live. Six silhouettes in warm cocoa, blush rose, and cream polka dots—curated for petite frames (Size S: 1 pc only, ships before 12.12; Size M: preorder).')
+                : lang === 'zh'
                 ? '12月6日 下午 3:00 正式上线。这期准备了 6 款小个子好穿的日常单品——蕾丝花边、方领蝴蝶结、奶咖撞色三件套和波点短裤裙（每款 Size S 仅 1 件，本批预计 12.12 前发出；M 码可预购）。'
                 : 'Dropping 06 Dec at 3:00 PM MYT. Six silhouettes in warm cocoa, blush rose, and cream polka dots—curated for petite frames (Size S: 1 pc only, ships before 12.12; Size M: preorder).'}
             </p>
           </div>
 
           <div className="cippy-teaser-actions">
+            {isLive ? (
+              <button type="button" onClick={onBrowseCurrentStock} className="cippy-teaser-btn-primary">
+                <ShoppingBag className="w-4 h-4" />
+                <span>{lang === 'zh' ? '立即选购 Vol. 01' : 'Shop Vol. 01'}</span>
+              </button>
+            ) : (
             <a
               href={notifyHref}
               target="_blank"
@@ -270,6 +287,7 @@ export default function Vol01TeaserSection({ lang, onBrowseCurrentStock }: Vol01
               <Bell className="w-4 h-4" />
               <span>{lang === 'zh' ? 'WhatsApp 预约上新提醒' : 'Remind Me for 06 Dec'}</span>
             </a>
+            )}
           </div>
         </div>
       </div>
@@ -277,8 +295,8 @@ export default function Vol01TeaserSection({ lang, onBrowseCurrentStock }: Vol01
       {/* 6-Piece Capsule Preview Strip */}
       <div className="cippy-teaser-strip-head">
         <div>
-          <p className="cippy-editorial-kicker">VOL. 01 CAPSULE PREVIEW &middot; 6 PIECES</p>
-          <h3>{lang === 'zh' ? 'Vol. 01 · 6 款新品剧透' : 'Preview the Six Silhouettes'}</h3>
+          <p className="cippy-editorial-kicker">VOL. 01 CAPSULE {isLive ? '' : 'PREVIEW '}&middot; 6 PIECES</p>
+          <h3>{isLive ? (lang === 'zh' ? 'Vol. 01 · 6 款新品' : 'The Six Silhouettes') : (lang === 'zh' ? 'Vol. 01 · 6 款新品剧透' : 'Preview the Six Silhouettes')}</h3>
         </div>
 
         <div className="cippy-teaser-toggle" role="group" aria-label={lang === 'zh' ? '切换预览视角' : 'Switch preview view'}>
@@ -369,9 +387,9 @@ export default function Vol01TeaserSection({ lang, onBrowseCurrentStock }: Vol01
                 <div>
                   <div className="flex items-center justify-between gap-2 pr-8">
                     <p className="cippy-editorial-kicker">
-                      BRAND NEW CIPPY · PIECE {selectedPiece.num} · 06 DEC 3PM
+                      BRAND NEW CIPPY · PIECE {selectedPiece.num}{isLive ? '' : ' · 06 DEC 3PM'}
                     </p>
-                    <span className="text-xs font-mono font-semibold text-[#392a27]">
+                    <span className="shrink-0 whitespace-nowrap text-xs font-mono font-semibold text-[#392a27]">
                       RM {selectedPiece.price}
                     </span>
                   </div>
@@ -477,6 +495,16 @@ export default function Vol01TeaserSection({ lang, onBrowseCurrentStock }: Vol01
                 </div>
 
                 <div className="mt-6 pt-5 border-t border-[#e7ddd6] flex flex-col gap-2.5">
+                  {isLive && onOpenProduct && liveIdFor(selectedPiece) ? (
+                    <button
+                      type="button"
+                      onClick={() => { const id = liveIdFor(selectedPiece)!; setSelectedPiece(null); onOpenProduct(id); }}
+                      className="cippy-teaser-btn-primary justify-center"
+                    >
+                      <ShoppingBag className="w-4 h-4" />
+                      <span>{lang === 'zh' ? '选尺码 · 加入购物袋' : 'Choose Size · Add to Bag'}</span>
+                    </button>
+                  ) : (
                   <a
                     href={`https://wa.me/601120861073?text=${encodeURIComponent(
                       lang === 'zh'
@@ -490,6 +518,7 @@ export default function Vol01TeaserSection({ lang, onBrowseCurrentStock }: Vol01
                     <Bell className="w-4 h-4" />
                     <span>{lang === 'zh' ? 'WhatsApp 咨询 / 预约上新' : 'Reserve / Remind on WhatsApp'}</span>
                   </a>
+                  )}
                 </div>
               </div>
             </div>
