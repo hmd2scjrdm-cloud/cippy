@@ -3421,7 +3421,6 @@ export default function App() {
                         </p>
                         <ul className="list-disc pl-4 space-y-1">
                           <li>{lang === 'zh' ? '每消费 RM1 累积 1 积分（付款确认后到账）' : 'Earn 1 point for every RM1, added once payment is confirmed.'}</li>
-                          <li>{lang === 'zh' ? '累计消费升级 Gold / Platinum 等级，最高享全店 9 折' : 'Level up to Gold or Platinum for lifetime automated cashbacks.'}</li>
                           <li>{lang === 'zh' ? '随时登录查看订单记录、包裹运单号与物流进度' : 'Access order timelines, courier tracking codes, and packaging choices.'}</li>
                         </ul>
                       </div>
@@ -3484,9 +3483,6 @@ export default function App() {
                         </span>
                         <span className="text-2xl font-serif font-bold text-zinc-800 block mt-0.5">
                           RM {userProfile?.total_spent || 0}
-                        </span>
-                        <span className="text-[9px] text-[#B96A73] font-sans font-bold">
-                          {userProfile?.tier === 'Platinum' ? '✨ 享受永久 9.0 折白金特惠' : userProfile?.tier === 'Gold' ? '✨ 享受永久 9.5 折黄金特惠' : '满 RM150 即可自动升级为黄金卡'}
                         </span>
                       </div>
                     </div>
@@ -3565,24 +3561,6 @@ export default function App() {
                         </div>
                       </div>
 
-                      {/* Tier benefits overview details */}
-                      <div className="bg-zinc-50 border border-zinc-100 p-4 rounded-2xl text-[11px] text-zinc-500 space-y-1.5 font-sans leading-relaxed">
-                        <span className="font-bold text-[#B96A73] uppercase tracking-wider block">
-                          {lang === 'zh' ? '会员等级说明' : '✦ Tier Benefits Matrix ✦'}
-                        </span>
-                        <div className="flex justify-between border-b pb-1 border-zinc-100">
-                          <span className="font-semibold text-zinc-700">{lang === 'zh' ? 'Classic（初始）：' : 'Classic (Starter):'}</span>
-                          <span>{lang === 'zh' ? '消费 RM1 累积 1 积分' : '1:1 Point Reward back'}</span>
-                        </div>
-                        <div className="flex justify-between border-b pb-1 border-zinc-100">
-                          <span className="font-semibold text-[#C88E93]">{lang === 'zh' ? 'Gold（满 RM150）：' : 'Gold (Over RM150):'}</span>
-                          <span>{lang === 'zh' ? '全店享永久 9.5 折' : 'Lifetime 5% Off discount'}</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="font-semibold text-purple-600">{lang === 'zh' ? 'Platinum（最高级）：' : 'Platinum (Highest):'}</span>
-                          <span>{lang === 'zh' ? '全店享永久 9 折' : 'Lifetime 10% Off discount'}</span>
-                        </div>
-                      </div>
                     </div>
                   </div>
 
