@@ -9,6 +9,7 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script type="module">import JSZip from 'jszip'; window.JSZip = JSZip;</script>
+<script type="module" src="/src/admin/campaigns.ts"></script>
 <style>
   @font-face { font-family: "JF Open Huninn"; src: url("assets/jf-openhuninn.ttf") format("truetype"); font-display: swap; }
   body { font-family: "JF Open Huninn", sans-serif; background: var(--ground); color: var(--ink); }
@@ -126,6 +127,7 @@
       <button id="tabStock" onclick="switchTab('stock')">库存</button>
       <button id="tabCustomers" onclick="switchTab('customers')">客户</button>
       <button id="tabContent" onclick="switchTab('content')">网站内容</button>
+      <button id="tabCampaigns" onclick="switchTab('campaigns')" style="display:none">群发</button>
       <button id="tabAnalytics" onclick="switchTab('analytics')">实时监控</button>
       <button id="tabSettings" onclick="switchTab('settings')">设置</button>
     </nav>
@@ -290,6 +292,9 @@
   </div>
 
   <!-- Analytics Panel -->
+  <!-- New-arrival email broadcaster (owner only), rendered by src/admin/campaigns.ts -->
+  <div id="campaignsPanel" class="hidden pb-12 space-y-4 max-w-6xl"></div>
+
   <div id="analyticsPanel" class="hidden pb-12 space-y-4">
     <div class="adm-card flex flex-wrap items-end gap-3">
       <div><label class="adm-label" for="reportFrom">报表开始日期</label><input id="reportFrom" type="date" class="adm-input"/></div>
@@ -934,6 +939,7 @@ async function handleSession(session) {
   if (!session) { document.getElementById('loginScreen').classList.remove('hidden'); return; }
   const email = String(session.user.email || '').toLowerCase();
   isOwner = email === OWNER_EMAIL;
+  document.getElementById('tabCampaigns').style.display = isOwner ? '' : 'none';
   // Admins are the owner plus whoever the owner added under 设置 → 管理员 (checked by the database, public.is_admin()).
   const { data: ok, error } = await sb.rpc('is_admin');
   if (!(ok === true || (error && isOwner))) { document.getElementById('unauthorizedScreen').classList.remove('hidden'); return; }
@@ -951,9 +957,11 @@ const STATUS_LABELS = { pending:'待付款', pending_payment:'待付款', paid:'
 const STATUS_COLORS = { pending:'bg-red-100 text-red-700', pending_payment:'bg-red-100 text-red-700', paid:'bg-pink-100 text-pink-700', processing:'bg-yellow-100 text-yellow-700', shipped:'bg-blue-100 text-blue-700', delivered:'bg-green-100 text-green-700', completed:'bg-green-100 text-green-700', cancelled:'bg-stone-100 text-stone-500' };
 
 let currentTab = 'orders';
-const TAB_TITLES = { orders: '订单', products: '商品', stock: '库存', customers: '客户', content: '网站内容', analytics: '实时监控', settings: '设置' };
+const TAB_TITLES = { orders: '订单', products: '商品', stock: '库存', customers: '客户', content: '网站内容', campaigns: '群发', analytics: '实时监控', settings: '设置' };
 function switchTab(tab) {
+  if (tab === 'campaigns' && !isOwner) tab = 'orders';
   currentTab = tab;
+  const isCampaigns = tab === 'campaigns';
   const isOrders = tab === 'orders';
   const isAnalytics = tab === 'analytics';
   const isProducts = tab === 'products';
@@ -968,16 +976,18 @@ function switchTab(tab) {
   document.getElementById('customersPanel').classList.toggle('hidden', !isCustomers);
   document.getElementById('settingsPanel').classList.toggle('hidden', !isSettings);
   document.getElementById('contentPanel').classList.toggle('hidden', !isContent);
+  document.getElementById('campaignsPanel').classList.toggle('hidden', !isCampaigns);
   document.getElementById('productStats').classList.toggle('hidden', !isProducts);
   document.getElementById('addBtn').classList.toggle('hidden', !isProducts);
   document.getElementById('pageTitle').textContent = TAB_TITLES[tab] || '';
-  [['tabOrders', isOrders], ['tabProducts', isProducts], ['tabStock', isStock], ['tabCustomers', isCustomers], ['tabContent', isContent], ['tabAnalytics', isAnalytics], ['tabSettings', isSettings]].forEach(([id, on]) => {
+  [['tabOrders', isOrders], ['tabProducts', isProducts], ['tabStock', isStock], ['tabCustomers', isCustomers], ['tabContent', isContent], ['tabCampaigns', isCampaigns], ['tabAnalytics', isAnalytics], ['tabSettings', isSettings]].forEach(([id, on]) => {
     const el = document.getElementById(id);
     if (on) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
   });
   if (isOrders) loadAdminOrders();
   if (isStock) { loadStockWaiting().then(renderStock); renderStock(); } else document.getElementById('stockBar')?.classList.add('hidden');
   if (isCustomers) loadCustomers();
+  if (isCampaigns) window.cippyCampaigns?.open(sb);
   if (isContent) loadContentPage(); else document.getElementById('contentBar')?.classList.add('hidden');
   if (isSettings) { loadSettingsPage(); loadAdmins(); }
   if (isAnalytics) { loadAnalytics(); startAnalyticsPolling(); } else { stopAnalyticsPolling(); }

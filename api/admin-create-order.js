@@ -67,7 +67,18 @@ export default async function handler(req, res) {
     createdIso = d.toISOString();
   }
 
+  // Link the order to the member with this email, so it earns points and shows in their account.
+  let userId = null;
+  if (email) {
+    const m = await fetch(`${SUPABASE_URL}/rest/v1/profiles?email=eq.${encodeURIComponent(email.toLowerCase())}&select=id&limit=2`, {
+      headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` },
+    });
+    const members = m.ok ? await m.json() : [];
+    if (members.length === 1) userId = members[0].id;
+  }
+
   const row = {
+    user_id: userId,
     ...(createdIso ? { created_at: createdIso } : {}),
     order_id: await nextOrderId(SUPABASE_URL, serviceKey),
     customer: {

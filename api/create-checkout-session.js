@@ -104,24 +104,6 @@ async function sbPost(path, body, token, useServiceKey = false) {
   });
 }
 
-async function updatePoints(token, userId, orderTotal) {
-  // Get current profile
-  const r = await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${userId}&select=points,total_spent,tier`, {
-    headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${token}` },
-  });
-  const profiles = r.ok ? await r.json() : [];
-  const profile = profiles[0] || { points: 0, total_spent: 0, tier: "Classic" };
-
-  const newTotalSpent = Number(profile.total_spent || 0) + Number(orderTotal);
-  const tier = newTotalSpent >= 2000 ? "Elite" : newTotalSpent >= 800 ? "Luxe" : "Classic";
-  const multiplier = tier === "Elite" ? 2 : tier === "Luxe" ? 1.5 : 1;
-  const pointsEarned = Math.floor(Number(orderTotal) * multiplier);
-  const newPoints = Number(profile.points || 0) + pointsEarned;
-
-  await sbPost("profiles", { id: userId, points: newPoints, total_spent: newTotalSpent, tier }, token);
-  return { pointsEarned, newPoints, tier };
-}
-
 function buildEmailHtml({ orderId, customer, items, totals, pointsEarned, tier, siteConfig }) {
   const hasPreorder = (items || []).some(item => !item._is_discount && item.preorder);
   const itemRows = (items || []).map(item => {
