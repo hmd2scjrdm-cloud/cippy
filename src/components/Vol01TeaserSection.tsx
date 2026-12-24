@@ -107,11 +107,11 @@ const VOL01_PIECES: Vol01Piece[] = [
     num: '04',
     price: 82,
     titleEn: 'Layered Scoop & Flare 3-Piece Set',
-    titleZh: '奶咖撞色三件套',
-    tagEn: 'Tank + Top + Flare Pants · S / M',
-    tagZh: '内搭背心 + 上衣 + 微喇裤 · S / M',
-    descEn: 'Three-piece cream & cocoa set featuring an inner tank, layered scoop-neck top, and high-waisted flare trousers.',
-    descZh: '奶油米与深咖撞色三件套（内搭背心 + 外搭上衣 + 高腰微喇长裤），上身显高又显瘦。',
+    titleZh: '黑白撞色三件套',
+    tagEn: 'Black & Ivory · S / M',
+    tagZh: '黑白撞色 · S / M',
+    descEn: 'Three-piece black & ivory set featuring an inner black halter tank, layered ivory scoop-neck top, and high-waisted black flare trousers.',
+    descZh: '黑白撞色三件套（黑色内搭背心 + 奶白外搭上衣 + 黑色高腰微喇长裤），上身显高又显瘦。',
     flatlayImage: '/assets/vol01/flat-layered-set.webp',
     onBodyImage: '/assets/vol01/look-layered.webp',
     sizeCharts: [
@@ -263,10 +263,10 @@ export default function Vol01TeaserSection({ lang, onBrowseCurrentStock, livePro
             <p className="cippy-teaser-desc">
               {isLive
                 ? (lang === 'zh'
-                  ? '已正式上线！6 款小个子好穿的日常单品——蕾丝花边、方领蝴蝶结、奶咖撞色三件套和波点短裤裙（每款 Size S 仅 1 件，预计 12.12 前发出；M 码可预购）。'
-                  : 'Now live. Six silhouettes in warm cocoa, blush rose, and cream polka dots—curated for petite frames (Size S: 1 pc only, ships before 12.12; Size M: preorder).')
+                  ? '已正式上线！6 款小个子好穿的日常单品——蕾丝花边、方领蝴蝶结、黑白撞色三件套和波点短裤裙（每款 Size S 仅 1 件，预计 12.12 前发出；M 码可预购）。'
+                  : 'Now live. Six silhouettes in warm cocoa, blush rose, and monochrome—curated for petite frames (Size S: 1 pc only, ships before 12.12; Size M: preorder).')
                 : lang === 'zh'
-                ? '12月6日 下午 3:00 正式上线。这期准备了 6 款小个子好穿的日常单品——蕾丝花边、方领蝴蝶结、奶咖撞色三件套和波点短裤裙（每款 Size S 仅 1 件，本批预计 12.12 前发出；M 码可预购）。'
+                ? '12月6日 下午 3:00 正式上线。这期准备了 6 款小个子好穿的日常单品——蕾丝花边、方领蝴蝶结、黑白撞色三件套和波点短裤裙（每款 Size S 仅 1 件，本批预计 12.12 前发出；M 码可预购）。'
                 : 'Dropping 06 Dec at 3:00 PM MYT. Six silhouettes in warm cocoa, blush rose, and cream polka dots—curated for petite frames (Size S: 1 pc only, ships before 12.12; Size M: preorder).'}
             </p>
           </div>
