@@ -56,15 +56,27 @@ const REASONS = [
 
 interface WinterSelectionSectionProps {
   lang: 'en' | 'zh';
-  liveProducts?: { id: string; name: string; cnName?: string }[];
+  liveProducts?: { id: string; name: string; cnName?: string; price?: number; imageUrl?: string; images?: string[]; series?: string }[];
   onOpenProduct?: (productId: string) => void;
   onBrowseAll: () => void;
 }
 
 export default function WinterSelectionSection({ lang, liveProducts = [], onOpenProduct, onBrowseAll }: WinterSelectionSectionProps) {
   const zh = lang === 'zh';
-  const liveIdFor = (piece: WinterPiece) =>
-    liveProducts.find(p => p.name.trim() === piece.titleEn || (p.cnName || '').trim() === piece.titleZh)?.id;
+  const matches = (p: { name: string; cnName?: string }, piece: WinterPiece) =>
+    p.name.trim() === piece.titleEn || (p.cnName || '').trim() === piece.titleZh;
+  // Every product whose admin series contains "winter" shows here; curated pieces keep their matched covers.
+  const liveWinter = liveProducts.filter(p => /winter|冬/i.test(p.series || ''));
+  const cards: (WinterPiece & { liveId?: string })[] = liveWinter.length
+    ? liveWinter.map(p => {
+        const curated = WINTER_PIECES.find(piece => matches(p, piece));
+        if (curated) return { ...curated, liveId: p.id, price: p.price || curated.price };
+        return {
+          id: p.id, liveId: p.id, titleEn: p.name, titleZh: p.cnName || p.name, colorEn: 'Preorder', colorZh: '预购',
+          price: p.price || 0, image: p.imageUrl || '', hoverImage: p.images?.[0] || p.imageUrl || '',
+        };
+      })
+    : WINTER_PIECES.map(piece => ({ ...piece, liveId: liveProducts.find(p => matches(p, piece))?.id }));
 
   return (
     <section className="cippy-teaser-section" aria-label="Cippy Winter Selection">
@@ -81,9 +93,9 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
         </p>
       </div>
 
-      <div className="mx-auto mt-7 grid max-w-3xl grid-cols-2 gap-3 md:gap-5">
-        {WINTER_PIECES.map(piece => {
-          const liveId = liveIdFor(piece);
+      <div className={`mx-auto mt-7 grid grid-cols-2 gap-3 md:gap-5 ${cards.length > 2 ? "max-w-5xl md:grid-cols-3 lg:grid-cols-4" : "max-w-3xl"}`}>
+        {cards.map(piece => {
+          const liveId = piece.liveId;
           return (
             <button
               key={piece.id}
