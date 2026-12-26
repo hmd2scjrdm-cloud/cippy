@@ -65,7 +65,7 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
   const pieceOf = (id: string) => WINTER_PIECES.find(p => p.id === id)!;
 
   // Gallery-print frame: white mat + soft shadow, shared by every photo so the edit reads as one set.
-  const MAT = 'bg-white p-2 md:p-2.5 shadow-[0_1px_2px_rgba(57,42,39,0.05),0_18px_40px_-24px_rgba(57,42,39,0.35)]';
+  const MAT = '';
 
   const Cover = ({ piece, className }: { piece: WinterPiece; className: string }) => (
     <figure className={`m-0 ${className}`}>
