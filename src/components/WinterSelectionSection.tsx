@@ -31,6 +31,7 @@ const DETAILS = [
   { pieceId: 'fur-collar-knit', src: '/assets/winter01/g-detail-fur-collar.webp', en: 'cloud-soft faux-fur collar', zh: '云朵一样的毛毛领' },
   { pieceId: 'pink-lace-knit-set', src: '/assets/winter01/g-detail-pink-lace.webp', en: 'lace that peeks out', zh: '若隐若现的钩花蕾丝' },
   { pieceId: 'pink-lace-knit-set', src: '/assets/winter01/g-detail-pink-knit.webp', en: 'fluffy, never bulky', zh: '软糯却不臃肿' },
+  { pieceId: 'fur-collar-knit', src: '/assets/winter01/g-b2-04-fur-collar-cardigan-flatlay.webp', en: 'khaki, up close', zh: '卡其色细节' },
 ];
 
 // Atmosphere photos (no products): snow and soft textures that set the winter mood.
@@ -39,6 +40,14 @@ const MOODS = [
   { src: '/assets/winter01/g-mood-swans.webp', en: 'quiet, snowy mornings', zh: '安静的雪天早晨' },
   { src: '/assets/winter01/g-mood-fur.webp', en: 'soft things only', zh: '只想要软软的东西' },
   { src: '/assets/winter01/g-mood-bridge.webp', en: 'first snow, somewhere far', zh: '在远方，遇见初雪' },
+];
+
+// More Winter Ep. 01 pieces; names and prices get added once they are listed in admin.
+const COMING = [
+  { src: '/assets/winter01/g-b2-01-fur-trim-cable-vest.webp', en: 'Fur-trim cable knit vest', zh: '毛毛边麻花针织背心' },
+  { src: '/assets/winter01/g-b2-02-contrast-collar-knits.webp', en: 'Contrast-collar V-neck knit', zh: '撞色翻领 V 领毛衣' },
+  { src: '/assets/winter01/g-b2-03-knit-mini-skirts.webp', en: 'Contrast-hem knit mini skirt', zh: '撞色边针织短裙' },
+  { src: '/assets/winter01/g-b2-05-ribbed-v-neck-knits.webp', en: 'Ribbed V-neck knit top', zh: '螺纹 V 领针织上衣' },
 ];
 
 interface WinterSelectionSectionProps {
@@ -144,6 +153,7 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
             <Mood index={0} className="col-span-2" />
             <Detail index={0} className="col-span-1" />
             <Detail index={1} className="col-span-1 lg:mt-12" />
+            <Detail index={3} className="col-span-1 lg:col-start-1" />
           </div>
         </div>
 
@@ -152,6 +162,18 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
           <Mood index={1} className="col-span-1 lg:col-span-3 lg:mt-24" />
           <Cover piece={pink} className="col-span-1 lg:col-span-5" />
           <Detail index={2} className="col-span-2 mx-auto w-2/3 lg:col-span-4 lg:mt-40 lg:w-full" />
+        </div>
+
+        {/* More pieces from the same episode, woven into the same board */}
+        <div className="mt-12 grid grid-cols-2 items-start gap-x-4 gap-y-8 md:mt-20 lg:grid-cols-12 lg:gap-x-8">
+          {COMING.map((c, i) => (
+            <figure key={c.src} className={`m-0 ${['lg:col-span-4', 'lg:col-span-3 lg:mt-20', 'lg:col-span-5 lg:mt-8', 'lg:col-span-4 lg:col-start-5'][i]}`}>
+              <img src={c.src} alt={zh ? c.zh : c.en} loading="lazy" className="block h-auto w-full" />
+              <figcaption className="mt-2 px-0.5 text-[12px] text-[#392a27]">
+                <span className="mr-1.5 text-[#C99FA5]">{String(WINTER_PIECES.length + i + 1).padStart(2, '0')}</span>{zh ? c.zh : c.en}
+              </figcaption>
+            </figure>
+          ))}
         </div>
 
         <div className="mt-14 text-center md:mt-20">
