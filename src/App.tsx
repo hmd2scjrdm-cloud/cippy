@@ -9,6 +9,7 @@ import ShoppingBagDrawer from './components/ShoppingBag';
 import CheckoutPage from './components/CheckoutPage';
 import ProductDetailModal from './components/ProductDetailModal';
 import Vol01TeaserSection from './components/Vol01TeaserSection';
+import WinterSelectionSection from './components/WinterSelectionSection';
 import { supabase } from './lib/supabase';
 import { opt, optAll } from './lib/optimizeImage';
 import { loadSiteConfig } from './lib/siteConfig';
@@ -2009,6 +2010,16 @@ export default function App() {
                     }}
                     liveProducts={dbProducts}
                     onOpenProduct={(id) => { const p = dbProducts.find(x => x.id === id); if (p) openProduct(p); }}
+                  />
+
+                  <WinterSelectionSection
+                    lang={lang}
+                    liveProducts={dbProducts}
+                    onOpenProduct={(id) => { const p = dbProducts.find(x => x.id === id); if (p) openProduct(p); }}
+                    onBrowseAll={() => {
+                      selectCollectionCategory('all');
+                      document.getElementById('shop-wall')?.scrollIntoView({ behavior: 'smooth' });
+                    }}
                   />
 
                   {/* 3-Column Full 3:4 Faux-Real Lookbook Gallery (Uncropped, Taobao/Korean Boutique Feel) */}
