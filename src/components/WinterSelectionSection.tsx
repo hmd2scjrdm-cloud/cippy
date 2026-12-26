@@ -72,9 +72,9 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
             className="block h-auto w-full transition-transform duration-700 group-hover:scale-[1.03]" />
           <span className="cippy-script pointer-events-none absolute right-3 top-1 text-2xl text-[#392a27]/40 md:text-3xl">Cippy</span>
         </div>
-        <figcaption className="pt-2 text-center font-serif text-[13px] italic text-[#392a27]">
+        <figcaption className="pt-2 text-center text-[13px] text-[#392a27]">
           ({num(piece)}) {zh ? piece.titleZh : piece.titleEn} — RM {piece.price}
-          <span className="block text-[11px] not-italic tracking-[0.14em] text-[#C99FA5]">PREORDER</span>
+          <span className="block text-[11px] tracking-[0.14em] text-[#C99FA5]">PREORDER</span>
         </figcaption>
       </button>
     </figure>
@@ -90,7 +90,7 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
             <img src={d.src} alt={zh ? d.zh : d.en} loading="lazy"
               className="block h-auto w-full transition-transform duration-700 group-hover:scale-[1.04]" />
           </div>
-          <figcaption className="pt-1.5 text-center font-serif text-[12px] italic text-[#705F5B]">
+          <figcaption className="pt-1.5 text-center text-[12px] text-[#705F5B]">
             ({num(piece)}) {zh ? d.zh : d.en}
           </figcaption>
         </button>
@@ -103,7 +103,7 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
     return (
       <figure className={`m-0 ${className}`}>
         <img src={m.src} alt="" loading="lazy" className="block h-auto w-full" />
-        <figcaption className="pt-1.5 text-center font-serif text-[12px] italic text-[#8A7773]">{zh ? m.zh : m.en}</figcaption>
+        <figcaption className="pt-1.5 text-center text-[12px] text-[#8A7773]">{zh ? m.zh : m.en}</figcaption>
       </figure>
     );
   };
@@ -116,16 +116,16 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
 
         <div className="grid grid-cols-2 items-start gap-x-4 gap-y-6 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-8">
           <header className="col-span-2 lg:col-start-1 lg:col-end-8 lg:row-start-1">
-            <div className="flex items-baseline justify-between border-b border-[#392a27] pb-2">
-              <p className="font-serif text-xs tracking-[0.14em] text-[#392a27]">
+            <div className="flex items-baseline justify-between border-b border-[#e7ddd6] pb-2">
+              <p className="cippy-editorial-kicker">
                 Nº 01 <span className="mx-1 text-[#C99FA5]">|</span> CIPPY WINTER ARCHIVES
               </p>
-              <p className="font-serif text-xs italic text-[#705F5B]">{zh ? '2026 年 12 月' : 'December 2026'}</p>
+              <p className="cippy-editorial-kicker !text-[#8A7773]">{zh ? '2026 年 12 月' : 'December 2026'}</p>
             </div>
-            <h2 className="mt-4 font-serif text-[40px] font-semibold leading-[1.02] text-[#1f1715] md:text-[60px]">
+            <h2 className="cippy-teaser-title !mt-4 !text-[34px] md:!text-[48px] !leading-[1.1]">
               {zh ? <>热带女孩，<br />也要有冬天</> : <>where the tropics<br />meet winter</>}
             </h2>
-            <p className="mt-4 max-w-md font-serif text-[15px] italic leading-relaxed text-[#5b4a46]">
+            <p className="cippy-teaser-desc max-w-md">
               {zh
                 ? '马来西亚没有冬天，可我们会飞去看雪，也想在照片里好看。这一季，Cippy 把冬天带回来。'
                 : 'Malaysia has no winter, yet we fly off to see snow and want to look lovely in every photo. This season, Cippy brings winter home.'}
@@ -146,7 +146,7 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
 
           <Mood index={3} className="col-span-2 lg:col-start-2 lg:col-end-6 lg:row-start-5 lg:-mt-6" />
           <div className="col-span-2 text-center lg:col-start-7 lg:col-end-12 lg:row-start-5 lg:self-center">
-            <p className="font-serif text-[14px] leading-loose text-[#392a27]">
+            <p className="text-[13px] leading-loose text-[#392a27]">
               {zh ? (
                 <><span className="text-[#C99FA5]">(01)</span> 在马来西亚也买得到 · <span className="text-[#C99FA5]">(02)</span> 出片 · <span className="text-[#C99FA5]">(03)</span> 保暖不臃肿</>
               ) : (
@@ -154,10 +154,10 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
               )}
             </p>
             <button type="button" onClick={onBrowseAll}
-              className="mt-4 !font-serif text-[18px] italic text-[#392a27] underline decoration-[#C99FA5] decoration-1 underline-offset-[6px] transition-colors hover:text-[#9E6F76]">
+              className="mt-4 text-[12px] font-semibold uppercase tracking-[0.16em] text-[#392a27] underline decoration-[#C99FA5] decoration-1 underline-offset-[6px] transition-colors hover:text-[#9E6F76]">
               {zh ? '逛冬季系列 →' : 'shop the winter edit →'}
             </button>
-            <p className="mt-2 font-serif text-[12px] italic text-[#8A7773]">
+            <p className="mt-2 text-[12px] text-[#8A7773]">
               {zh ? '全部预购 · 付款后约 7–21 个工作日发货' : 'all preorder · ships in about 7–21 working days'}
             </p>
           </div>
@@ -171,7 +171,7 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
                   <img src={p.imageUrl} alt={zh ? p.cnName || p.name : p.name} loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
                 </div>
-                <span className="block pt-2 text-center font-serif text-[13px] italic text-[#392a27]">
+                <span className="block pt-2 text-center text-[13px] text-[#392a27]">
                   ({String(WINTER_PIECES.length + i + 1).padStart(2, '0')}) {zh ? p.cnName || p.name : p.name}{p.price ? ` — RM ${p.price}` : ''}
                 </span>
               </button>
