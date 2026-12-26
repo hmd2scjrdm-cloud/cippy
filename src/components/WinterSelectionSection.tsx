@@ -15,30 +15,30 @@ const WINTER_PIECES: WinterPiece[] = [
     titleEn: 'Faux-Fur Collar Wool-Blend Cardigan',
     titleZh: '大翻领环保毛毛毛衣',
     price: 102,
-    image: '/assets/winter01/cover-fur.webp',
+    image: '/assets/winter01/g-cover-fur.webp',
   },
   {
     id: 'pink-lace-knit-set',
     titleEn: 'Lace Cami & V-Neck Knit 2-Piece Set',
     titleZh: '钩花蕾丝背心 + 毛衣罩衫两件套',
     price: 88,
-    image: '/assets/winter01/cover-pink.webp',
+    image: '/assets/winter01/g-cover-pink.webp',
   },
 ];
 
 // Close-up details: clean texture shots that keep shop clutter out of the moodboard.
 const DETAILS = [
-  { pieceId: 'fur-collar-knit', src: '/assets/winter01/detail-fur-collar.webp', en: 'cloud-soft faux-fur collar', zh: '云朵一样的毛毛领' },
-  { pieceId: 'pink-lace-knit-set', src: '/assets/winter01/detail-pink-lace.webp', en: 'lace that peeks out', zh: '若隐若现的钩花蕾丝' },
-  { pieceId: 'pink-lace-knit-set', src: '/assets/winter01/detail-pink-knit.webp', en: 'fluffy, never bulky', zh: '软糯却不臃肿' },
+  { pieceId: 'fur-collar-knit', src: '/assets/winter01/g-detail-fur-collar.webp', en: 'cloud-soft faux-fur collar', zh: '云朵一样的毛毛领' },
+  { pieceId: 'pink-lace-knit-set', src: '/assets/winter01/g-detail-pink-lace.webp', en: 'lace that peeks out', zh: '若隐若现的钩花蕾丝' },
+  { pieceId: 'pink-lace-knit-set', src: '/assets/winter01/g-detail-pink-knit.webp', en: 'fluffy, never bulky', zh: '软糯却不臃肿' },
 ];
 
 // Atmosphere photos (no products): snow and soft textures that set the winter mood.
 const MOODS = [
-  { src: '/assets/winter01/mood-deer.webp', en: 'a world slowing down', zh: '世界慢了下来' },
-  { src: '/assets/winter01/mood-swans.webp', en: 'quiet, snowy mornings', zh: '安静的雪天早晨' },
-  { src: '/assets/winter01/mood-fur.webp', en: 'soft things only', zh: '只想要软软的东西' },
-  { src: '/assets/winter01/mood-bridge.webp', en: 'first snow, somewhere far', zh: '在远方，遇见初雪' },
+  { src: '/assets/winter01/g-mood-deer.webp', en: 'a world slowing down', zh: '世界慢了下来' },
+  { src: '/assets/winter01/g-mood-swans.webp', en: 'quiet, snowy mornings', zh: '安静的雪天早晨' },
+  { src: '/assets/winter01/g-mood-fur.webp', en: 'soft things only', zh: '只想要软软的东西' },
+  { src: '/assets/winter01/g-mood-bridge.webp', en: 'first snow, somewhere far', zh: '在远方，遇见初雪' },
 ];
 
 interface WinterSelectionSectionProps {
@@ -64,18 +64,27 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
   const num = (piece: WinterPiece) => String(WINTER_PIECES.indexOf(piece) + 1).padStart(2, '0');
   const pieceOf = (id: string) => WINTER_PIECES.find(p => p.id === id)!;
 
+  // Gallery-print frame: white mat + soft shadow, shared by every photo so the edit reads as one set.
+  const MAT = 'bg-white p-2 md:p-2.5 shadow-[0_1px_2px_rgba(57,42,39,0.05),0_18px_40px_-24px_rgba(57,42,39,0.35)]';
+
   const Cover = ({ piece, className }: { piece: WinterPiece; className: string }) => (
     <figure className={`m-0 ${className}`}>
       <button type="button" onClick={() => open(liveIdOf(piece))} className="group block w-full text-left">
-        <div className="relative overflow-hidden bg-[#f4efe9]">
-          <img src={piece.image} alt={zh ? piece.titleZh : piece.titleEn} loading="lazy"
-            className="block h-auto w-full transition-transform duration-700 group-hover:scale-[1.03]" />
-          <span className="cippy-script pointer-events-none absolute right-3 top-1 text-2xl text-[#392a27]/40 md:text-3xl">Cippy</span>
+        <div className={MAT}>
+          <div className="overflow-hidden">
+            <img src={piece.image} alt={zh ? piece.titleZh : piece.titleEn} loading="lazy"
+              className="block h-auto w-full transition-transform duration-[900ms] ease-out group-hover:scale-[1.025]" />
+          </div>
         </div>
-        <figcaption className="pt-2 text-center text-[13px] text-[#392a27]">
-          ({num(piece)}) {zh ? piece.titleZh : piece.titleEn} — RM {piece.price}
-          <span className="block text-[11px] tracking-[0.14em] text-[#C99FA5]">PREORDER</span>
+        <figcaption className="mt-3 flex items-baseline justify-between gap-3 px-0.5">
+          <span className="text-[13px] leading-snug text-[#392a27]">
+            <span className="mr-1.5 text-[#C99FA5]">{num(piece)}</span>{zh ? piece.titleZh : piece.titleEn}
+          </span>
+          <span className="shrink-0 text-[12px] text-[#705F5B]">RM {piece.price}</span>
         </figcaption>
+        <span className="mt-1 block px-0.5 text-[10px] font-semibold tracking-[0.16em] text-[#9E6F76]">
+          {zh ? '预购 · 均码' : 'PREORDER · FREESIZE'}
+        </span>
       </button>
     </figure>
   );
@@ -86,12 +95,14 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
     return (
       <figure className={`m-0 ${className}`}>
         <button type="button" onClick={() => open(liveIdOf(piece))} className="group block w-full text-left">
-          <div className="overflow-hidden">
-            <img src={d.src} alt={zh ? d.zh : d.en} loading="lazy"
-              className="block h-auto w-full transition-transform duration-700 group-hover:scale-[1.04]" />
+          <div className={MAT}>
+            <div className="overflow-hidden">
+              <img src={d.src} alt={zh ? d.zh : d.en} loading="lazy"
+                className="block h-auto w-full transition-transform duration-[900ms] ease-out group-hover:scale-[1.04]" />
+            </div>
           </div>
-          <figcaption className="pt-1.5 text-center text-[12px] text-[#705F5B]">
-            ({num(piece)}) {zh ? d.zh : d.en}
+          <figcaption className="mt-2 px-0.5 text-[11px] text-[#8A7773]">
+            <span className="mr-1 text-[#C99FA5]">{num(piece)}</span>{zh ? d.zh : d.en}
           </figcaption>
         </button>
       </figure>
@@ -102,77 +113,73 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
     const m = MOODS[index];
     return (
       <figure className={`m-0 ${className}`}>
-        <img src={m.src} alt="" loading="lazy" className="block h-auto w-full" />
-        <figcaption className="pt-1.5 text-center text-[12px] text-[#8A7773]">{zh ? m.zh : m.en}</figcaption>
+        <div className={MAT}>
+          <img src={m.src} alt="" loading="lazy" className="block h-auto w-full" />
+        </div>
+        <figcaption className="cippy-script mt-2 text-center text-[20px] leading-none text-[#B98A91]">{zh ? m.zh : m.en}</figcaption>
       </figure>
     );
   };
 
   return (
-    <section className="cippy-teaser-section !bg-white" aria-label="Cippy Winter Selection">
-      <div className="relative mx-auto max-w-6xl">
-        <span aria-hidden className="pointer-events-none absolute left-[45%] top-[24%] hidden text-xs text-[#C99FA5] lg:block">✦</span>
-        <span aria-hidden className="pointer-events-none absolute left-[3%] top-[62%] hidden text-[10px] text-[#C99FA5] lg:block">✦</span>
+    <section className="cippy-teaser-section !bg-[#f7f3ec]" aria-label="Cippy Winter Selection">
+      <div className="mx-auto max-w-6xl py-4 md:py-8">
+        <header className="mx-auto max-w-xl text-center">
+          <p className="cippy-editorial-kicker">CIPPY · WINTER EDIT · Nº 01</p>
+          <div className="cippy-script mt-3 text-[64px] leading-[0.8] text-[#C99FA5] md:text-[96px]">Winter</div>
+          <h2 className="cippy-teaser-title !mt-1 !text-[26px] md:!text-[34px]">
+            {zh ? '热带女孩，也要有冬天' : 'where the tropics meet winter'}
+          </h2>
+          <p className="cippy-teaser-desc mx-auto !mt-3 max-w-md">
+            {zh
+              ? '马来西亚没有冬天，可我们会飞去看雪，也想在照片里好看。这一季，Cippy 把冬天带回来。'
+              : 'Malaysia has no winter, yet we fly off to see snow and want to look lovely in every photo. This season, Cippy brings winter home.'}
+          </p>
+        </header>
 
-        <div className="grid grid-cols-2 items-start gap-x-4 gap-y-6 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-8">
-          <header className="col-span-2 lg:col-start-1 lg:col-end-8 lg:row-start-1">
-            <div className="flex items-baseline justify-between border-b border-[#e7ddd6] pb-2">
-              <p className="cippy-editorial-kicker">
-                Nº 01 <span className="mx-1 text-[#C99FA5]">|</span> CIPPY WINTER ARCHIVES
-              </p>
-              <p className="cippy-editorial-kicker !text-[#8A7773]">{zh ? '2026 年 12 月' : 'December 2026'}</p>
-            </div>
-            <h2 className="cippy-teaser-title !mt-4 !text-[34px] md:!text-[48px] !leading-[1.1]">
-              {zh ? <>热带女孩，<br />也要有冬天</> : <>where the tropics<br />meet winter</>}
-            </h2>
-            <p className="cippy-teaser-desc max-w-md">
-              {zh
-                ? '马来西亚没有冬天，可我们会飞去看雪，也想在照片里好看。这一季，Cippy 把冬天带回来。'
-                : 'Malaysia has no winter, yet we fly off to see snow and want to look lovely in every photo. This season, Cippy brings winter home.'}
-            </p>
-          </header>
-
-          <Cover piece={fur} className="col-span-2 lg:col-start-8 lg:col-end-13 lg:row-start-1 lg:row-span-2" />
-
-          <Mood index={0} className="col-span-2 lg:col-start-1 lg:col-end-8 lg:row-start-2 lg:mt-2" />
-
-          <Detail index={0} className="col-span-1 lg:col-start-1 lg:col-end-5 lg:row-start-3" />
-          <Mood index={1} className="col-span-1 lg:col-start-5 lg:col-end-8 lg:row-start-3 lg:mt-16" />
-          <Detail index={1} className="col-span-1 lg:col-start-9 lg:col-end-12 lg:row-start-3 lg:mt-6" />
-          <Mood index={2} className="col-span-1 lg:col-start-9 lg:col-end-13 lg:row-start-4 lg:mt-10" />
-
-          <Cover piece={pink} className="col-span-1 lg:col-start-2 lg:col-end-6 lg:row-start-4" />
-          <Detail index={2} className="col-span-1 lg:col-start-6 lg:col-end-9 lg:row-start-4 lg:mt-24" />
-
-          <Mood index={3} className="col-span-2 lg:col-start-2 lg:col-end-6 lg:row-start-5 lg:-mt-6" />
-          <div className="col-span-2 text-center lg:col-start-7 lg:col-end-12 lg:row-start-5 lg:self-center">
-            <p className="text-[13px] leading-loose text-[#392a27]">
-              {zh ? (
-                <><span className="text-[#C99FA5]">(01)</span> 在马来西亚也买得到 · <span className="text-[#C99FA5]">(02)</span> 出片 · <span className="text-[#C99FA5]">(03)</span> 保暖不臃肿</>
-              ) : (
-                <><span className="text-[#C99FA5]">(01)</span> sourced for Malaysia · <span className="text-[#C99FA5]">(02)</span> made for photos · <span className="text-[#C99FA5]">(03)</span> warm, never bulky</>
-              )}
-            </p>
-            <button type="button" onClick={onBrowseAll}
-              className="mt-4 text-[12px] font-semibold uppercase tracking-[0.16em] text-[#392a27] underline decoration-[#C99FA5] decoration-1 underline-offset-[6px] transition-colors hover:text-[#9E6F76]">
-              {zh ? '逛冬季系列 →' : 'shop the winter edit →'}
-            </button>
-            <p className="mt-2 text-[12px] text-[#8A7773]">
-              {zh ? '全部预购 · 付款后约 7–21 个工作日发货' : 'all preorder · ships in about 7–21 working days'}
-            </p>
+        {/* Chapter one: the fur collar cardigan */}
+        <div className="mt-10 grid grid-cols-2 items-start gap-x-4 gap-y-8 md:mt-14 lg:grid-cols-12 lg:gap-x-8">
+          <Cover piece={fur} className="col-span-2 lg:col-span-5" />
+          <div className="col-span-2 grid grid-cols-2 gap-x-4 gap-y-8 lg:col-span-7 lg:gap-x-8 lg:pt-16">
+            <Mood index={0} className="col-span-2" />
+            <Detail index={0} className="col-span-1" />
+            <Detail index={1} className="col-span-1 lg:mt-12" />
           </div>
         </div>
 
+        {/* Chapter two: the lace & knit set */}
+        <div className="mt-12 grid grid-cols-2 items-start gap-x-4 gap-y-8 md:mt-20 lg:grid-cols-12 lg:gap-x-8">
+          <Mood index={1} className="col-span-1 lg:col-span-3 lg:mt-24" />
+          <Cover piece={pink} className="col-span-1 lg:col-span-5" />
+          <Detail index={2} className="col-span-2 mx-auto w-2/3 lg:col-span-4 lg:mt-40 lg:w-full" />
+        </div>
+
+        <div className="mt-14 text-center md:mt-20">
+          <div className="mx-auto mb-6 h-px w-16 bg-[#C99FA5]" />
+          <p className="text-[12px] tracking-[0.06em] text-[#705F5B]">
+            {zh ? '在马来西亚也买得到 · 出片 · 保暖不臃肿' : 'sourced for Malaysia · made for photos · warm, never bulky'}
+          </p>
+          <button type="button" onClick={onBrowseAll} className="cippy-teaser-btn-primary mt-5">
+            {zh ? '逛冬季系列' : 'Shop the Winter Edit'}
+          </button>
+          <p className="mt-3 text-[11px] text-[#8A7773]">
+            {zh ? '全部预购 · 付款后约 7–21 个工作日发货' : 'All preorder · ships in about 7–21 working days'}
+          </p>
+        </div>
+
         {moreWinter.length > 0 && (
-          <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+          <div className="mt-14 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-8">
             {moreWinter.map((p, i) => (
               <button key={p.id} type="button" onClick={() => open(p.id)} className="group block text-left">
-                <div className="aspect-[3/4] overflow-hidden bg-[#f4efe9]">
-                  <img src={p.imageUrl} alt={zh ? p.cnName || p.name : p.name} loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                <div className={MAT}>
+                  <div className="aspect-[3/4] overflow-hidden">
+                    <img src={p.imageUrl} alt={zh ? p.cnName || p.name : p.name} loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-[900ms] group-hover:scale-[1.025]" />
+                  </div>
                 </div>
-                <span className="block pt-2 text-center text-[13px] text-[#392a27]">
-                  ({String(WINTER_PIECES.length + i + 1).padStart(2, '0')}) {zh ? p.cnName || p.name : p.name}{p.price ? ` — RM ${p.price}` : ''}
+                <span className="mt-3 flex items-baseline justify-between gap-3 px-0.5 text-[13px] text-[#392a27]">
+                  <span><span className="mr-1.5 text-[#C99FA5]">{String(WINTER_PIECES.length + i + 1).padStart(2, '0')}</span>{zh ? p.cnName || p.name : p.name}</span>
+                  {p.price ? <span className="shrink-0 text-[12px] text-[#705F5B]">RM {p.price}</span> : null}
                 </span>
               </button>
             ))}
