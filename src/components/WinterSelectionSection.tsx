@@ -158,7 +158,7 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
         {/* Liner-notes spread */}
         <div className="relative mt-10 grid gap-6 md:mt-16 lg:grid-cols-12 lg:gap-x-10">
           <p aria-hidden className="absolute -left-2 top-6 hidden origin-top-left translate-y-full -rotate-90 whitespace-nowrap font-mono text-[9px] tracking-[0.32em] text-[#8A7773] lg:block">
-            01 — CIPPY WINTER COLLECTION — EPISODE 01 — PETITE FIT
+            01 — CIPPY WINTER — EP 01
           </p>
           <img src="/assets/winter01/g-mood-fur.webp" alt="" className="block w-full lg:col-span-6 lg:col-start-2" />
           <div className="flex flex-col lg:col-span-5">
