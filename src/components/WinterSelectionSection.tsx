@@ -131,7 +131,7 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
   };
 
   return (
-    <section className="cippy-teaser-section !bg-[#f7f3ec]" aria-label="Cippy Winter Selection">
+    <section className="cippy-teaser-section !bg-[#f7f3ec]" aria-label="Cippy Winter Collection">
       <div className="mx-auto max-w-6xl py-4 md:py-8">
         {/* Opening spread: full-bleed film photo with the title written across it */}
         <div className="relative -mt-4 overflow-hidden md:-mt-8" style={{ marginInline: 'calc(-1 * clamp(16px, 4vw, 64px))' }}>
@@ -140,14 +140,14 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
           <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.22] mix-blend-overlay"
             style={{ backgroundImage: "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")" }} />
           <div className="absolute inset-x-0 top-4 flex justify-between px-5 font-mono text-[9px] tracking-[0.32em] text-white/80 md:px-10">
-            <span>CIPPY</span><span>WINTER EDIT · EP 01</span>
+            <span>CIPPY</span><span>WINTER COLLECTION · EP 01</span>
           </div>
           <div className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center text-[#fbf7f1]">
             <p className="text-[13px] tracking-[0.08em] text-white/85 md:text-[16px]">
-              {zh ? '冬日特辑 · 第一集' : 'winter edit · episode one'}
+              {zh ? '热带女孩的冬天 · 第一集' : 'winter in the tropics · episode one'}
             </p>
             <h2 className="cippy-script mt-2 text-[56px] leading-[0.95] drop-shadow-[0_2px_18px_rgba(57,42,39,0.35)] md:text-[112px]">
-              Winter in the Tropics
+              Winter Collection
             </h2>
           </div>
           <div className="absolute inset-x-0 bottom-4 text-center font-mono text-[9px] tracking-[0.32em] text-white/75">
@@ -158,7 +158,7 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
         {/* Liner-notes spread */}
         <div className="relative mt-10 grid gap-6 md:mt-16 lg:grid-cols-12 lg:gap-x-10">
           <p aria-hidden className="absolute -left-2 top-6 hidden origin-top-left translate-y-full -rotate-90 whitespace-nowrap font-mono text-[9px] tracking-[0.32em] text-[#8A7773] lg:block">
-            01 — CIPPY WINTER — EPISODE 01 — PETITE FIT
+            01 — CIPPY WINTER COLLECTION — EPISODE 01 — PETITE FIT
           </p>
           <img src="/assets/winter01/g-mood-fur.webp" alt="" className="block w-full lg:col-span-6 lg:col-start-2" />
           <div className="flex flex-col lg:col-span-5">
@@ -257,7 +257,7 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
 
         </div>
 
-        <p aria-hidden className="cippy-script mt-16 select-none text-center text-[72px] leading-none text-[#392a27] md:mt-24 md:text-[160px]">Winter Diary</p>
+        <p aria-hidden className="cippy-script mt-16 select-none text-center text-[72px] leading-none text-[#392a27] md:mt-24 md:text-[160px]">Winter Collection</p>
 
         <div className="mt-6 text-center md:mt-8">
           <div className="mx-auto mb-6 h-px w-16 bg-[#C99FA5]" />
@@ -265,7 +265,7 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
             {zh ? '在马来西亚也买得到 · 出片 · 保暖不臃肿' : 'sourced for Malaysia · made for photos · warm, never bulky'}
           </p>
           <button type="button" onClick={onBrowseAll} className="cippy-teaser-btn-primary mt-5">
-            {zh ? '逛冬季系列' : 'Shop the Winter Edit'}
+            {zh ? '逛冬季系列' : 'Shop the Winter Collection'}
           </button>
           <p className="mt-3 text-[11px] text-[#8A7773]">
             {zh ? '全部预购 · 付款后约 7–21 个工作日发货' : 'All preorder · ships in about 7–21 working days'}
