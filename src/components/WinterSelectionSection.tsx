@@ -1,16 +1,11 @@
 import React from 'react';
-import { Plane, Camera, Snowflake, ShoppingBag } from 'lucide-react';
 
 interface WinterPiece {
   id: string;
   titleEn: string;
   titleZh: string;
-  colorEn: string;
-  colorZh: string;
   price: number;
   image: string;
-  hoverImage: string;
-  extraImages?: string[];
 }
 
 // Product names here must match the names used in admin so the card can open the live product.
@@ -19,47 +14,28 @@ const WINTER_PIECES: WinterPiece[] = [
     id: 'fur-collar-knit',
     titleEn: 'Faux-Fur Collar Wool-Blend Cardigan',
     titleZh: '大翻领环保毛毛毛衣',
-    colorEn: 'Apricot / Khaki · Freesize',
-    colorZh: '杏色 / 卡其色 · 均码',
     price: 102,
     image: '/assets/winter01/cover-fur.webp',
-    hoverImage: '/assets/winter01/fur-03-khaki-mannequin.webp',
-    extraImages: ['/assets/winter01/fur-05-colors-compare.webp'],
   },
   {
     id: 'pink-lace-knit-set',
     titleEn: 'Lace Cami & V-Neck Knit 2-Piece Set',
     titleZh: '钩花蕾丝背心 + 毛衣罩衫两件套',
-    colorEn: 'Dusty Rose · Freesize',
-    colorZh: '雾粉色 · 均码',
     price: 88,
     image: '/assets/winter01/cover-pink.webp',
-    hoverImage: '/assets/winter01/pink-02-pink-cami-mannequin.webp',
-    extraImages: ['/assets/winter01/pink-02-pink-cami-mannequin.webp'],
   },
 ];
 
-const REASONS = [
-  {
-    icon: Plane,
-    en: ['Winter, sourced for Malaysia', 'Heading to Japan, Korea or Europe? No more hunting for winter pieces that actually look good — we bring them here.'],
-    zh: ['在马来西亚也买得到冬装', '要去日本、韩国、欧洲旅行，不用再到处找好看的冬装，我们直接帮你带回来。'],
-  },
-  {
-    icon: Camera,
-    en: ['Made for photos', 'Soft fur collars, lace and fluffy knits — pieces that look as good in your travel album as they feel.'],
-    zh: ['出片才是重点', '毛毛领、蕾丝、软糯针织，穿上随手一拍就是旅行相册里最好看的那张。'],
-  },
-  {
-    icon: Snowflake,
-    en: ['Warm, not bulky', 'Petite-friendly cuts you can layer — for snowy trips, Genting, Cameron, or freezing office aircon.'],
-    zh: ['保暖但不臃肿', '小个子友好的版型，可以叠穿：下雪的旅行、云顶、金马伦，或者冷到发抖的办公室冷气都能穿。'],
-  },
+// Close-up details: clean texture shots that keep shop clutter out of the moodboard.
+const DETAILS = [
+  { pieceId: 'fur-collar-knit', src: '/assets/winter01/detail-fur-collar.webp', en: 'cloud-soft faux-fur collar', zh: '云朵一样的毛毛领' },
+  { pieceId: 'pink-lace-knit-set', src: '/assets/winter01/detail-pink-lace.webp', en: 'lace that peeks out', zh: '若隐若现的钩花蕾丝' },
+  { pieceId: 'pink-lace-knit-set', src: '/assets/winter01/detail-pink-knit.webp', en: 'fluffy, never bulky', zh: '软糯却不臃肿' },
 ];
 
 interface WinterSelectionSectionProps {
   lang: 'en' | 'zh';
-  liveProducts?: { id: string; name: string; cnName?: string; price?: number; imageUrl?: string; images?: string[]; series?: string }[];
+  liveProducts?: { id: string; name: string; cnName?: string; price?: number; imageUrl?: string; series?: string }[];
   onOpenProduct?: (productId: string) => void;
   onBrowseAll: () => void;
 }
@@ -68,61 +44,64 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
   const zh = lang === 'zh';
   const matches = (p: { name: string; cnName?: string }, piece: WinterPiece) =>
     p.name.trim() === piece.titleEn || (p.cnName || '').trim() === piece.titleZh;
-  // Every product whose admin series contains "winter" shows here; curated pieces keep their matched covers.
-  const liveWinter = liveProducts.filter(p => /winter|冬/i.test(p.series || ''));
-  const cards: (WinterPiece & { liveId?: string })[] = liveWinter.length
-    ? liveWinter.map(p => {
-        const curated = WINTER_PIECES.find(piece => matches(p, piece));
-        if (curated) return { ...curated, liveId: p.id, price: p.price || curated.price };
-        return {
-          id: p.id, liveId: p.id, titleEn: p.name, titleZh: p.cnName || p.name, colorEn: 'Preorder', colorZh: '预购',
-          price: p.price || 0, image: p.imageUrl || '', hoverImage: p.images?.[0] || p.imageUrl || '',
-          extraImages: (p.images || []).filter(u => u && u !== p.imageUrl).slice(0, 2),
-        };
-      })
-    : WINTER_PIECES.map(piece => ({ ...piece, liveId: liveProducts.find(p => matches(p, piece))?.id }));
+  const liveIdOf = (piece: WinterPiece) => liveProducts.find(p => matches(p, piece))?.id;
+  const open = (liveId?: string) => (liveId && onOpenProduct ? onOpenProduct(liveId) : onBrowseAll());
 
-  const pins: { key: string; src: string; card: (typeof cards)[number]; isCover: boolean }[] = [];
-  const maxExtra = Math.max(0, ...cards.map(c => (c.extraImages || []).length));
-  cards.forEach(c => c.image && pins.push({ key: c.id + '-cover', src: c.image, card: c, isCover: true }));
-  for (let i = 0; i < maxExtra; i++) {
-    cards.forEach(c => { const src = c.extraImages?.[i]; if (src) pins.push({ key: `${c.id}-${i}`, src, card: c, isCover: false }); });
-  }
-
-  // Moodboard: the first five pins take fixed editorial slots; any further pins (more winter products) flow below.
-  // Desktop moodboard placement; images keep their natural shape (no cropping), offsets create the collage rhythm.
-  const SLOTS = [
-    'col-span-2 lg:col-start-8 lg:col-end-13 lg:row-start-1 lg:row-span-2',
-    'col-span-1 lg:col-start-1 lg:col-end-5 lg:row-start-2 lg:mt-10',
-    'col-span-1 lg:col-start-5 lg:col-end-8 lg:row-start-2 lg:mt-40',
-    'col-span-1 lg:col-start-9 lg:col-end-12 lg:row-start-3 lg:-mt-2',
-  ];
-  const board = pins.slice(0, SLOTS.length);
-  const rest = pins.slice(SLOTS.length);
-  const open = (pin: (typeof pins)[number]) => (pin.card.liveId && onOpenProduct ? onOpenProduct(pin.card.liveId) : onBrowseAll());
-  const coverIndex = (pin: (typeof pins)[number]) => cards.indexOf(pin.card) + 1;
-  const caption = (pin: (typeof pins)[number]) => {
-    const n = String(coverIndex(pin)).padStart(2, '0');
-    const name = zh ? pin.card.titleZh : pin.card.titleEn;
-    return pin.isCover ? `(${n}) ${name} — RM ${pin.card.price}` : `(${n}) ${zh ? pin.card.colorZh : pin.card.colorEn}`;
-  };
-  const Sparkle = ({ className }: { className: string }) => (
-    <span aria-hidden className={`pointer-events-none absolute hidden text-[#C99FA5] lg:block ${className}`}>✦</span>
+  // Any other product whose admin series mentions winter is listed below the moodboard.
+  const moreWinter = liveProducts.filter(
+    p => /winter|冬/i.test(p.series || '') && !WINTER_PIECES.some(piece => matches(p, piece)) && p.imageUrl
   );
+
+  const [fur, pink] = WINTER_PIECES;
+  const num = (piece: WinterPiece) => String(WINTER_PIECES.indexOf(piece) + 1).padStart(2, '0');
+  const pieceOf = (id: string) => WINTER_PIECES.find(p => p.id === id)!;
+
+  const Cover = ({ piece, className }: { piece: WinterPiece; className: string }) => (
+    <figure className={`m-0 ${className}`}>
+      <button type="button" onClick={() => open(liveIdOf(piece))} className="group block w-full text-left">
+        <div className="relative overflow-hidden bg-[#f4efe9]">
+          <img src={piece.image} alt={zh ? piece.titleZh : piece.titleEn} loading="lazy"
+            className="block h-auto w-full transition-transform duration-700 group-hover:scale-[1.03]" />
+          <span className="cippy-script pointer-events-none absolute right-3 top-1 text-2xl text-[#392a27]/40 md:text-3xl">Cippy</span>
+        </div>
+        <figcaption className="pt-2 text-center font-serif text-[13px] italic text-[#392a27]">
+          ({num(piece)}) {zh ? piece.titleZh : piece.titleEn} — RM {piece.price}
+          <span className="block text-[11px] not-italic tracking-[0.14em] text-[#C99FA5]">PREORDER</span>
+        </figcaption>
+      </button>
+    </figure>
+  );
+
+  const Detail = ({ index, className }: { index: number; className: string }) => {
+    const d = DETAILS[index];
+    const piece = pieceOf(d.pieceId);
+    return (
+      <figure className={`m-0 ${className}`}>
+        <button type="button" onClick={() => open(liveIdOf(piece))} className="group block w-full text-left">
+          <div className="overflow-hidden">
+            <img src={d.src} alt={zh ? d.zh : d.en} loading="lazy"
+              className="block h-auto w-full transition-transform duration-700 group-hover:scale-[1.04]" />
+          </div>
+          <figcaption className="pt-1.5 text-center font-serif text-[12px] italic text-[#705F5B]">
+            ({num(piece)}) {zh ? d.zh : d.en}
+          </figcaption>
+        </button>
+      </figure>
+    );
+  };
 
   return (
     <section className="cippy-teaser-section !bg-white" aria-label="Cippy Winter Selection">
       <div className="relative mx-auto max-w-6xl">
-        <Sparkle className="left-[46%] top-[30%] text-xs" />
-        <Sparkle className="left-[6%] top-[33%] text-[10px]" />
-        <Sparkle className="left-[60%] top-[62%] text-sm" />
-        <Sparkle className="right-[2%] top-[56%] text-[10px]" />
-        <Sparkle className="left-[40%] bottom-[6%] text-xs" />
+        <span aria-hidden className="pointer-events-none absolute left-[45%] top-[24%] hidden text-xs text-[#C99FA5] lg:block">✦</span>
+        <span aria-hidden className="pointer-events-none absolute left-[3%] top-[62%] hidden text-[10px] text-[#C99FA5] lg:block">✦</span>
 
-        <div className="grid grid-cols-2 items-start gap-4 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-6">
+        <div className="grid grid-cols-2 items-start gap-x-4 gap-y-6 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-8">
           <header className="col-span-2 lg:col-start-1 lg:col-end-8 lg:row-start-1">
             <div className="flex items-baseline justify-between border-b border-[#392a27] pb-2">
-              <p className="font-serif text-xs tracking-[0.14em] text-[#392a27]">Nº 01 <span className="mx-1 text-[#C99FA5]">|</span> CIPPY WINTER ARCHIVES</p>
+              <p className="font-serif text-xs tracking-[0.14em] text-[#392a27]">
+                Nº 01 <span className="mx-1 text-[#C99FA5]">|</span> CIPPY WINTER ARCHIVES
+              </p>
               <p className="font-serif text-xs italic text-[#705F5B]">{zh ? '2026 年 12 月' : 'December 2026'}</p>
             </div>
             <h2 className="mt-4 font-serif text-[40px] font-semibold leading-[1.02] text-[#1f1715] md:text-[60px]">
@@ -130,59 +109,52 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
             </h2>
             <p className="mt-4 max-w-md font-serif text-[15px] italic leading-relaxed text-[#5b4a46]">
               {zh
-                ? '马来西亚没有冬天，可我们会飞去看雪，会在圣诞和新年拍照，也会在冷气房里冻到发抖。软软的毛毛领、蕾丝和针织，保暖、出片、小个子也穿得好看，这一季，Cippy 帮你带回来。'
-                : 'Malaysia has no winter, yet we fly off to see snow, pose for Christmas and New Year, and shiver in office aircon. Soft fur collars, lace and fluffy knits: warm, photogenic and petite-friendly. This season, Cippy brings winter home.'}
+                ? '马来西亚没有冬天，可我们会飞去看雪，也想在照片里好看。这一季，Cippy 把冬天带回来。'
+                : 'Malaysia has no winter, yet we fly off to see snow and want to look lovely in every photo. This season, Cippy brings winter home.'}
             </p>
           </header>
 
-          {board.map((pin, i) => (
-            <figure key={pin.key} className={`${SLOTS[i]} m-0`}>
-              <button type="button" onClick={() => open(pin)} className="group block w-full text-left">
-                <div className="relative overflow-hidden bg-[#f4efe9]">
-                  <img src={pin.src} alt={zh ? pin.card.titleZh : pin.card.titleEn} loading="lazy"
-                    className="block h-auto w-full transition-transform duration-700 group-hover:scale-[1.03]" />
-                  {pin.isCover && (
-                    <span className="absolute left-2 top-2 bg-white/90 px-2 py-0.5 font-serif text-[10px] italic tracking-wide text-[#392a27]">preorder</span>
-                  )}
-                </div>
-                <figcaption className="pt-1.5 text-center font-serif text-[12px] italic text-[#5b4a46] lg:text-[13px]">{caption(pin)}</figcaption>
-              </button>
-            </figure>
-          ))}
+          <Cover piece={fur} className="col-span-2 lg:col-start-8 lg:col-end-13 lg:row-start-1 lg:row-span-2" />
 
-          <ul className="col-span-2 mt-2 space-y-4 lg:col-start-2 lg:col-end-8 lg:row-start-3 lg:mt-10">
-            {REASONS.map(({ en, zh: z }, i) => {
-              const [t, d] = zh ? z : en;
-              return (
-                <li key={en[0]} className="text-center">
-                  <p className="font-serif text-[15px] text-[#1f1715]"><span className="text-[#C99FA5]">[{String(i + 1).padStart(2, '0')}]</span> {t}</p>
-                  <p className="mx-auto mt-0.5 max-w-xs font-serif text-[13px] italic leading-relaxed text-[#705F5B]">{d}</p>
-                </li>
-              );
-            })}
-          </ul>
+          <Detail index={0} className="col-span-1 lg:col-start-1 lg:col-end-5 lg:row-start-2 lg:mt-2" />
+          <Detail index={1} className="col-span-1 lg:col-start-5 lg:col-end-8 lg:row-start-2 lg:mt-24" />
+
+          <Cover piece={pink} className="col-span-1 lg:col-start-2 lg:col-end-6 lg:row-start-3" />
+          <Detail index={2} className="col-span-1 mt-16 lg:col-start-9 lg:col-end-12 lg:row-start-3 lg:mt-0" />
+
+          <div className="col-span-2 text-center lg:col-start-6 lg:col-end-9 lg:row-start-3 lg:self-center">
+            <p className="font-serif text-[14px] leading-loose text-[#392a27]">
+              {zh ? (
+                <><span className="text-[#C99FA5]">(01)</span> 在马来西亚也买得到 · <span className="text-[#C99FA5]">(02)</span> 出片 · <span className="text-[#C99FA5]">(03)</span> 保暖不臃肿</>
+              ) : (
+                <><span className="text-[#C99FA5]">(01)</span> sourced for Malaysia · <span className="text-[#C99FA5]">(02)</span> made for photos · <span className="text-[#C99FA5]">(03)</span> warm, never bulky</>
+              )}
+            </p>
+            <button type="button" onClick={onBrowseAll}
+              className="mt-4 !font-serif text-[18px] italic text-[#392a27] underline decoration-[#C99FA5] decoration-1 underline-offset-[6px] transition-colors hover:text-[#9E6F76]">
+              {zh ? '逛冬季系列 →' : 'shop the winter edit →'}
+            </button>
+            <p className="mt-2 font-serif text-[12px] italic text-[#8A7773]">
+              {zh ? '全部预购 · 付款后约 7–21 个工作日发货' : 'all preorder · ships in about 7–21 working days'}
+            </p>
+          </div>
         </div>
 
-        {rest.length > 0 && (
-          <div className="mt-6 columns-2 gap-4 md:columns-3 lg:columns-4">
-            {rest.map(pin => (
-              <button key={pin.key} type="button" onClick={() => open(pin)} className="group mb-4 block w-full break-inside-avoid text-left">
-                <img src={pin.src} alt={zh ? pin.card.titleZh : pin.card.titleEn} loading="lazy" className="block h-auto w-full" />
-                <span className="block pt-1.5 text-center font-serif text-[12px] italic text-[#5b4a46]">{caption(pin)}</span>
+        {moreWinter.length > 0 && (
+          <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+            {moreWinter.map((p, i) => (
+              <button key={p.id} type="button" onClick={() => open(p.id)} className="group block text-left">
+                <div className="aspect-[3/4] overflow-hidden bg-[#f4efe9]">
+                  <img src={p.imageUrl} alt={zh ? p.cnName || p.name : p.name} loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                </div>
+                <span className="block pt-2 text-center font-serif text-[13px] italic text-[#392a27]">
+                  ({String(WINTER_PIECES.length + i + 1).padStart(2, '0')}) {zh ? p.cnName || p.name : p.name}{p.price ? ` — RM ${p.price}` : ''}
+                </span>
               </button>
             ))}
           </div>
         )}
-
-        <div className="mt-8 flex flex-col items-center gap-2">
-          <button type="button" onClick={onBrowseAll} className="cippy-teaser-btn-primary">
-            <ShoppingBag className="w-4 h-4" />
-            <span>{zh ? '逛冬季系列' : 'Shop the Winter Edit'}</span>
-          </button>
-          <p className="font-serif text-[12px] italic text-[#8A7773]">
-            {zh ? '全部预购 · 付款后约 7–21 个工作日发货' : 'all preorder · ships in about 7–21 working days'}
-          </p>
-        </div>
       </div>
     </section>
   );
