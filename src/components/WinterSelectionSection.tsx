@@ -146,6 +146,46 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
           </p>
         </header>
 
+        {/* Mobile: one full-width photo, then an even pair, repeated, so rows always line up. */}
+        <div className="mt-8 space-y-7 lg:hidden">
+          {(() => {
+            const tile = (src: string, alt: string, label: React.ReactNode, onClick?: () => void, full = false, script = false) => (
+              <figure className="m-0">
+                <button type="button" onClick={onClick} disabled={!onClick} className="block w-full text-left">
+                  <img src={src} alt={alt} loading="lazy"
+                    className={`block w-full object-cover ${full ? 'h-auto' : 'aspect-[4/5]'}`} />
+                </button>
+                <figcaption className={script ? 'cippy-script mt-1.5 text-center text-[19px] leading-none text-[#B98A91]' : 'mt-2 text-[12px] leading-snug text-[#392a27]'}>{label}</figcaption>
+              </figure>
+            );
+            const pieceLabel = (piece: WinterPiece) => (
+              <span className="flex items-baseline justify-between gap-3">
+                <span><span className="mr-1.5 text-[#C99FA5]">{num(piece)}</span>{zh ? piece.titleZh : piece.titleEn}</span>
+                <span className="shrink-0 text-[#705F5B]">RM {piece.price}</span>
+              </span>
+            );
+            const small = (n: string, text: string) => <><span className="mr-1 text-[#C99FA5]">{n}</span><span className="text-[#705F5B]">{text}</span></>;
+            const d = (i: number) => { const x = DETAILS[i]; const p = pieceOf(x.pieceId); return tile(x.src, zh ? x.zh : x.en, small(num(p), zh ? x.zh : x.en), () => open(liveIdOf(p))); };
+            const m = (i: number, full = false) => tile(MOODS[i].src, '', zh ? MOODS[i].zh : MOODS[i].en, undefined, full, true);
+            const c = (i: number) => tile(COMING[i].src, zh ? COMING[i].zh : COMING[i].en, small(String(WINTER_PIECES.length + i + 1).padStart(2, '0'), zh ? COMING[i].zh : COMING[i].en), onBrowseAll);
+            const pair = (l: React.ReactNode, r: React.ReactNode) => <div className="grid grid-cols-2 gap-3">{l}{r}</div>;
+            return (
+              <>
+                {tile(fur.image, zh ? fur.titleZh : fur.titleEn, pieceLabel(fur), () => open(liveIdOf(fur)), true)}
+                {pair(d(0), d(3))}
+                {m(0, true)}
+                {pair(d(1), m(1))}
+                {tile(pink.image, zh ? pink.titleZh : pink.titleEn, pieceLabel(pink), () => open(liveIdOf(pink)), true)}
+                {pair(d(2), c(0))}
+                {pair(c(1), c(2))}
+                {tile(COMING[3].src, zh ? COMING[3].zh : COMING[3].en, small('06', zh ? COMING[3].zh : COMING[3].en), onBrowseAll, true)}
+              </>
+            );
+          })()}
+          <p className="text-center text-[10px] font-semibold tracking-[0.16em] text-[#9E6F76]">{zh ? '全部预购 · 均码' : 'ALL PREORDER · FREESIZE'}</p>
+        </div>
+
+        <div className="hidden lg:block">
         {/* Chapter one: the fur collar cardigan */}
         <div className="mt-10 grid grid-cols-2 items-start gap-x-4 gap-y-8 md:mt-14 lg:grid-cols-12 lg:gap-x-8">
           <Cover piece={fur} className="col-span-2 lg:col-span-5" />
@@ -174,6 +214,8 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
               </figcaption>
             </figure>
           ))}
+        </div>
+
         </div>
 
         <div className="mt-14 text-center md:mt-20">
