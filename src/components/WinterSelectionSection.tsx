@@ -33,6 +33,14 @@ const DETAILS = [
   { pieceId: 'pink-lace-knit-set', src: '/assets/winter01/detail-pink-knit.webp', en: 'fluffy, never bulky', zh: '软糯却不臃肿' },
 ];
 
+// Atmosphere photos (no products): snow and soft textures that set the winter mood.
+const MOODS = [
+  { src: '/assets/winter01/mood-deer.webp', en: 'a world slowing down', zh: '世界慢了下来' },
+  { src: '/assets/winter01/mood-swans.webp', en: 'quiet, snowy mornings', zh: '安静的雪天早晨' },
+  { src: '/assets/winter01/mood-fur.webp', en: 'soft things only', zh: '只想要软软的东西' },
+  { src: '/assets/winter01/mood-bridge.webp', en: 'first snow, somewhere far', zh: '在远方，遇见初雪' },
+];
+
 interface WinterSelectionSectionProps {
   lang: 'en' | 'zh';
   liveProducts?: { id: string; name: string; cnName?: string; price?: number; imageUrl?: string; series?: string }[];
@@ -90,6 +98,16 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
     );
   };
 
+  const Mood = ({ index, className }: { index: number; className: string }) => {
+    const m = MOODS[index];
+    return (
+      <figure className={`m-0 ${className}`}>
+        <img src={m.src} alt="" loading="lazy" className="block h-auto w-full" />
+        <figcaption className="pt-1.5 text-center font-serif text-[12px] italic text-[#8A7773]">{zh ? m.zh : m.en}</figcaption>
+      </figure>
+    );
+  };
+
   return (
     <section className="cippy-teaser-section !bg-white" aria-label="Cippy Winter Selection">
       <div className="relative mx-auto max-w-6xl">
@@ -116,13 +134,18 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
 
           <Cover piece={fur} className="col-span-2 lg:col-start-8 lg:col-end-13 lg:row-start-1 lg:row-span-2" />
 
-          <Detail index={0} className="col-span-1 lg:col-start-1 lg:col-end-5 lg:row-start-2 lg:mt-2" />
-          <Detail index={1} className="col-span-1 lg:col-start-5 lg:col-end-8 lg:row-start-2 lg:mt-24" />
+          <Mood index={0} className="col-span-2 lg:col-start-1 lg:col-end-8 lg:row-start-2 lg:mt-2" />
 
-          <Cover piece={pink} className="col-span-1 lg:col-start-2 lg:col-end-6 lg:row-start-3" />
-          <Detail index={2} className="col-span-1 mt-16 lg:col-start-9 lg:col-end-12 lg:row-start-3 lg:mt-0" />
+          <Detail index={0} className="col-span-1 lg:col-start-1 lg:col-end-5 lg:row-start-3" />
+          <Mood index={1} className="col-span-1 lg:col-start-5 lg:col-end-8 lg:row-start-3 lg:mt-16" />
+          <Detail index={1} className="col-span-1 lg:col-start-9 lg:col-end-12 lg:row-start-3 lg:mt-6" />
+          <Mood index={2} className="col-span-1 lg:col-start-9 lg:col-end-13 lg:row-start-4 lg:mt-10" />
 
-          <div className="col-span-2 text-center lg:col-start-6 lg:col-end-9 lg:row-start-3 lg:self-center">
+          <Cover piece={pink} className="col-span-1 lg:col-start-2 lg:col-end-6 lg:row-start-4" />
+          <Detail index={2} className="col-span-1 lg:col-start-6 lg:col-end-9 lg:row-start-4 lg:mt-24" />
+
+          <Mood index={3} className="col-span-2 lg:col-start-2 lg:col-end-6 lg:row-start-5 lg:-mt-6" />
+          <div className="col-span-2 text-center lg:col-start-7 lg:col-end-12 lg:row-start-5 lg:self-center">
             <p className="font-serif text-[14px] leading-loose text-[#392a27]">
               {zh ? (
                 <><span className="text-[#C99FA5]">(01)</span> 在马来西亚也买得到 · <span className="text-[#C99FA5]">(02)</span> 出片 · <span className="text-[#C99FA5]">(03)</span> 保暖不臃肿</>
