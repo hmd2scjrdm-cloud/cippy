@@ -31,7 +31,6 @@ const DETAILS = [
   { pieceId: 'fur-collar-knit', src: '/assets/winter01/g-detail-fur-collar.webp', en: 'cloud-soft faux-fur collar', zh: '云朵一样的毛毛领' },
   { pieceId: 'pink-lace-knit-set', src: '/assets/winter01/g-detail-pink-lace.webp', en: 'lace that peeks out', zh: '若隐若现的钩花蕾丝' },
   { pieceId: 'pink-lace-knit-set', src: '/assets/winter01/g-detail-pink-knit.webp', en: 'fluffy, never bulky', zh: '软糯却不臃肿' },
-  { pieceId: 'fur-collar-knit', src: '/assets/winter01/g-b2-04-fur-collar-cardigan-flatlay.webp', en: 'khaki, up close', zh: '卡其色细节' },
 ];
 
 // Atmosphere photos (no products): snow and soft textures that set the winter mood.
@@ -205,8 +204,8 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
             return (
               <>
                 {tile(fur.image, zh ? fur.titleZh : fur.titleEn, pieceLabel(fur), () => open(liveIdOf(fur)), true)}
-                {pair(d(0), d(3))}
-                {pair(d(1), m(1))}
+                {pair(d(0), d(1))}
+                <div className="mx-auto w-2/3">{m(1)}</div>
                 {tile(pink.image, zh ? pink.titleZh : pink.titleEn, pieceLabel(pink), () => open(liveIdOf(pink)), true)}
                 <div className="mx-auto w-2/3">{d(2)}</div>
               </>
@@ -222,7 +221,6 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
           <div className="col-span-2 grid grid-cols-2 gap-x-4 gap-y-8 lg:col-span-7 lg:gap-x-8 lg:pt-16">
             <Detail index={0} className="col-span-1" />
             <Detail index={1} className="col-span-1 lg:mt-12" />
-            <Detail index={3} className="col-span-1 lg:col-start-1" />
           </div>
         </div>
 
