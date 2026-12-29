@@ -208,7 +208,7 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
                 {pair(d(0), d(3))}
                 {pair(d(1), m(1))}
                 {tile(pink.image, zh ? pink.titleZh : pink.titleEn, pieceLabel(pink), () => open(liveIdOf(pink)), true)}
-                {d(2)}
+                <div className="mx-auto w-2/3">{d(2)}</div>
               </>
             );
           })()}
