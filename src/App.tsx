@@ -477,8 +477,10 @@ export default function App() {
   });
   const setSeason = (v: 'winter' | 'summer') => {
     setSeasonState(v);
+    setViewAllState(false);
     const url = new URL(window.location.href);
     url.searchParams.set('season', v);
+    url.searchParams.delete('view');
     window.history.pushState({}, '', url);
     window.scrollTo({ top: 0 });
   };
@@ -486,10 +488,27 @@ export default function App() {
     const onPop = () => {
       const v = new URLSearchParams(window.location.search).get('season');
       setSeasonState(v === 'winter' || v === 'summer' ? v : null);
+      setViewAllState(new URLSearchParams(window.location.search).get('view') === 'all');
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
+
+  const [viewAll, setViewAllState] = useState<boolean>(() => typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('view') === 'all');
+  const goAll = () => {
+    setViewAllState(true);
+    const url = new URL(window.location.href);
+    url.searchParams.set('view', 'all');
+    window.history.pushState({}, '', url);
+    window.scrollTo({ top: 0 });
+  };
+  const leaveAll = () => {
+    setViewAllState(false);
+    const url = new URL(window.location.href);
+    url.searchParams.delete('view');
+    window.history.pushState({}, '', url);
+    window.scrollTo({ top: 0 });
+  };
 
   const selectCollectionCategory = (category: CatalogCategory) => {
     setSelectedCategory(category);
@@ -984,7 +1003,7 @@ export default function App() {
       p.cnName.toLowerCase().includes(productSearchQuery.toLowerCase()) ||
       (p.description && p.description.toLowerCase().includes(productSearchQuery.toLowerCase())) ||
       (p.cnDescription && p.cnDescription.toLowerCase().includes(productSearchQuery.toLowerCase()));
-    return matchesCategory && matchesSearch && (season !== 'summer' || !isWinterProduct(p));
+    return matchesCategory && matchesSearch && (season === 'winter' ? (!viewAll || isWinterProduct(p)) : (season !== 'summer' || !isWinterProduct(p)));
   });
 
   // Sort products dynamically based on selected criteria
@@ -2044,225 +2063,16 @@ export default function App() {
                     })}
                   </nav>
 
-                  {season === 'winter' ? (
+                  {viewAll ? (
                   <>
-                  <WinterSelectionSection
-                    lang={lang}
-                    liveProducts={dbProducts}
-                    onOpenProduct={(id) => { const p = dbProducts.find(x => x.id === id); if (p) openProduct(p); }}
-                    onBrowseAll={() => {
-                      selectCollectionCategory('all');
-                      document.getElementById('shop-wall')?.scrollIntoView({ behavior: 'smooth' });
-                    }}
-                  />
-
-                  </>
-                  ) : (
-                  <>
-                  {/* Brand New Cippy Vol. 01 Drop Teaser (Top Hero) */}
-                  <Vol01TeaserSection
-                    lang={lang}
-                    onBrowseCurrentStock={() => {
-                      selectCollectionCategory('all');
-                      document.getElementById('shop-wall')?.scrollIntoView({ behavior: 'smooth' });
-                    }}
-                    liveProducts={dbProducts}
-                    onOpenProduct={(id) => { const p = dbProducts.find(x => x.id === id); if (p) openProduct(p); }}
-                  />
-
-                  {/* 3-Column Full 3:4 Faux-Real Lookbook Gallery (Uncropped, Taobao/Korean Boutique Feel) */}
-                  <div className="cippy-editorial-gallery">
-                    <div
-                      ref={heroGalleryRef}
-                      className="cippy-editorial-hero"
-                      aria-label={lang === 'zh' ? 'Cippy 首页穿搭图集' : 'Cippy outfit gallery'}
-                      onScroll={(event) => {
-                        const gallery = event.currentTarget;
-                        if (gallery.clientWidth) setHeroSlideIndex(Math.round(gallery.scrollLeft / (gallery.clientWidth * 0.84)));
-                      }}
-                    >
-                      {([
-                        { key: 'hero.lookbookLeft', cat: 'tops' as CatalogCategory, num: '01', en: '01 · Tops', zh: '01 · 上衣', alt: 'Cippy tops on wooden hangers' },
-                        { key: 'hero.lookbookCenter', cat: 'sets' as CatalogCategory, num: '02', en: '02 · Sets & Skirts', zh: '02 · 套装 & 短裙', alt: 'Cippy lace top and plaid skirt flatlay' },
-                        { key: 'hero.lookbookRight', cat: 'bottoms' as CatalogCategory, num: '03', en: '03 · Bottoms', zh: '03 · 下装', alt: 'Cippy wide-leg drawstring pants stack' },
-                      ]).map((card) => (
-                        <button
-                          key={card.key}
-                          type="button"
-                          onClick={() => {
-                            selectCollectionCategory(card.cat);
-                            document.getElementById('shop-wall')?.scrollIntoView({ behavior: 'smooth' });
-                          }}
-                          className="cippy-hero-card"
-                        >
-                          <div className="cippy-hero-card-media">
-                            <img src={homeImage(card.key, siteContent)} alt={card.alt} loading="eager" />
-                          </div>
-                          <div className="cippy-hero-card-caption">
-                            <span className="font-medium">{lang === 'zh' ? card.zh : card.en}</span>
-                            <ArrowRight className="w-3.5 h-3.5 text-[#9A7680] shrink-0" />
-                          </div>
-                        </button>
-                      ))}
-                    </div>
-                    <div className="cippy-editorial-gallery-dots" aria-label={lang === 'zh' ? '选择图集照片' : 'Select gallery photo'}>
-                      {[0, 1, 2].map((index) => (
-                        <button
-                          key={index}
-                          type="button"
-                          aria-label={lang === 'zh' ? `查看第 ${index + 1} 张照片` : `View photo ${index + 1}`}
-                          aria-current={heroSlideIndex === index ? 'true' : undefined}
-                          onClick={() => heroGalleryRef.current?.scrollTo({ left: index * heroGalleryRef.current.clientWidth * 0.84, behavior: 'smooth' })}
-                        />
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* "精选系列" (Vol. flatlay showcase) hidden at the owner's request. */}
-
-                  {/* Section 2: 2x2 Curated Edits (Afternoon Seoul / Daily Basics / Little Dress / Petite Edit) */}
-                  <section className="cippy-category-spotlight" aria-label={lang === 'zh' ? '按风格挑衣服' : 'Curated Edits'}>
-                    <div className="cippy-category-spotlight-head">
-                      <div>
-                        <p className="cippy-editorial-kicker">CURATED EDITS &middot; STYLE & FIT</p>
-                        <h2>{lang === 'zh' ? '按风格挑衣服' : 'Curated by Style & Fit'}</h2>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          selectCollectionCategory('all');
-                          document.getElementById('shop-wall')?.scrollIntoView({ behavior: 'smooth' });
-                        }}
-                        className="cippy-editorial-link"
-                      >
-                        {lang === 'zh' ? '查看全部' : 'View all pieces'} <ArrowRight className="h-4 w-4" />
-                      </button>
-                    </div>
-
-                    <div className="cippy-persona-grid">
-                      {[
-                        {
-                          cat: 'seoul' as CatalogCategory,
-                          script: 'Afternoon Seoul',
-                          titleZh: '韩系日常',
-                          titleEn: 'Afternoon Seoul · Korean Edit',
-                          descEn: 'Lace-collar knits, puff sleeves & effortless Seoul layering',
-                          descZh: '蕾丝领针织、泡泡袖上衣，出门轻松搭出韩系感',
-                          ctaEn: 'Shop edit',
-                          ctaZh: '看看这组',
-                          featured: false,
-                        },
-                        {
-                          cat: 'basics' as CatalogCategory,
-                          script: 'Daily Basics',
-                          titleZh: '显瘦基础款',
-                          titleEn: 'Daily Basics · Everyday Fit',
-                          descEn: 'Waist-fit baby tees, A-line skirts, shorts & wide-leg pants',
-                          descZh: '收腰 Baby Tee、A 字短裙、抽绳短裤和显高阔腿裤',
-                          ctaEn: 'Shop edit',
-                          ctaZh: '看看这组',
-                          featured: false,
-                        },
-                        {
-                          cat: 'dresses' as CatalogCategory,
-                          script: 'Little Dress',
-                          titleZh: '约会连衣裙',
-                          titleEn: 'Little Dress · Occasion Edit',
-                          descEn: 'Floral lace, polka-dot cami & halter dresses for celebrations',
-                          descZh: '碎花蕾丝、波点吊带和挂脖短裙，约会生日拍照很出片',
-                          ctaEn: 'Shop edit',
-                          ctaZh: '看看这组',
-                          featured: false,
-                        },
-                        {
-                          cat: 'petite' as CatalogCategory,
-                          script: 'Petite Edit',
-                          titleZh: '150–162cm 小个子精选',
-                          titleEn: 'Petite Edit · S–M Proportions',
-                          descEn: 'Proportions curated for 150–162cm S–M frames',
-                          descZh: '帮小个子核对好衣长、裙长和腰线，不用再去改裤脚',
-                          ctaEn: 'Shop edit',
-                          ctaZh: '看看这组',
-                          featured: true,
-                        },
-                      ].map((card) => (
-                        <button
-                          key={card.cat}
-                          type="button"
-                          onClick={() => {
-                            selectCollectionCategory(card.cat);
-                            document.getElementById('shop-wall')?.scrollIntoView({ behavior: 'smooth' });
-                          }}
-                          className={`cippy-persona-card cippy-edit-card ${card.featured ? 'is-featured' : ''}`}
-                        >
-                          <div>
-                            <div className="cippy-persona-script cippy-script">{card.script}</div>
-                            <div className="cippy-persona-title">{lang === 'zh' ? card.titleZh : card.titleEn}</div>
-                            <p className="cippy-persona-desc">{lang === 'zh' ? card.descZh : card.descEn}</p>
-                          </div>
-                          <div className="cippy-persona-cta">
-                            <span>{lang === 'zh' ? card.ctaZh : card.ctaEn}</span>
-                            <ArrowRight className="w-4 h-4" />
-                          </div>
-                        </button>
-                      ))}
-                    </div>
-                  </section>
-
-                  {/* Minimal Editorial Header */}
-                  <div className="cippy-editorial-intro">
-                    <div className="min-w-0">
-                      <p className="cippy-editorial-kicker">CIPPY &middot; VOL. 01 &middot; KUALA LUMPUR</p>
-                      <h1>
-                        {lang === 'zh' ? (
-                          <>好穿的韩系日常女装</>
-                        ) : (
-                          <>
-                            <span className="cippy-script text-[1.25em] text-[#C99FA5] mr-2 align-baseline">The</span>
-                            Romantic Wardrobe
-                          </>
-                        )}
-                      </h1>
-                      <p className="cippy-editorial-subtitle">
-                        {lang === 'zh'
-                          ? '150–162cm 小个子友好版型 · 全马现货发货'
-                          : 'Curated Korean pieces for petite S–M frames · Ready stock in Malaysia.'}
-                      </p>
-                    </div>
-                    <button type="button" onClick={() => document.getElementById('shop-wall')?.scrollIntoView({ behavior: 'smooth' })} className="cippy-editorial-link">
-                      {lang === 'zh' ? `浏览全部 (${dbProducts.length})` : `Shop all (${dbProducts.length})`} <ArrowRight className="h-4 w-4" />
+                  <div className="mx-auto max-w-4xl px-4 pt-6 text-center">
+                    <button type="button" onClick={leaveAll} className="text-[12px] tracking-[0.08em] text-[#705F5B] underline underline-offset-4">
+                      ← {lang === 'zh' ? '返回' : 'Back'}
                     </button>
+                    <h1 className="cippy-teaser-title !mt-3 !text-[26px]">
+                      {season === 'winter' ? (lang === 'zh' ? '冬季全部商品' : 'All Winter Pieces') : (lang === 'zh' ? '全部商品' : 'All Pieces')}
+                    </h1>
                   </div>
-
-                  {/* Pure Category Filter Bar (All / Tops / Bottoms / Sets / Skirts / Dresses / Outerwear / Saves) */}
-                  <nav className="cippy-top-categories" aria-label={lang === 'zh' ? '商品品类筛选' : 'Shop by Category'}>
-                    <div className="cippy-top-categories-inner">
-                      {[
-                        { id: 'all', label: 'All Arrivals', cnLabel: '全部' },
-                        { id: 'tops', label: 'Tops', cnLabel: '上衣' },
-                        { id: 'bottoms', label: 'Bottoms', cnLabel: '下装' },
-                        { id: 'sets', label: 'Sets', cnLabel: '套装' },
-                        { id: 'skirts', label: 'Skirts', cnLabel: '半身裙' },
-                        { id: 'dresses', label: 'Dresses', cnLabel: '连衣裙' },
-                        { id: 'outerwear', label: 'Outerwear', cnLabel: '外套 / 开衫' },
-                        { id: 'wishlist', label: `Saves (${wishlist.length})`, cnLabel: `收藏 (${wishlist.length})` },
-                      ].map((cat) => (
-                        <button
-                          key={cat.id}
-                          type="button"
-                          aria-current={selectedCategory === cat.id ? 'true' : undefined}
-                          onClick={() => {
-                            selectCollectionCategory(cat.id as CatalogCategory);
-                            document.getElementById('shop-wall')?.scrollIntoView({ behavior: 'smooth' });
-                          }}
-                          className="cippy-top-cat-btn"
-                        >
-                          {lang === 'zh' ? cat.cnLabel : cat.label}
-                        </button>
-                      ))}
-                    </div>
-                  </nav>
-
                   {/* Inline Taobao-Boutique Shop Wall (Direct Filter Header + Clean 4-Col Grid) */}
                   <section id="shop-wall" className={`cippy-boutique-wall space-y-6 ${lang === 'zh' ? 'cippy-catalog-zh' : ''}`} aria-label={lang === 'zh' ? '全部商品' : 'Shop Wall'}>
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E7DDD6] pb-3.5">
@@ -2348,6 +2158,198 @@ export default function App() {
                       </div>
                     )}
                   </section>
+                  </>
+                  ) : season === 'winter' ? (
+                  <>
+                  <WinterSelectionSection
+                    lang={lang}
+                    liveProducts={dbProducts}
+                    onOpenProduct={(id) => { const p = dbProducts.find(x => x.id === id); if (p) openProduct(p); }}
+                    onBrowseAll={() => {
+                      selectCollectionCategory('all');
+                      goAll();
+                    }}
+                  />
+
+                  </>
+                  ) : (
+                  <>
+                  {/* Brand New Cippy Vol. 01 Drop Teaser (Top Hero) */}
+                  <Vol01TeaserSection
+                    lang={lang}
+                    onBrowseCurrentStock={() => {
+                      selectCollectionCategory('all');
+                      goAll();
+                    }}
+                    liveProducts={dbProducts}
+                    onOpenProduct={(id) => { const p = dbProducts.find(x => x.id === id); if (p) openProduct(p); }}
+                  />
+
+                  {/* 3-Column Full 3:4 Faux-Real Lookbook Gallery (Uncropped, Taobao/Korean Boutique Feel) */}
+                  <div className="cippy-editorial-gallery">
+                    <div
+                      ref={heroGalleryRef}
+                      className="cippy-editorial-hero"
+                      aria-label={lang === 'zh' ? 'Cippy 首页穿搭图集' : 'Cippy outfit gallery'}
+                      onScroll={(event) => {
+                        const gallery = event.currentTarget;
+                        if (gallery.clientWidth) setHeroSlideIndex(Math.round(gallery.scrollLeft / (gallery.clientWidth * 0.84)));
+                      }}
+                    >
+                      {([
+                        { key: 'hero.lookbookLeft', cat: 'tops' as CatalogCategory, num: '01', en: '01 · Tops', zh: '01 · 上衣', alt: 'Cippy tops on wooden hangers' },
+                        { key: 'hero.lookbookCenter', cat: 'sets' as CatalogCategory, num: '02', en: '02 · Sets & Skirts', zh: '02 · 套装 & 短裙', alt: 'Cippy lace top and plaid skirt flatlay' },
+                        { key: 'hero.lookbookRight', cat: 'bottoms' as CatalogCategory, num: '03', en: '03 · Bottoms', zh: '03 · 下装', alt: 'Cippy wide-leg drawstring pants stack' },
+                      ]).map((card) => (
+                        <button
+                          key={card.key}
+                          type="button"
+                          onClick={() => {
+                            selectCollectionCategory(card.cat);
+                            goAll();
+                          }}
+                          className="cippy-hero-card"
+                        >
+                          <div className="cippy-hero-card-media">
+                            <img src={homeImage(card.key, siteContent)} alt={card.alt} loading="eager" />
+                          </div>
+                          <div className="cippy-hero-card-caption">
+                            <span className="font-medium">{lang === 'zh' ? card.zh : card.en}</span>
+                            <ArrowRight className="w-3.5 h-3.5 text-[#9A7680] shrink-0" />
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                    <div className="cippy-editorial-gallery-dots" aria-label={lang === 'zh' ? '选择图集照片' : 'Select gallery photo'}>
+                      {[0, 1, 2].map((index) => (
+                        <button
+                          key={index}
+                          type="button"
+                          aria-label={lang === 'zh' ? `查看第 ${index + 1} 张照片` : `View photo ${index + 1}`}
+                          aria-current={heroSlideIndex === index ? 'true' : undefined}
+                          onClick={() => heroGalleryRef.current?.scrollTo({ left: index * heroGalleryRef.current.clientWidth * 0.84, behavior: 'smooth' })}
+                        />
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* "精选系列" (Vol. flatlay showcase) hidden at the owner's request. */}
+
+                  {/* Section 2: 2x2 Curated Edits (Afternoon Seoul / Daily Basics / Little Dress / Petite Edit) */}
+                  <section className="cippy-category-spotlight" aria-label={lang === 'zh' ? '按风格挑衣服' : 'Curated Edits'}>
+                    <div className="cippy-category-spotlight-head">
+                      <div>
+                        <p className="cippy-editorial-kicker">CURATED EDITS &middot; STYLE & FIT</p>
+                        <h2>{lang === 'zh' ? '按风格挑衣服' : 'Curated by Style & Fit'}</h2>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          selectCollectionCategory('all');
+                          goAll();
+                        }}
+                        className="cippy-editorial-link"
+                      >
+                        {lang === 'zh' ? '查看全部' : 'View all pieces'} <ArrowRight className="h-4 w-4" />
+                      </button>
+                    </div>
+
+                    <div className="cippy-persona-grid">
+                      {[
+                        {
+                          cat: 'seoul' as CatalogCategory,
+                          script: 'Afternoon Seoul',
+                          titleZh: '韩系日常',
+                          titleEn: 'Afternoon Seoul · Korean Edit',
+                          descEn: 'Lace-collar knits, puff sleeves & effortless Seoul layering',
+                          descZh: '蕾丝领针织、泡泡袖上衣，出门轻松搭出韩系感',
+                          ctaEn: 'Shop edit',
+                          ctaZh: '看看这组',
+                          featured: false,
+                        },
+                        {
+                          cat: 'basics' as CatalogCategory,
+                          script: 'Daily Basics',
+                          titleZh: '显瘦基础款',
+                          titleEn: 'Daily Basics · Everyday Fit',
+                          descEn: 'Waist-fit baby tees, A-line skirts, shorts & wide-leg pants',
+                          descZh: '收腰 Baby Tee、A 字短裙、抽绳短裤和显高阔腿裤',
+                          ctaEn: 'Shop edit',
+                          ctaZh: '看看这组',
+                          featured: false,
+                        },
+                        {
+                          cat: 'dresses' as CatalogCategory,
+                          script: 'Little Dress',
+                          titleZh: '约会连衣裙',
+                          titleEn: 'Little Dress · Occasion Edit',
+                          descEn: 'Floral lace, polka-dot cami & halter dresses for celebrations',
+                          descZh: '碎花蕾丝、波点吊带和挂脖短裙，约会生日拍照很出片',
+                          ctaEn: 'Shop edit',
+                          ctaZh: '看看这组',
+                          featured: false,
+                        },
+                        {
+                          cat: 'petite' as CatalogCategory,
+                          script: 'Petite Edit',
+                          titleZh: '150–162cm 小个子精选',
+                          titleEn: 'Petite Edit · S–M Proportions',
+                          descEn: 'Proportions curated for 150–162cm S–M frames',
+                          descZh: '帮小个子核对好衣长、裙长和腰线，不用再去改裤脚',
+                          ctaEn: 'Shop edit',
+                          ctaZh: '看看这组',
+                          featured: true,
+                        },
+                      ].map((card) => (
+                        <button
+                          key={card.cat}
+                          type="button"
+                          onClick={() => {
+                            selectCollectionCategory(card.cat);
+                            goAll();
+                          }}
+                          className={`cippy-persona-card cippy-edit-card ${card.featured ? 'is-featured' : ''}`}
+                        >
+                          <div>
+                            <div className="cippy-persona-script cippy-script">{card.script}</div>
+                            <div className="cippy-persona-title">{lang === 'zh' ? card.titleZh : card.titleEn}</div>
+                            <p className="cippy-persona-desc">{lang === 'zh' ? card.descZh : card.descEn}</p>
+                          </div>
+                          <div className="cippy-persona-cta">
+                            <span>{lang === 'zh' ? card.ctaZh : card.ctaEn}</span>
+                            <ArrowRight className="w-4 h-4" />
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  </section>
+
+                  {/* Minimal Editorial Header */}
+                  <div className="cippy-editorial-intro">
+                    <div className="min-w-0">
+                      <p className="cippy-editorial-kicker">CIPPY &middot; VOL. 01 &middot; KUALA LUMPUR</p>
+                      <h1>
+                        {lang === 'zh' ? (
+                          <>好穿的韩系日常女装</>
+                        ) : (
+                          <>
+                            <span className="cippy-script text-[1.25em] text-[#C99FA5] mr-2 align-baseline">The</span>
+                            Romantic Wardrobe
+                          </>
+                        )}
+                      </h1>
+                      <p className="cippy-editorial-subtitle">
+                        {lang === 'zh'
+                          ? '150–162cm 小个子友好版型 · 全马现货发货'
+                          : 'Curated Korean pieces for petite S–M frames · Ready stock in Malaysia.'}
+                      </p>
+                    </div>
+                    <button type="button" onClick={() => { selectCollectionCategory('all'); goAll(); }} className="cippy-editorial-link">
+                      {lang === 'zh' ? `浏览全部 (${dbProducts.length})` : `Shop all (${dbProducts.length})`} <ArrowRight className="h-4 w-4" />
+                    </button>
+                  </div>
+
+
 
                   {/* Shop the Look — Taobao-style Visual Pairing Feature */}
                   {dbProducts.length >= 2 && (

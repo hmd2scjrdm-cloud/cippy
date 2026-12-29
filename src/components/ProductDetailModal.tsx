@@ -4,7 +4,7 @@ import { autoSelectedColor, isNoColor, shouldShowColorPicker } from '../lib/prod
 import { useSiteConfig } from '../lib/siteConfig';
 import StockAlertBox from './StockAlertBox';
 import SizeRequestBox from './SizeRequestBox';
-import { X, ShoppingBag, Heart, Check, Sparkles, Scale, BookOpen, AlertCircle, Truck, RefreshCw } from 'lucide-react';
+import { X, ShoppingBag, Heart, Check, Sparkles, Scale, BookOpen, AlertCircle, Truck, RefreshCw, ArrowLeft } from 'lucide-react';
 import { getPriceTier } from '../lib/priceTier';
 import { sizeLabel, specLabel } from '../lib/productLocalization';
 import { trackProductView } from '../lib/productAnalytics';
@@ -237,24 +237,23 @@ export default function ProductDetailModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 sm:p-6 bg-zinc-950/40 backdrop-blur-md">
-      {/* Background click overlay */}
-      <div className="absolute inset-0" onClick={onClose} />
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#FFFDFB]" role="dialog" aria-modal="true">
 
       {/* Main Container */}
-      <div className="relative w-full max-w-4xl bg-[#FFFDFB] rounded-[24px] shadow-2xl border border-[#E7DDD6] overflow-hidden flex flex-col md:flex-row z-10 animate-fade-in max-h-[92vh] md:max-h-[85vh]">
+      <div className="relative mx-auto flex w-full max-w-5xl flex-col bg-[#FFFDFB] pt-14 md:flex-row md:pt-16 animate-fade-in">
         
         {/* Close Button */}
         <button
           onClick={onClose}
           aria-label={tx('Close product details', '关闭商品详情')}
-          className="absolute top-4 right-4 z-20 p-2 rounded-full bg-[#FFFDFB]/90 hover:bg-[#FFFDFB] border border-[#E7DDD6] text-[#705F5B] hover:text-[#392A27] transition-colors shadow-xs"
+          className="fixed left-0 right-0 top-0 z-20 flex items-center gap-2 border-b border-[#E7DDD6] bg-[#FFFDFB]/95 px-4 py-3 text-[14px] text-[#392A27] backdrop-blur-sm"
         >
-          <X className="w-5 h-5" />
+          <ArrowLeft className="w-5 h-5" />
+          <span>{tx('Back', '返回')}</span>
         </button>
 
         {/* Left Side: Images Gallery */}
-        <div className="w-full md:w-1/2 bg-[#FAF6F4] p-4 sm:p-6 flex flex-col justify-between border-r border-[#E7DDD6] max-h-[45vh] md:max-h-full overflow-y-auto">
+        <div className="w-full md:w-1/2 bg-[#FAF6F4] p-4 sm:p-6 flex flex-col md:sticky md:top-16 md:self-start md:border-r md:border-[#E7DDD6]">
           <div className="space-y-4">
             {/* Primary Image Viewer */}
             <div className="aspect-[3/4] w-full rounded-2xl overflow-hidden bg-[#F7F3EC] border border-[#E7DDD6] relative flex items-center justify-center">
@@ -307,7 +306,7 @@ export default function ProductDetailModal({
         </div>
 
         {/* Right Side: Details & Interaction */}
-        <div className="w-full md:w-1/2 p-6 sm:p-8 flex flex-col justify-between overflow-y-auto max-h-[47vh] md:max-h-full space-y-6">
+        <div className="w-full md:w-1/2 p-5 sm:p-8 flex flex-col space-y-6 pb-16">
           <div className="space-y-5">
             {/* Title Block */}
             <div className="space-y-1.5 border-b border-[#E7DDD6] pb-4">
@@ -493,84 +492,6 @@ export default function ProductDetailModal({
                 })}
               </section>
             )}
-
-            {/* Petite Fit & Calculator */}
-            <div className="bg-[#FAF6F4] rounded-xl p-4 border border-[#E7DDD6] space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-[#392A27]">
-                  <Scale className="w-4 h-4 text-[#9A7680]" />
-                  <span>{tx("Petite Fit Guide", "小个子选码参考")}</span>
-                </div>
-                {sizeGuide.length > 0 && (() => {
-                  const sRow = sizeGuide.find(r => r.size === 'S') || sizeGuide[0];
-                  const lenVal = sRow?.length ?? sRow?.skirt ?? sRow?.pants;
-                  const lenLabel = sRow?.length != null ? tx('Length', '衣长') : sRow?.skirt != null ? tx('Skirt', '裙长') : tx('Pants', '裤长');
-                  return lenVal ? (
-                    <span className="text-[10px] font-medium bg-[#EEDDE0] text-[#392A27] px-2 py-0.5 rounded-full">
-                      {sizeLabel(sRow.size, lang)} {lenLabel} {lenVal}cm
-                    </span>
-                  ) : null;
-                })()}
-              </div>
-              
-              <form onSubmit={handleCalculateSize} className="flex gap-2.5">
-                <div className="flex-1">
-                  <input
-                    type="number"
-                    placeholder={tx("Height (cm)", "身高 (cm)")}
-                    value={height}
-                    onChange={(e) => setHeight(e.target.value)}
-                    className="w-full text-xs font-sans border border-[#E7DDD6] rounded-lg px-2.5 py-1.5 bg-white focus:outline-none focus:border-[#C99FA5]"
-                  />
-                </div>
-                <div className="flex-1">
-                  <input
-                    type="number"
-                    placeholder={tx("Weight (kg)", "体重 (kg)")}
-                    value={weight}
-                    onChange={(e) => setWeight(e.target.value)}
-                    className="w-full text-xs font-sans border border-[#E7DDD6] rounded-lg px-2.5 py-1.5 bg-white focus:outline-none focus:border-[#C99FA5]"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="bg-[#392A27] hover:bg-[#2A1E1C] text-[#F7F3EC] font-sans font-bold text-[10px] px-3.5 py-1.5 rounded-lg transition-colors cursor-pointer"
-                >
-                  {tx("Calc", "计算")}
-                </button>
-              </form>
-
-              {calcResult && (
-                <div className="bg-[#EEDDE0]/45 p-3 rounded-lg border border-[#EEDDE0] text-[11px] leading-relaxed text-[#5E4D4A] space-y-1">
-                  {calcResult.size ? (
-                    <div className="flex items-center gap-1">
-                      <Check className="w-3.5 h-3.5 text-emerald-600" />
-                      <span>
-                        {tx("Recommended Size:", "建议参考尺码:")}{" "}
-                        <strong className="text-sm font-serif text-[#392A27]">{calcResult.size}</strong>
-                      </span>
-                    </div>
-                  ) : (
-                    <div className="flex items-center gap-1 text-amber-700 font-semibold">
-                      <AlertCircle className="w-3.5 h-3.5" />
-                      {tx('This may not fit you', '这件可能不太合身')}
-                    </div>
-                  )}
-                  <p>{tx(calcResult.fitEn, calcResult.fitZh)}</p>
-                  {availableSizes.length > 0 && (
-                    <p className="text-zinc-500">
-                      {tx(
-                        `This item comes in ${availableSizes.join(' / ')} only. If you usually wear a larger size, please ask WhatsApp support before ordering.`,
-                        `本款只有 ${availableSizes.join(' / ')} 码。如果你平时穿更大的码，下单前请先联系 WhatsApp 客服确认。`
-                      )}
-                    </p>
-                  )}
-                  <p className="text-zinc-400">
-                    {tx('General guide only. Please compare the garment measurements or ask WhatsApp support before ordering.', '此结果仅供一般参考。下单前请对照商品尺寸，或联系 WhatsApp 客服确认。')}
-                  </p>
-                </div>
-              )}
-            </div>
 
             {/* Paired With / Complementary Piece Recommendations */}
             {onSelectProduct && allProducts.length > 1 && (() => {

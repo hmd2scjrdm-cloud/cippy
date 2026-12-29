@@ -1322,3 +1322,21 @@ textarea {
 #root {
   zoom: 1.2;
 }
+
+/* Phones: lift small text so it reads at a comfortable size (values before the 1.2 zoom). */
+@media (max-width: 640px) {
+  #root .text-\[8px\],
+  #root .text-\[9px\] { font-size: 10px !important; }
+  #root .text-\[10px\],
+  #root .text-\[10\.5px\] { font-size: 11px !important; }
+  #root .text-\[11px\],
+  #root .text-xs { font-size: 12px !important; line-height: 1.5 !important; }
+  #root .text-\[12px\],
+  #root .text-\[12\.5px\] { font-size: 12.5px !important; }
+  #root .text-\[13px\],
+  #root .text-sm { font-size: 13.5px !important; line-height: 1.55 !important; }
+  #root .text-\[14px\],
+  #root .cippy-teaser-desc { font-size: 14px !important; }
+  #root .cippy-editorial-kicker { font-size: 10.5px !important; }
+  #root .cippy-arrivals-grid h3 { font-size: 13.5px !important; line-height: 1.4 !important; }
+}
