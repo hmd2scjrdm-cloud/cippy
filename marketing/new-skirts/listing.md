@@ -17,7 +17,7 @@ All three: series `Cippy Winter` · price RM 42 · colour 图片色
 - English Name: Cream Polka-Dot Slit Skort
 - 服装类型: 裤裙
 - 库存: S 1 (no M)
-- 图片: `cream-polka-skort/01.jpg` (cover), `02.jpg`, `03.jpg`
+- 图片: `cream-polka-skort/00-on-body.jpg` (cover), `01.jpg`, `02.jpg`, `03.jpg`, `04-pair-on-body.jpg`
 - 商品描述:
   - 中文: 奶油底黑波点，前面小开叉，内里是短裤设计，好看又方便活动。
   - EN: Black dots on cream with a small front slit. A skirt on the outside, shorts on the inside, so it looks sweet and moves easily.
@@ -27,7 +27,7 @@ All three: series `Cippy Winter` · price RM 42 · colour 图片色
 - English Name: Black Polka-Dot A-Line Mini Skirt
 - 服装类型: 半身裙
 - 库存: S 1 · M 1
-- 图片: `black-polka-mini-skirt/01.jpg` (cover), `02.jpg`, `03.jpg`, `04.jpg`
+- 图片: `black-polka-mini-skirt/00-on-body.jpg` (cover), `01.jpg`, `02.jpg`, `03.jpg`, `04.jpg`, `05-pair-on-body.jpg`
 - 商品描述:
   - 中文: 黑底白波点，A 字版型显腿长，后面有两个小口袋，内有衬里与安全裤。
   - EN: White dots on black in a leg-lengthening A-line, with two back pockets. Fully lined with built-in shorts.
