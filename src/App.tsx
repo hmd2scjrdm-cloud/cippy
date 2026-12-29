@@ -10,6 +10,7 @@ import CheckoutPage from './components/CheckoutPage';
 import ProductDetailModal from './components/ProductDetailModal';
 import Vol01TeaserSection from './components/Vol01TeaserSection';
 import WinterSelectionSection from './components/WinterSelectionSection';
+import SeasonPicker from './components/SeasonPicker';
 import { supabase } from './lib/supabase';
 import { opt, optAll } from './lib/optimizeImage';
 import { loadSiteConfig } from './lib/siteConfig';
@@ -467,6 +468,28 @@ export default function App() {
     window.history.pushState({}, '', url);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  const isWinterProduct = (p: { series?: string }) => /winter|冬/i.test(p.series || '');
+  const [season, setSeasonState] = useState<'winter' | 'summer' | null>(() => {
+    if (typeof window === 'undefined') return null;
+    const v = new URLSearchParams(window.location.search).get('season');
+    return v === 'winter' || v === 'summer' ? v : null;
+  });
+  const setSeason = (v: 'winter' | 'summer') => {
+    setSeasonState(v);
+    const url = new URL(window.location.href);
+    url.searchParams.set('season', v);
+    window.history.pushState({}, '', url);
+    window.scrollTo({ top: 0 });
+  };
+  React.useEffect(() => {
+    const onPop = () => {
+      const v = new URLSearchParams(window.location.search).get('season');
+      setSeasonState(v === 'winter' || v === 'summer' ? v : null);
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
 
   const selectCollectionCategory = (category: CatalogCategory) => {
     setSelectedCategory(category);
@@ -961,7 +984,7 @@ export default function App() {
       p.cnName.toLowerCase().includes(productSearchQuery.toLowerCase()) ||
       (p.description && p.description.toLowerCase().includes(productSearchQuery.toLowerCase())) ||
       (p.cnDescription && p.cnDescription.toLowerCase().includes(productSearchQuery.toLowerCase()));
-    return matchesCategory && matchesSearch;
+    return matchesCategory && matchesSearch && (season !== 'summer' || !isWinterProduct(p));
   });
 
   // Sort products dynamically based on selected criteria
@@ -2001,6 +2024,36 @@ export default function App() {
                 </div>
               ) : isChaewon ? (
                 <div className="cippy-editorial-home">
+                  <SeasonPicker
+                    lang={lang}
+                    show={season === null}
+                    onPick={(v) => setSeason(v)}
+                  />
+                  {/* Season switcher: Winter and Summer are separate pages */}
+                  <div className="mx-auto flex max-w-[1380px] justify-center gap-2 px-4 pt-4" role="tablist" aria-label={lang === 'zh' ? '选择季节' : 'Choose season'}>
+                    {(['winter', 'summer'] as const).map(v => (
+                      <button key={v} type="button" role="tab" aria-selected={(season ?? 'summer') === v} onClick={() => setSeason(v)}
+                        className={`rounded-full px-5 py-2 text-[12px] font-semibold tracking-[0.14em] transition-colors ${(season ?? 'summer') === v ? 'bg-[#392a27] text-[#f7f3ec]' : 'border border-[#d8ccc4] text-[#5b4a46] hover:border-[#392a27]'}`}>
+                        {v === 'winter' ? (lang === 'zh' ? '冬季 WINTER' : 'WINTER') : (lang === 'zh' ? '夏季日常 SUMMER' : 'SUMMER')}
+                      </button>
+                    ))}
+                  </div>
+
+                  {season === 'winter' ? (
+                  <>
+                  <WinterSelectionSection
+                    lang={lang}
+                    liveProducts={dbProducts}
+                    onOpenProduct={(id) => { const p = dbProducts.find(x => x.id === id); if (p) openProduct(p); }}
+                    onBrowseAll={() => {
+                      selectCollectionCategory('all');
+                      document.getElementById('shop-wall')?.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                  />
+
+                  </>
+                  ) : (
+                  <>
                   {/* Brand New Cippy Vol. 01 Drop Teaser (Top Hero) */}
                   <Vol01TeaserSection
                     lang={lang}
@@ -2010,16 +2063,6 @@ export default function App() {
                     }}
                     liveProducts={dbProducts}
                     onOpenProduct={(id) => { const p = dbProducts.find(x => x.id === id); if (p) openProduct(p); }}
-                  />
-
-                  <WinterSelectionSection
-                    lang={lang}
-                    liveProducts={dbProducts}
-                    onOpenProduct={(id) => { const p = dbProducts.find(x => x.id === id); if (p) openProduct(p); }}
-                    onBrowseAll={() => {
-                      selectCollectionCategory('all');
-                      document.getElementById('shop-wall')?.scrollIntoView({ behavior: 'smooth' });
-                    }}
                   />
 
                   {/* 3-Column Full 3:4 Faux-Real Lookbook Gallery (Uncropped, Taobao/Korean Boutique Feel) */}
@@ -2428,6 +2471,8 @@ export default function App() {
                         </div>
                       </div>
                     </section>
+                  )}
+                  </>
                   )}
                 </div>
               ) : (
