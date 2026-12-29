@@ -218,21 +218,6 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
 
         </div>
 
-        <p aria-hidden className="cippy-script mt-16 select-none text-center text-[72px] leading-none text-[#392a27] md:mt-24 md:text-[160px]">Winter Collection</p>
-
-        <div className="mt-6 text-center md:mt-8">
-          <div className="mx-auto mb-6 h-px w-16 bg-[#C99FA5]" />
-          <p className="text-[13px] tracking-[0.04em] text-[#5b4a46]">
-            {zh ? '在马来西亚也买得到 · 出片 · 保暖不臃肿' : 'sourced for Malaysia · made for photos · warm, never bulky'}
-          </p>
-          <button type="button" onClick={onBrowseAll} className="cippy-teaser-btn-primary mt-5">
-            {zh ? '逛冬季系列' : 'Shop the Winter Collection'}
-          </button>
-          <p className="mt-3 text-[12px] text-[#5b4a46]">
-            {zh ? '全部预购 · 付款后约 7–21 个工作日发货' : 'All preorder · ships in about 7–21 working days'}
-          </p>
-        </div>
-
         {moreWinter.length > 0 && (
           <div className="mt-14 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-8">
             {moreWinter.map((p, i) => (
@@ -251,6 +236,22 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
             ))}
           </div>
         )}
+
+        <p aria-hidden className="cippy-script mt-16 select-none text-center text-[72px] leading-none text-[#392a27] md:mt-24 md:text-[160px]">Winter Collection</p>
+
+        <div className="mt-6 text-center md:mt-8">
+          <div className="mx-auto mb-6 h-px w-16 bg-[#C99FA5]" />
+          <p className="text-[13px] tracking-[0.04em] text-[#5b4a46]">
+            {zh ? '在马来西亚也买得到 · 出片 · 保暖不臃肿' : 'sourced for Malaysia · made for photos · warm, never bulky'}
+          </p>
+          <button type="button" onClick={onBrowseAll} className="cippy-teaser-btn-primary mt-5">
+            {zh ? '逛冬季系列' : 'Shop the Winter Collection'}
+          </button>
+          <p className="mt-3 text-[12px] text-[#5b4a46]">
+            {zh ? '全部预购 · 付款后约 7–21 个工作日发货' : 'All preorder · ships in about 7–21 working days'}
+          </p>
+        </div>
+
       </div>
     </section>
   );
