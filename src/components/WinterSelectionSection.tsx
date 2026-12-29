@@ -79,7 +79,7 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
           </div>
         </div>
         <figcaption className="mt-3 flex items-baseline justify-between gap-3 px-0.5">
-          <span className="text-[13px] leading-snug text-[#392a27]">
+          <span className="text-[14px] leading-snug text-[#392a27]">
             <span className="mr-1.5 text-[#C99FA5]">{num(piece)}</span>{zh ? piece.titleZh : piece.titleEn}
           </span>
           <span className="shrink-0 text-[12px] text-[#705F5B]">RM {piece.price}</span>
@@ -103,7 +103,7 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
                 className="block h-auto w-full transition-transform duration-[900ms] ease-out group-hover:scale-[1.04]" />
             </div>
           </div>
-          <figcaption className="mt-2 px-0.5 text-[11px] text-[#8A7773]">
+          <figcaption className="mt-2 px-0.5 text-[12.5px] text-[#5b4a46]">
             <span className="mr-1 text-[#C99FA5]">{num(piece)}</span>{zh ? d.zh : d.en}
           </figcaption>
         </button>
@@ -118,7 +118,7 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
         <div className={MAT}>
           <img src={m.src} alt="" loading="lazy" className="block h-auto w-full" />
         </div>
-        <figcaption className="cippy-script mt-2 text-center text-[20px] leading-none text-[#B98A91]">{zh ? m.zh : m.en}</figcaption>
+        <figcaption className="cippy-script mt-2 text-center text-[23px] leading-none text-[#9E6F76]">{zh ? m.zh : m.en}</figcaption>
       </figure>
     );
   };
@@ -132,30 +132,30 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
           <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#392a27]/25 via-transparent to-[#392a27]/30" />
           <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.22] mix-blend-overlay"
             style={{ backgroundImage: "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")" }} />
-          <div className="absolute inset-x-0 top-4 flex justify-between px-5 font-mono text-[9px] tracking-[0.32em] text-white/80 md:px-10">
+          <div className="absolute inset-x-0 top-4 flex justify-between px-5 font-mono text-[10px] tracking-[0.3em] text-white md:px-10">
             <span>CIPPY</span><span>WINTER COLLECTION · EP 01</span>
           </div>
           <div className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center text-[#fbf7f1]">
-            <p className="text-[13px] tracking-[0.08em] text-white/85 md:text-[16px]">
+            <p className="text-[14px] tracking-[0.08em] text-white md:text-[17px]">
               {zh ? '热带女孩的冬天 · 第一集' : 'winter in the tropics · episode one'}
             </p>
             <h2 className="cippy-script mt-2 text-[56px] leading-[0.95] drop-shadow-[0_2px_18px_rgba(57,42,39,0.35)] md:text-[112px]">
               Winter Collection
             </h2>
           </div>
-          <div className="absolute inset-x-0 bottom-4 text-center font-mono text-[9px] tracking-[0.32em] text-white/75">
+          <div className="absolute inset-x-0 bottom-4 text-center font-mono text-[10px] tracking-[0.3em] text-white">
             KUALA LUMPUR · DECEMBER 2026
           </div>
         </div>
 
         {/* Liner-notes spread */}
         <div className="relative mt-10 grid gap-6 md:mt-16 lg:grid-cols-12 lg:gap-x-10">
-          <p aria-hidden className="absolute -left-2 top-6 hidden origin-top-left translate-y-full -rotate-90 whitespace-nowrap font-mono text-[9px] tracking-[0.32em] text-[#8A7773] lg:block">
+          <p aria-hidden className="absolute -left-2 top-6 hidden origin-top-left translate-y-full -rotate-90 whitespace-nowrap font-mono text-[10px] tracking-[0.3em] text-[#705F5B] lg:block">
             01 — CIPPY WINTER — EP 01
           </p>
           <img src="/assets/winter01/g-mood-fur.webp" alt="" className="block w-full lg:col-span-6 lg:col-start-2" />
           <div className="flex flex-col lg:col-span-5">
-            <p className="font-mono text-[10px] tracking-[0.3em] text-[#392a27]">
+            <p className="font-mono text-[11px] tracking-[0.28em] text-[#392a27]">
               EP. 01 <span className="mx-2 text-[#C99FA5]">·</span>
               {Array.from({ length: WINTER_PIECES.length + moreWinter.length }, (_, i) => String(i + 1).padStart(2, '0')).map(n => <span key={n} className="mr-3">{n}</span>)}
             </p>
@@ -164,7 +164,7 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
                 ? '马来西亚没有冬天，可我们会飞去看雪，也想在照片里好看。这一季，Cippy 把冬天带回来。'
                 : 'Malaysia has no winter, yet we fly off to see snow and want to look lovely in every photo. This season, Cippy brings winter home.'}
             </p>
-            <dl className="mt-8 grid grid-cols-2 gap-y-4 font-mono text-[10px] tracking-[0.2em] text-[#392a27] lg:mt-auto lg:text-right">
+            <dl className="mt-8 grid grid-cols-2 gap-y-4 font-mono text-[11px] tracking-[0.18em] text-[#392a27] lg:mt-auto lg:text-right">
               {[
                 [zh ? '发布' : 'RELEASE', '12 · 2026'],
                 [zh ? '版型' : 'FIT', zh ? '均码 · 小个子友好' : 'FREESIZE · PETITE'],
@@ -173,7 +173,7 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
               ].map(([k, v]) => (
                 <div key={k} className="lg:col-span-2">
                   <dt className="font-semibold text-[#9E6F76]">{k}</dt>
-                  <dd className="mt-1 text-[#705F5B]">{v}</dd>
+                  <dd className="mt-1 text-[#5b4a46]">{v}</dd>
                 </div>
               ))}
             </dl>
@@ -189,7 +189,7 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
                   <img src={src} alt={alt} loading="lazy"
                     className={`block w-full object-cover ${full ? 'h-auto' : 'aspect-[4/5]'}`} />
                 </button>
-                <figcaption className={script ? 'cippy-script mt-1.5 text-center text-[19px] leading-none text-[#B98A91]' : 'mt-2 text-[12px] leading-snug text-[#392a27]'}>{label}</figcaption>
+                <figcaption className={script ? 'cippy-script mt-1.5 whitespace-nowrap text-center text-[19px] leading-none text-[#9E6F76]' : 'mt-2 text-[13px] leading-snug text-[#392a27]'}>{label}</figcaption>
               </figure>
             );
             const pieceLabel = (piece: WinterPiece) => (
@@ -198,7 +198,7 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
                 <span className="shrink-0 text-[#705F5B]">RM {piece.price}</span>
               </span>
             );
-            const small = (n: string, text: string) => <><span className="mr-1 text-[#C99FA5]">{n}</span><span className="text-[#705F5B]">{text}</span></>;
+            const small = (n: string, text: string) => <><span className="mr-1 text-[#C99FA5]">{n}</span><span className="text-[#5b4a46]">{text}</span></>;
             const d = (i: number) => { const x = DETAILS[i]; const p = pieceOf(x.pieceId); return tile(x.src, zh ? x.zh : x.en, small(num(p), zh ? x.zh : x.en), () => open(liveIdOf(p))); };
             const m = (i: number, full = false) => tile(MOODS[i].src, '', zh ? MOODS[i].zh : MOODS[i].en, undefined, full, true);
             const pair = (l: React.ReactNode, r: React.ReactNode) => <div className="grid grid-cols-2 gap-3">{l}{r}</div>;
@@ -240,13 +240,13 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
 
         <div className="mt-6 text-center md:mt-8">
           <div className="mx-auto mb-6 h-px w-16 bg-[#C99FA5]" />
-          <p className="text-[12px] tracking-[0.06em] text-[#705F5B]">
+          <p className="text-[13px] tracking-[0.04em] text-[#5b4a46]">
             {zh ? '在马来西亚也买得到 · 出片 · 保暖不臃肿' : 'sourced for Malaysia · made for photos · warm, never bulky'}
           </p>
           <button type="button" onClick={onBrowseAll} className="cippy-teaser-btn-primary mt-5">
             {zh ? '逛冬季系列' : 'Shop the Winter Collection'}
           </button>
-          <p className="mt-3 text-[11px] text-[#8A7773]">
+          <p className="mt-3 text-[12px] text-[#5b4a46]">
             {zh ? '全部预购 · 付款后约 7–21 个工作日发货' : 'All preorder · ships in about 7–21 working days'}
           </p>
         </div>
