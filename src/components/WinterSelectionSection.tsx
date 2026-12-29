@@ -82,7 +82,7 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
           <span className="shrink-0 text-[12px] text-[#705F5B]">RM {piece.price}</span>
         </figcaption>
         <span className="mt-1 block px-0.5 text-[10px] font-semibold tracking-[0.16em] text-[#9E6F76]">
-          {zh ? '预购 · 均码' : 'PREORDER · FREESIZE'}
+          {zh ? '现货 1 件 · 均码' : 'IN STOCK · FREESIZE'}
         </span>
       </button>
     </figure>
@@ -179,7 +179,7 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
                 [zh ? '发布' : 'RELEASE', '12 · 2026'],
                 [zh ? '版型' : 'FIT', zh ? '均码 · 小个子友好' : 'FREESIZE · PETITE'],
                 [zh ? '发货' : 'SHIPS', zh ? '7–21 个工作日' : '7–21 WORKING DAYS'],
-                [zh ? '方式' : 'FORMAT', zh ? '预购' : 'PREORDER'],
+                [zh ? '方式' : 'FORMAT', zh ? '现货 / 预购' : 'IN STOCK / PREORDER'],
               ].map(([k, v]) => (
                 <div key={k} className="lg:col-span-2">
                   <dt className="font-semibold text-[#9E6F76]">{k}</dt>
@@ -221,7 +221,7 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
               </>
             );
           })()}
-          <p className="text-center text-[10px] font-semibold tracking-[0.16em] text-[#9E6F76]">{zh ? '全部预购 · 均码' : 'ALL PREORDER · FREESIZE'}</p>
+          <p className="text-center text-[10px] font-semibold tracking-[0.16em] text-[#9E6F76]">{zh ? '两件套现货 1 件 · 均码' : '2-PIECE SET: 1 IN STOCK · FREESIZE'}</p>
         </div>
 
         <div className="hidden lg:block">
@@ -268,7 +268,7 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
             {zh ? '逛冬季系列' : 'Shop the Winter Collection'}
           </button>
           <p className="mt-3 text-[12px] text-[#5b4a46]">
-            {zh ? '全部预购 · 付款后约 7–21 个工作日发货' : 'All preorder · ships in about 7–21 working days'}
+            {zh ? '现货 1–3 个工作日发货 · 预购约 7–21 个工作日' : 'In stock ships in 1–3 working days · preorder in about 7–21'}
           </p>
         </div>
 
