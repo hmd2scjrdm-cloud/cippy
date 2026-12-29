@@ -2141,7 +2141,7 @@ export default function App() {
                         {lang === 'zh' ? '当前筛选暂无商品。' : 'No matching pieces found.'}
                       </div>
                     ) : (
-                      <div className="cippy-arrivals-grid mx-auto grid max-w-4xl grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 lg:gap-x-10 lg:gap-y-14">
+                      <div className="cippy-arrivals-grid grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-7 sm:gap-x-5 lg:gap-x-6 lg:gap-y-10">
                         {sortedProducts.map((prod) => (
                           <ProductCard
                             key={prod.id}

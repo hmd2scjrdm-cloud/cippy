@@ -237,23 +237,26 @@ export default function ProductDetailModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#FFFDFB]" role="dialog" aria-modal="true">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#FFFDFB] sm:flex sm:items-center sm:justify-center sm:bg-zinc-950/40 sm:p-6 sm:backdrop-blur-md" role="dialog" aria-modal="true">
+      {/* Desktop: click outside to close */}
+      <div className="absolute inset-0 hidden sm:block" onClick={onClose} />
 
       {/* Main Container */}
-      <div className="relative mx-auto flex w-full max-w-5xl flex-col bg-[#FFFDFB] pt-14 md:flex-row md:pt-16 animate-fade-in">
+      <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col bg-[#FFFDFB] pt-14 animate-fade-in sm:max-w-4xl sm:overflow-hidden sm:rounded-[24px] sm:border sm:border-[#E7DDD6] sm:pt-0 sm:shadow-2xl md:max-h-[85vh] md:flex-row">
         
         {/* Close Button */}
         <button
           onClick={onClose}
           aria-label={tx('Close product details', '关闭商品详情')}
-          className="fixed left-0 right-0 top-0 z-20 flex items-center gap-2 border-b border-[#E7DDD6] bg-[#FFFDFB]/95 px-4 py-3 text-[14px] text-[#392A27] backdrop-blur-sm"
+          className="fixed left-0 right-0 top-0 z-20 flex items-center gap-2 border-b border-[#E7DDD6] bg-[#FFFDFB]/95 px-4 py-3 text-[14px] text-[#392A27] backdrop-blur-sm sm:absolute sm:left-auto sm:right-4 sm:top-4 sm:rounded-full sm:border sm:p-2"
         >
-          <ArrowLeft className="w-5 h-5" />
-          <span>{tx('Back', '返回')}</span>
+          <ArrowLeft className="w-5 h-5 sm:hidden" />
+          <X className="hidden w-5 h-5 sm:block" />
+          <span className="sm:hidden">{tx('Back', '返回')}</span>
         </button>
 
         {/* Left Side: Images Gallery */}
-        <div className="w-full md:w-1/2 bg-[#FAF6F4] p-4 sm:p-6 flex flex-col md:sticky md:top-16 md:self-start md:border-r md:border-[#E7DDD6]">
+        <div className="w-full md:w-1/2 bg-[#FAF6F4] p-4 sm:p-6 flex flex-col md:max-h-full md:overflow-y-auto md:border-r md:border-[#E7DDD6]">
           <div className="space-y-4">
             {/* Primary Image Viewer */}
             <div className="aspect-[3/4] w-full rounded-2xl overflow-hidden bg-[#F7F3EC] border border-[#E7DDD6] relative flex items-center justify-center">
@@ -306,7 +309,7 @@ export default function ProductDetailModal({
         </div>
 
         {/* Right Side: Details & Interaction */}
-        <div className="w-full md:w-1/2 p-5 sm:p-8 flex flex-col space-y-6 pb-16">
+        <div className="w-full md:w-1/2 p-5 sm:p-8 flex flex-col space-y-6 pb-16 sm:pb-8 md:max-h-full md:overflow-y-auto">
           <div className="space-y-5">
             {/* Title Block */}
             <div className="space-y-1.5 border-b border-[#E7DDD6] pb-4">
