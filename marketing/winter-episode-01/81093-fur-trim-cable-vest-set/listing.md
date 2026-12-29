@@ -3,7 +3,7 @@
 - 中文名称: 毛毛领麻花马甲 + 内搭针织两件套
 - English Name: Fur-Trim Cable Vest & Ribbed Knit Top Set
 - 系列: Cippy Winter
-- 售价: RM 95 (suggested; confirm)
+- 售价: RM 98
 - 进货价: RMB 78 (admin only, never in the description)
 - 内部备注: 81093 (admin only)
 - 颜色: 红色 Red · 咖啡色 Coffee · 灰色 Grey · 白色 White

@@ -3,7 +3,7 @@
 - 中文名称: 不规则高领麻花斗篷 + 毛衣内搭套装
 - English Name: Cable-Knit Turtleneck Cape & Knit Top Set
 - 系列: Cippy Winter
-- 售价: RM 95 (suggested; confirm)
+- 售价: RM 98
 - 进货价: RMB 78 (admin only, never in the description)
 - 内部备注: 81068 (admin only)
 - 颜色: 红色 Red · 咖啡色 Coffee · 杏色 Apricot · 燕麦色 Oat
