@@ -239,7 +239,7 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
         </div>
 
         {moreWinter.length > 0 && (
-          <div className="mt-14 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-8">
+          <div className="mx-auto mt-14 grid max-w-4xl grid-cols-2 gap-x-4 gap-y-10 lg:gap-x-10">
             {moreWinter.map((p, i) => (
               <button key={p.id} type="button" onClick={() => open(p.id)} className="group block text-left">
                 <div className={MAT}>

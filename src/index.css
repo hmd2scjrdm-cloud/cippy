@@ -1317,3 +1317,8 @@ textarea {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--theme-scrollbar-thumb-hover, #C99FA5);
 }
+
+/* Storefront scaled up 20% so text and photos read comfortably on phones. */
+#root {
+  zoom: 1.2;
+}

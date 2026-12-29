@@ -2030,14 +2030,19 @@ export default function App() {
                     onPick={(v) => setSeason(v)}
                   />
                   {/* Season switcher: Winter and Summer are separate pages */}
-                  <div className="mx-auto flex max-w-[1380px] justify-center gap-2 px-4 pt-4" role="tablist" aria-label={lang === 'zh' ? '选择季节' : 'Choose season'}>
-                    {(['winter', 'summer'] as const).map(v => (
-                      <button key={v} type="button" role="tab" aria-selected={(season ?? 'summer') === v} onClick={() => setSeason(v)}
-                        className={`rounded-full px-5 py-2 text-[12px] font-semibold tracking-[0.14em] transition-colors ${(season ?? 'summer') === v ? 'bg-[#392a27] text-[#f7f3ec]' : 'border border-[#d8ccc4] text-[#5b4a46] hover:border-[#392a27]'}`}>
-                        {v === 'winter' ? (lang === 'zh' ? '冬季 WINTER' : 'WINTER') : (lang === 'zh' ? '夏季日常 SUMMER' : 'SUMMER')}
-                      </button>
-                    ))}
-                  </div>
+                  <nav className="mx-auto flex max-w-[1380px] items-baseline justify-center gap-7 px-4 pb-1 pt-5" role="tablist" aria-label={lang === 'zh' ? '选择季节' : 'Choose season'}>
+                    {(['winter', 'summer'] as const).map(v => {
+                      const active = (season ?? 'summer') === v;
+                      return (
+                        <button key={v} type="button" role="tab" aria-selected={active} onClick={() => setSeason(v)}
+                          style={{ fontSize: 32, lineHeight: 1 }}
+                          className={`cippy-script relative pb-1.5 transition-colors ${active ? 'text-[#392a27]' : 'text-[#392a27]/35 hover:text-[#392a27]/70'}`}>
+                          {v === 'winter' ? 'Winter' : 'Summer'}
+                          <span aria-hidden className={`absolute inset-x-1 -bottom-0.5 h-px bg-[#C99FA5] transition-opacity ${active ? 'opacity-100' : 'opacity-0'}`} />
+                        </button>
+                      );
+                    })}
+                  </nav>
 
                   {season === 'winter' ? (
                   <>
@@ -2405,7 +2410,7 @@ export default function App() {
                         {lang === 'zh' ? '当前筛选暂无商品。' : 'No matching pieces found.'}
                       </div>
                     ) : (
-                      <div className="cippy-arrivals-grid grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-7 sm:gap-x-5 lg:gap-x-6 lg:gap-y-10">
+                      <div className="cippy-arrivals-grid mx-auto grid max-w-4xl grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 lg:gap-x-10 lg:gap-y-14">
                         {sortedProducts.map((prod) => (
                           <ProductCard
                             key={prod.id}

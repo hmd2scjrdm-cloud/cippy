@@ -35,9 +35,9 @@ export default function SeasonPicker({ lang, show, onPick }: SeasonPickerProps) 
     <button type="button" onClick={() => choose(season)} className="group relative block overflow-hidden text-left">
       <img src={img} alt="" className="block aspect-[3/4] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
       <div className="absolute inset-0 bg-gradient-to-t from-[#392a27]/60 via-transparent to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 p-4 text-[#fbf7f1]">
-        <div className="cippy-script text-[40px] leading-none md:text-[52px]">{title}</div>
-        <div className="mt-1 text-[12px] tracking-[0.06em] text-white/90">{sub}</div>
+      <div className="absolute inset-x-0 bottom-0 p-3 text-[#fbf7f1]">
+        <div className="cippy-script leading-none" style={{ fontSize: 34 }}>{title}</div>
+        <div className="mt-1 text-[11px] tracking-[0.04em] text-white/90">{sub}</div>
       </div>
     </button>
   );
