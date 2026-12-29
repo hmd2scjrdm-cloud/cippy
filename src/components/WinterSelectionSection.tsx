@@ -11,13 +11,6 @@ interface WinterPiece {
 // Product names here must match the names used in admin so the card can open the live product.
 const WINTER_PIECES: WinterPiece[] = [
   {
-    id: 'fur-collar-knit',
-    titleEn: 'Faux-Fur Collar Wool-Blend Cardigan',
-    titleZh: '大翻领环保毛毛毛衣',
-    price: 102,
-    image: '/assets/winter01/g-cover-fur.webp',
-  },
-  {
     id: 'pink-lace-knit-set',
     titleEn: 'Lace Cami & V-Neck Knit 2-Piece Set',
     titleZh: '钩花蕾丝背心 + 毛衣罩衫两件套',
@@ -28,7 +21,6 @@ const WINTER_PIECES: WinterPiece[] = [
 
 // Close-up details: clean texture shots that keep shop clutter out of the moodboard.
 const DETAILS = [
-  { pieceId: 'fur-collar-knit', src: '/assets/winter01/g-detail-fur-collar.webp', en: 'cloud-soft faux-fur collar', zh: '云朵一样的毛毛领' },
   { pieceId: 'pink-lace-knit-set', src: '/assets/winter01/g-detail-pink-lace.webp', en: 'lace that peeks out', zh: '若隐若现的钩花蕾丝' },
   { pieceId: 'pink-lace-knit-set', src: '/assets/winter01/g-detail-pink-knit.webp', en: 'fluffy, never bulky', zh: '软糯却不臃肿' },
 ];
@@ -61,7 +53,7 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
     p => /winter|冬/i.test(p.series || '') && !WINTER_PIECES.some(piece => matches(p, piece)) && p.imageUrl
   );
 
-  const [fur, pink] = WINTER_PIECES;
+  const [pink] = WINTER_PIECES;
   const num = (piece: WinterPiece) => String(WINTER_PIECES.indexOf(piece) + 1).padStart(2, '0');
   const pieceOf = (id: string) => WINTER_PIECES.find(p => p.id === id)!;
 
@@ -203,11 +195,9 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
             const pair = (l: React.ReactNode, r: React.ReactNode) => <div className="grid grid-cols-2 gap-3">{l}{r}</div>;
             return (
               <>
-                {tile(fur.image, zh ? fur.titleZh : fur.titleEn, pieceLabel(fur), () => open(liveIdOf(fur)), true)}
+                {tile(pink.image, zh ? pink.titleZh : pink.titleEn, pieceLabel(pink), () => open(liveIdOf(pink)), true)}
                 {pair(d(0), d(1))}
                 <div className="mx-auto w-2/3">{m(1)}</div>
-                {tile(pink.image, zh ? pink.titleZh : pink.titleEn, pieceLabel(pink), () => open(liveIdOf(pink)), true)}
-                <div className="mx-auto w-2/3">{d(2)}</div>
               </>
             );
           })()}
@@ -215,20 +205,14 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
         </div>
 
         <div className="hidden lg:block">
-        {/* Chapter one: the fur collar cardigan */}
-        <div className="mt-10 grid grid-cols-2 items-start gap-x-4 gap-y-8 md:mt-14 lg:grid-cols-12 lg:gap-x-8">
-          <Cover piece={fur} className="col-span-2 lg:col-span-5" />
-          <div className="col-span-2 grid grid-cols-2 gap-x-4 gap-y-8 lg:col-span-7 lg:gap-x-8 lg:pt-16">
-            <Detail index={0} className="col-span-1" />
-            <Detail index={1} className="col-span-1 lg:mt-12" />
-          </div>
-        </div>
-
-        {/* Chapter two: the lace & knit set */}
-        <div className="mt-12 grid grid-cols-2 items-start gap-x-4 gap-y-8 md:mt-20 lg:grid-cols-12 lg:gap-x-8">
+        {/* The lace & knit set */}
+        <div className="mt-10 grid grid-cols-2 items-start gap-x-4 gap-y-8 md:mt-20 lg:grid-cols-12 lg:gap-x-8">
           <Mood index={1} className="col-span-1 lg:col-span-3 lg:mt-24" />
           <Cover piece={pink} className="col-span-1 lg:col-span-5" />
-          <Detail index={2} className="col-span-2 mx-auto w-2/3 lg:col-span-4 lg:mt-40 lg:w-full" />
+          <div className="col-span-2 grid grid-cols-2 gap-x-4 gap-y-8 lg:col-span-4 lg:grid-cols-1 lg:pt-10">
+            <Detail index={0} className="col-span-1" />
+            <Detail index={1} className="col-span-1" />
+          </div>
         </div>
 
 
