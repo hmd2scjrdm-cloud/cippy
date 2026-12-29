@@ -42,13 +42,6 @@ const MOODS = [
   { src: '/assets/winter01/g-mood-bridge.webp', en: 'first snow, somewhere far', zh: '在远方，遇见初雪' },
 ];
 
-// More Winter Ep. 01 pieces; names and prices get added once they are listed in admin.
-const COMING = [
-  { src: '/assets/winter01/g-b2-01-fur-trim-cable-vest.webp', en: 'Fur-trim cable knit vest', zh: '毛毛边麻花针织背心' },
-  { src: '/assets/winter01/g-b2-02-contrast-collar-knits.webp', en: 'Contrast-collar V-neck knit', zh: '撞色翻领 V 领毛衣' },
-  { src: '/assets/winter01/g-b2-03-knit-mini-skirts.webp', en: 'Contrast-hem knit mini skirt', zh: '撞色边针织短裙' },
-  { src: '/assets/winter01/g-b2-05-ribbed-v-neck-knits.webp', en: 'Ribbed V-neck knit top', zh: '螺纹 V 领针织上衣' },
-];
 
 interface WinterSelectionSectionProps {
   lang: 'en' | 'zh';
@@ -164,7 +157,7 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
           <div className="flex flex-col lg:col-span-5">
             <p className="font-mono text-[10px] tracking-[0.3em] text-[#392a27]">
               EP. 01 <span className="mx-2 text-[#C99FA5]">·</span>
-              {['01', '02', '03', '04', '05', '06'].map(n => <span key={n} className="mr-3">{n}</span>)}
+              {Array.from({ length: WINTER_PIECES.length + moreWinter.length }, (_, i) => String(i + 1).padStart(2, '0')).map(n => <span key={n} className="mr-3">{n}</span>)}
             </p>
             <p className="mt-5 text-[15px] leading-relaxed text-[#392a27]">
               {zh
@@ -208,7 +201,6 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
             const small = (n: string, text: string) => <><span className="mr-1 text-[#C99FA5]">{n}</span><span className="text-[#705F5B]">{text}</span></>;
             const d = (i: number) => { const x = DETAILS[i]; const p = pieceOf(x.pieceId); return tile(x.src, zh ? x.zh : x.en, small(num(p), zh ? x.zh : x.en), () => open(liveIdOf(p))); };
             const m = (i: number, full = false) => tile(MOODS[i].src, '', zh ? MOODS[i].zh : MOODS[i].en, undefined, full, true);
-            const c = (i: number) => tile(COMING[i].src, zh ? COMING[i].zh : COMING[i].en, small(String(WINTER_PIECES.length + i + 1).padStart(2, '0'), zh ? COMING[i].zh : COMING[i].en), onBrowseAll);
             const pair = (l: React.ReactNode, r: React.ReactNode) => <div className="grid grid-cols-2 gap-3">{l}{r}</div>;
             return (
               <>
@@ -216,9 +208,7 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
                 {pair(d(0), d(3))}
                 {pair(d(1), m(1))}
                 {tile(pink.image, zh ? pink.titleZh : pink.titleEn, pieceLabel(pink), () => open(liveIdOf(pink)), true)}
-                {pair(d(2), c(0))}
-                {pair(c(1), c(2))}
-                {tile(COMING[3].src, zh ? COMING[3].zh : COMING[3].en, small('06', zh ? COMING[3].zh : COMING[3].en), onBrowseAll, true)}
+                {d(2)}
               </>
             );
           })()}
@@ -243,17 +233,6 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
           <Detail index={2} className="col-span-2 mx-auto w-2/3 lg:col-span-4 lg:mt-40 lg:w-full" />
         </div>
 
-        {/* More pieces from the same episode, woven into the same board */}
-        <div className="mt-12 grid grid-cols-2 items-start gap-x-4 gap-y-8 md:mt-20 lg:grid-cols-12 lg:gap-x-8">
-          {COMING.map((c, i) => (
-            <figure key={c.src} className={`m-0 ${['lg:col-span-4', 'lg:col-span-3 lg:mt-20', 'lg:col-span-5 lg:mt-8', 'lg:col-span-4 lg:col-start-5'][i]}`}>
-              <img src={c.src} alt={zh ? c.zh : c.en} loading="lazy" className="block h-auto w-full" />
-              <figcaption className="mt-2 px-0.5 text-[12px] text-[#392a27]">
-                <span className="mr-1.5 text-[#C99FA5]">{String(WINTER_PIECES.length + i + 1).padStart(2, '0')}</span>{zh ? c.zh : c.en}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
 
         </div>
 
