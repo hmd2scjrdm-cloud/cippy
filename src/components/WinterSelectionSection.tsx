@@ -34,6 +34,12 @@ const MOODS = [
 ];
 
 
+// Mirror selfies (faces covered by the phone), linked to their product.
+const SELFIES = [
+  { src: '/assets/products/cable-cape-set/05.webp', product: 'Cable-Knit Turtleneck Cape & Knit Top Set', en: 'oat cape, worn', zh: '燕麦色斗篷上身' },
+  { src: '/assets/products/fur-trim-vest-set/06.webp', product: 'Fur-Trim Cable Vest & Ribbed Knit Top Set', en: 'red fur-trim vest, worn', zh: '红色毛毛领马甲上身' },
+];
+
 interface WinterSelectionSectionProps {
   lang: 'en' | 'zh';
   liveProducts?: { id: string; name: string; cnName?: string; price?: number; imageUrl?: string; series?: string }[];
@@ -114,6 +120,19 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
     );
   };
 
+  const Selfie = ({ index, className }: { index: number; className: string }) => {
+    const x = SELFIES[index];
+    const id = liveProducts.find(p => p.name === x.product)?.id;
+    return (
+      <figure className={`m-0 ${className}`}>
+        <button type="button" onClick={() => open(id)} className="group block w-full text-left">
+          <div className="overflow-hidden"><img src={x.src} alt={zh ? x.zh : x.en} loading="lazy" className="block aspect-[3/5] w-full object-cover transition-transform duration-[900ms] group-hover:scale-[1.03]" /></div>
+          <figcaption className="mt-2 px-0.5 text-[12.5px] text-[#5b4a46]">{zh ? x.zh : x.en}</figcaption>
+        </button>
+      </figure>
+    );
+  };
+
   return (
     <section className="cippy-teaser-section !bg-[#f7f3ec]" aria-label="Cippy Winter Collection">
       <div className="mx-auto max-w-6xl py-4 md:py-8">
@@ -178,7 +197,7 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
               <figure className="m-0">
                 <button type="button" onClick={onClick} disabled={!onClick} className="block w-full text-left">
                   <img src={src} alt={alt} loading="lazy"
-                    className={`block w-full object-cover ${full ? 'h-auto' : 'aspect-[4/5]'}`} />
+                    className={`block w-full object-cover ${full ? "h-auto" : "aspect-[3/5]"}`} />
                 </button>
                 <figcaption className={script ? 'cippy-script mt-1.5 whitespace-nowrap text-center text-[19px] leading-none text-[#9E6F76]' : 'mt-2 text-[13px] leading-snug text-[#392a27]'}>{label}</figcaption>
               </figure>
@@ -192,11 +211,12 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
             const small = (n: string, text: string) => <><span className="mr-1 text-[#C99FA5]">{n}</span><span className="text-[#5b4a46]">{text}</span></>;
             const d = (i: number) => { const x = DETAILS[i]; const p = pieceOf(x.pieceId); return tile(x.src, zh ? x.zh : x.en, small(num(p), zh ? x.zh : x.en), () => open(liveIdOf(p))); };
             const m = (i: number, full = false) => tile(MOODS[i].src, '', zh ? MOODS[i].zh : MOODS[i].en, undefined, full, true);
+            const sf = (i: number) => { const x = SELFIES[i]; const id = liveProducts.find(p => p.name === x.product)?.id; return tile(x.src, '', <span className="text-[#5b4a46]">{zh ? x.zh : x.en}</span>, () => open(id)); };
             const pair = (l: React.ReactNode, r: React.ReactNode) => <div className="grid grid-cols-2 gap-3">{l}{r}</div>;
             return (
               <>
                 {tile(pink.image, zh ? pink.titleZh : pink.titleEn, pieceLabel(pink), () => open(liveIdOf(pink)), true)}
-                {pair(d(0), d(1))}
+                {pair(sf(0), sf(1))}
                 <div className="mx-auto w-2/3">{m(1)}</div>
               </>
             );
@@ -209,9 +229,9 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
         <div className="mt-10 grid grid-cols-2 items-start gap-x-4 gap-y-8 md:mt-20 lg:grid-cols-12 lg:gap-x-8">
           <Mood index={1} className="col-span-1 lg:col-span-3 lg:mt-24" />
           <Cover piece={pink} className="col-span-1 lg:col-span-5" />
-          <div className="col-span-2 grid grid-cols-2 gap-x-4 gap-y-8 lg:col-span-4 lg:grid-cols-1 lg:pt-10">
-            <Detail index={0} className="col-span-1" />
-            <Detail index={1} className="col-span-1" />
+          <div className="col-span-2 grid grid-cols-2 gap-x-4 gap-y-8 lg:col-span-4 lg:pt-10">
+            <Selfie index={0} className="col-span-1" />
+            <Selfie index={1} className="col-span-1 lg:mt-16" />
           </div>
         </div>
 
