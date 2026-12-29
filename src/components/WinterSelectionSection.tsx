@@ -228,10 +228,10 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
                       className="h-full w-full object-cover transition-transform duration-[900ms] group-hover:scale-[1.025]" />
                   </div>
                 </div>
-                <span className="mt-3 flex items-baseline justify-between gap-3 px-0.5 text-[13px] text-[#392a27]">
-                  <span><span className="mr-1.5 text-[#C99FA5]">{String(WINTER_PIECES.length + i + 1).padStart(2, '0')}</span>{zh ? p.cnName || p.name : p.name}</span>
-                  {p.price ? <span className="shrink-0 text-[12px] text-[#705F5B]">RM {p.price}</span> : null}
+                <span className="mt-2.5 block px-0.5 text-[13px] leading-snug text-[#392a27]">
+                  <span className="mr-1.5 text-[#C99FA5]">{String(WINTER_PIECES.length + i + 1).padStart(2, '0')}</span>{zh ? p.cnName || p.name : p.name}
                 </span>
+                {p.price ? <span className="mt-1 block px-0.5 text-[12.5px] font-medium text-[#5b4a46]">RM {p.price}</span> : null}
               </button>
             ))}
           </div>
