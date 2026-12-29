@@ -15,6 +15,6 @@
 - EN: An asymmetric cable-knit turtleneck cape layered over a slim knit top. Instant layers in one outfit; wear the cape alone over shirts and dresses too.
 
 ## 照片
-- 01-red-front.jpg (cover) · 02-oat-front.jpg · 03-red-back.jpg · 04-turtleneck-detail.jpg
+- 01-red-front.jpg (cover) · 02-oat-front.jpg · 03-red-back.jpg · 04-turtleneck-detail.jpg · 07-oat-mirror-selfie.jpg
 - 05-colors-internal.jpg: has Chinese colour labels, internal reference only, do not upload
 - 06-on-model.jpg: shows faces, skip if keeping the "below the chin" rule
