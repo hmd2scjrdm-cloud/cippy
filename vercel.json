@@ -89,18 +89,6 @@
         {
           "type": "query",
           "key": "product",
-          "value": "0ed9bf5b-7ba3-4043-9feb-52b7bfa899e5"
-        }
-      ],
-      "destination": "/products/cream-high-waist-pleated-mini-skirt-0ed9bf5b",
-      "permanent": true
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "query",
-          "key": "product",
           "value": "d25234bb-2815-4000-84d0-5f25d3a7e89a"
         }
       ],
@@ -113,22 +101,10 @@
         {
           "type": "query",
           "key": "product",
-          "value": "f9e692ce-c96c-4e15-87d4-05707343fa4b"
+          "value": "0ed9bf5b-7ba3-4043-9feb-52b7bfa899e5"
         }
       ],
-      "destination": "/products/black-polka-dot-a-line-mini-skirt-f9e692ce",
-      "permanent": true
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "query",
-          "key": "product",
-          "value": "4d717821-2653-4b3d-ae23-0011d1cc453a"
-        }
-      ],
-      "destination": "/products/cable-knit-turtleneck-cape-and-knit-top-set-4d717821",
+      "destination": "/products/cream-high-waist-pleated-mini-skirt-0ed9bf5b",
       "permanent": true
     },
     {
@@ -149,10 +125,34 @@
         {
           "type": "query",
           "key": "product",
+          "value": "f9e692ce-c96c-4e15-87d4-05707343fa4b"
+        }
+      ],
+      "destination": "/products/black-polka-dot-a-line-mini-skirt-f9e692ce",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "product",
           "value": "48ace1d2-19cd-4b58-bd53-750d22f7eaab"
         }
       ],
       "destination": "/products/fur-trim-cable-vest-and-ribbed-knit-top-set-48ace1d2",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "product",
+          "value": "4d717821-2653-4b3d-ae23-0011d1cc453a"
+        }
+      ],
+      "destination": "/products/cable-knit-turtleneck-cape-and-knit-top-set-4d717821",
       "permanent": true
     },
     {
