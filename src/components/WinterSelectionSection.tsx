@@ -136,7 +136,7 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
   };
 
   return (
-    <section className="cippy-teaser-section !bg-[#f7f3ec]" aria-label="Cippy Winter Collection">
+    <section className="cippy-teaser-section cippy-season-grade !bg-[#f7f3ec]" aria-label="Cippy Winter Collection">
       <div className="mx-auto max-w-6xl py-4 md:py-8">
         {/* Opening spread: full-bleed film photo with the title written across it */}
         <div className="relative -mt-4 overflow-hidden md:-mt-8" style={{ marginInline: 'calc(-1 * clamp(16px, 4vw, 64px))' }}>

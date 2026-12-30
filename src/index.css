@@ -1393,3 +1393,10 @@ textarea {
 /* One sans-serif family for UI text: navigation, product names, prices, buttons and stock labels. */
 .cippy-editorial-catalog select,
 .cippy-editorial-catalog input { font-family: var(--font-sans); }
+
+/* Summer / Winter pages: one shared warm, slightly faded cream tone on every photo so the edits
+   read as one set. Files already graded the same way (g-*.webp) are left as they are, and the
+   product page keeps true colours. */
+.cippy-season-grade img:not([src*="/g-"]):not([src*="cippy-logo"]) {
+  filter: saturate(0.82) sepia(0.12) contrast(0.92) brightness(1.03);
+}
