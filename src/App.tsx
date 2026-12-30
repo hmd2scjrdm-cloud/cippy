@@ -11,9 +11,25 @@ import ProductDetailModal from './components/ProductDetailModal';
 import Vol01TeaserSection from './components/Vol01TeaserSection';
 import WinterSelectionSection from './components/WinterSelectionSection';
 import SeasonPicker from './components/SeasonPicker';
+import HomeFaq from './components/HomeFaq';
 import { supabase } from './lib/supabase';
 import { opt, optAll } from './lib/optimizeImage';
-import { loadSiteConfig } from './lib/siteConfig';
+import { loadSiteConfig, useSiteConfig } from './lib/siteConfig';
+import { parseSeoPath, productPath, collectionPath, idMatchesPrefix, homeFaqs, BRAND_INTRO } from './lib/seoShared.js';
+
+// Builds a same-site URL for a clean path while keeping the shopper's language and season.
+const seoUrl = (path: string, extra: Record<string, string> = {}) => {
+  const current = new URLSearchParams(window.location.search);
+  const next = new URLSearchParams();
+  for (const key of ['lang', 'season']) {
+    const v = current.get(key);
+    if (v) next.set(key, v);
+  }
+  for (const [k, v] of Object.entries(extra)) next.set(k, v);
+  const qs = next.toString();
+  return `${path}${qs ? `?${qs}` : ''}`;
+};
+const routeNow = () => parseSeoPath(window.location.pathname) as { productIdPrefix?: string; collection?: string };
 import { loadSiteContent, useSiteContent, homeImage } from './lib/siteContent';
 import { applyContentOverrides } from './lib/contentWalk';
 import { containsChinese, specLabel } from './lib/productLocalization';
@@ -434,11 +450,11 @@ export default function App() {
   
   // Category filter state
   const [selectedCategory, setSelectedCategory] = useState<CatalogCategory>(() => {
-    const category = new URLSearchParams(window.location.search).get('collection') as CatalogCategory;
+    const category = (routeNow().collection || new URLSearchParams(window.location.search).get('collection')) as CatalogCategory;
     return catalogCategories.includes(category) ? category : 'all';
   });
   const [collectionOpen, setCollectionOpen] = useState(() =>
-    new URLSearchParams(window.location.search).has('collection') || new URLSearchParams(window.location.search).has('q')
+    !routeNow().collection && (new URLSearchParams(window.location.search).has('collection') || new URLSearchParams(window.location.search).has('q'))
   );
   const [productSearchQuery, setProductSearchQuery] = useState(() => new URLSearchParams(window.location.search).get('q') || '');
   const [sortBy, setSortBy] = useState<'newest' | 'price-asc' | 'price-desc' | 'best-sellers'>('newest');
@@ -451,10 +467,7 @@ export default function App() {
     setSelectedCategory(category);
     setSelectedProduct(null);
     setProductSearchQuery('');
-    const url = new URL(window.location.href);
-    url.searchParams.delete('product');
-    url.searchParams.set('collection', category);
-    window.history.pushState({}, '', url);
+    window.history.pushState({}, '', seoUrl(collectionPath(category)));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -462,10 +475,7 @@ export default function App() {
     setActiveTab('rtw');
     setCollectionOpen(false);
     setSelectedProduct(null);
-    const url = new URL(window.location.href);
-    url.searchParams.delete('collection');
-    url.searchParams.delete('product');
-    window.history.pushState({}, '', url);
+    window.history.pushState({}, '', seoUrl('/'));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -478,83 +488,105 @@ export default function App() {
   const setSeason = (v: 'winter' | 'summer') => {
     setSeasonState(v);
     setViewAllState(false);
-    const url = new URL(window.location.href);
-    url.searchParams.set('season', v);
-    url.searchParams.delete('view');
-    window.history.pushState({}, '', url);
+    window.history.pushState({}, '', seoUrl('/', { season: v }));
     window.scrollTo({ top: 0 });
   };
   React.useEffect(() => {
     const onPop = () => {
       const v = new URLSearchParams(window.location.search).get('season');
       setSeasonState(v === 'winter' || v === 'summer' ? v : null);
-      setViewAllState(new URLSearchParams(window.location.search).get('view') === 'all');
+      setViewAllState(!!routeNow().collection || new URLSearchParams(window.location.search).get('view') === 'all');
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
-  const [viewAll, setViewAllState] = useState<boolean>(() => typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('view') === 'all');
+  const [viewAll, setViewAllState] = useState<boolean>(() => typeof window !== 'undefined' && (!!routeNow().collection || new URLSearchParams(window.location.search).get('view') === 'all'));
+  const pendingCategoryRef = React.useRef<CatalogCategory | null>(null);
   const goAll = () => {
     setViewAllState(true);
-    const url = new URL(window.location.href);
-    url.searchParams.set('view', 'all');
-    window.history.pushState({}, '', url);
+    const category = pendingCategoryRef.current || selectedCategory || 'all';
+    pendingCategoryRef.current = null;
+    window.history.pushState({}, '', seoUrl(collectionPath(category)));
     window.scrollTo({ top: 0 });
   };
   const leaveAll = () => {
     setViewAllState(false);
-    const url = new URL(window.location.href);
-    url.searchParams.delete('view');
-    window.history.pushState({}, '', url);
+    window.history.pushState({}, '', seoUrl('/'));
     window.scrollTo({ top: 0 });
   };
 
   const selectCollectionCategory = (category: CatalogCategory) => {
     setSelectedCategory(category);
-    const url = new URL(window.location.href);
-    url.searchParams.set('collection', category);
-    window.history.replaceState({}, '', url);
+    pendingCategoryRef.current = category;
+    if (routeNow().collection) window.history.replaceState({}, '', seoUrl(collectionPath(category)));
   };
 
+  // Where "Back" on a product page returns to (the list or page the shopper came from).
+  const productReturnUrlRef = React.useRef<string | null>(null);
   const openProduct = (product: Product) => {
     setSelectedProduct(product);
-    const url = new URL(window.location.href);
-    url.searchParams.delete('collection');
-    url.searchParams.set('product', product.id);
-    window.history.pushState({}, '', url);
+    if (!routeNow().productIdPrefix) productReturnUrlRef.current = window.location.pathname + window.location.search;
+    window.history.pushState({}, '', seoUrl(productPath(product)));
   };
 
   const closeProduct = () => {
     setSelectedProduct(null);
-    const url = new URL(window.location.href);
-    url.searchParams.delete('product');
-    url.searchParams.set('collection', selectedCategory);
-    window.history.replaceState({}, '', url);
+    const back = productReturnUrlRef.current || seoUrl(collectionPath(selectedCategory));
+    if (!productReturnUrlRef.current) { setCollectionOpen(false); setViewAllState(true); }
+    productReturnUrlRef.current = null;
+    window.history.replaceState({}, '', back);
+  };
+
+  // Resolve /products/<slug> (and the legacy ?product=<id> link, which is then rewritten to the clean URL).
+  const findRouteProduct = () => {
+    const prefix = routeNow().productIdPrefix;
+    const legacyId = new URLSearchParams(window.location.search).get('product');
+    if (prefix) return dbProducts.find((item) => idMatchesPrefix(item.id, prefix)) || null;
+    if (legacyId) return dbProducts.find((item) => item.id === legacyId) || null;
+    return null;
   };
 
   React.useEffect(() => {
-    const productId = new URLSearchParams(window.location.search).get('product');
-    if (!productId) return;
-    const product = dbProducts.find((item) => item.id === productId);
+    const legacy = new URLSearchParams(window.location.search);
+    // Legacy ?collection= link without a product: move to the clean collection URL (client-side fallback).
+    if (!routeNow().productIdPrefix && !legacy.get('product') && legacy.get('collection') && window.location.pathname === '/') {
+      const category = legacy.get('collection') as CatalogCategory;
+      if (catalogCategories.includes(category) && category !== 'wishlist') {
+        window.history.replaceState({}, '', seoUrl(collectionPath(category)));
+        setViewAllState(true);
+        setCollectionOpen(false);
+      }
+    }
+    const product = findRouteProduct();
     if (product) {
       setSelectedProduct(product);
       setCollectionOpen(true);
       setSelectedCategory((product.category as CatalogCategory) || 'all');
+      const clean = seoUrl(productPath(product));
+      if (window.location.pathname + window.location.search !== clean) window.history.replaceState({}, '', clean);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dbProducts]);
 
+  const liveSiteConfig = useSiteConfig();
+  const homeFaqList = React.useMemo(() => homeFaqs(liveSiteConfig), [liveSiteConfig]);
+  const isHomeView = !selectedProduct && !viewAll && !routeNow().collection;
   React.useEffect(() => {
-    injectFaqSchema(faqs, lang);
-  }, [faqs, lang]);
+    injectFaqSchema(isHomeView ? homeFaqList : [], lang);
+  }, [homeFaqList, lang, isHomeView]);
 
   React.useEffect(() => {
     const restoreCollectionView = () => {
-      const category = new URLSearchParams(window.location.search).get('collection') as CatalogCategory | null;
-      setCollectionOpen(category !== null);
+      const route = routeNow();
+      const category = (route.collection || new URLSearchParams(window.location.search).get('collection')) as CatalogCategory | null;
+      // Clean /collections/<name> URLs use the "all pieces" page; only legacy ?collection= opens the old catalog view.
+      setCollectionOpen(!route.collection && category !== null);
       setSelectedCategory(category && catalogCategories.includes(category) ? category : 'all');
       const productId = new URLSearchParams(window.location.search).get('product');
-      const product = dbProducts.find((item) => item.id === productId);
+      const product = route.productIdPrefix
+        ? dbProducts.find((item) => idMatchesPrefix(item.id, route.productIdPrefix))
+        : dbProducts.find((item) => item.id === productId);
       setSelectedProduct(product || null);
       if (product) setCollectionOpen(true);
       setActiveTab('rtw');
@@ -1029,12 +1061,12 @@ export default function App() {
   React.useEffect(() => {
     setCollectionProducts(sortedProducts);
     applySeo(getSeoData({
-      category: activeTab === 'rtw' && collectionOpen ? selectedCategory : null,
+      category: activeTab === 'rtw' && (collectionOpen || viewAll) ? selectedCategory : null,
       product: selectedProduct,
       lang,
     }), lang);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeTab, collectionOpen, selectedCategory, selectedProduct, lang, collectionSeoKey]);
+  }, [activeTab, collectionOpen, viewAll, selectedCategory, selectedProduct, lang, collectionSeoKey]);
 
   // Cart operations
   const handleAddProductToCart = (product: Product, size: 'S' | 'M') => {
@@ -2343,6 +2375,7 @@ export default function App() {
                           ? '150–162cm 小个子友好版型 · 全马现货发货'
                           : 'Curated Korean pieces for petite S–M frames · Ready stock in Malaysia.'}
                       </p>
+                      <p className="cippy-editorial-subtitle !mt-2 max-w-xl">{lang === 'zh' ? BRAND_INTRO.zh : BRAND_INTRO.en}</p>
                     </div>
                     <button type="button" onClick={() => { selectCollectionCategory('all'); goAll(); }} className="cippy-editorial-link">
                       {lang === 'zh' ? `浏览全部 (${dbProducts.length})` : `Shop all (${dbProducts.length})`} <ArrowRight className="h-4 w-4" />
@@ -2402,6 +2435,7 @@ export default function App() {
                   )}
                   </>
                   )}
+                  {!viewAll && <HomeFaq lang={lang} faqs={homeFaqList} />}
                 </div>
               ) : (
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch pt-2 pb-6">

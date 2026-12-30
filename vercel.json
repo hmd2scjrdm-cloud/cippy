@@ -1,33 +1,58 @@
 {
+  "cleanUrls": true,
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "headers": [
     {
       "source": "/sitemap.xml",
       "headers": [
-        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, must-revalidate"
+        }
       ]
     },
     {
       "source": "/robots.txt",
       "headers": [
-        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=3600" }
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
       ]
     },
     {
       "source": "/llms.txt",
       "headers": [
-        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=3600" }
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
       ]
     },
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
       ]
     }
   ],
@@ -43,6 +68,392 @@
     {
       "source": "/((?!api/|admin|admin-products|sitemap\\.xml|robots\\.txt|llms\\.txt|manifest\\.webmanifest|assets/).*)",
       "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "product",
+          "value": "ecf565c1-1eb9-4560-8aaa-6bc1f2ce3294"
+        }
+      ],
+      "destination": "/products/contrast-collar-knit-sweater-and-mini-skirt-set-ecf565c1",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "product",
+          "value": "48ace1d2-19cd-4b58-bd53-750d22f7eaab"
+        }
+      ],
+      "destination": "/products/fur-trim-cable-vest-and-ribbed-knit-top-set-48ace1d2",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "product",
+          "value": "0ed9bf5b-7ba3-4043-9feb-52b7bfa899e5"
+        }
+      ],
+      "destination": "/products/cream-high-waist-pleated-mini-skirt-0ed9bf5b",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "product",
+          "value": "d25234bb-2815-4000-84d0-5f25d3a7e89a"
+        }
+      ],
+      "destination": "/products/lace-cami-and-v-neck-knit-2-piece-set-d25234bb",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "product",
+          "value": "f9e692ce-c96c-4e15-87d4-05707343fa4b"
+        }
+      ],
+      "destination": "/products/black-polka-dot-a-line-mini-skirt-f9e692ce",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "product",
+          "value": "7721e1c0-274d-420d-bb93-76e72f20483c"
+        }
+      ],
+      "destination": "/products/cream-polka-dot-slit-skort-7721e1c0",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "product",
+          "value": "4d717821-2653-4b3d-ae23-0011d1cc453a"
+        }
+      ],
+      "destination": "/products/cable-knit-turtleneck-cape-and-knit-top-set-4d717821",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "product",
+          "value": "2b6df369-47ec-4d92-99ac-c5f138e6b7bd"
+        }
+      ],
+      "destination": "/products/ivory-collar-ribbed-tee-2b6df369",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "product",
+          "value": "19b28dbd-ccc4-45fe-8a12-9e5918cbefcd"
+        }
+      ],
+      "destination": "/products/polka-dot-slit-skort-19b28dbd",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "product",
+          "value": "38f421b2-e82d-4732-ab74-fa338e915d07"
+        }
+      ],
+      "destination": "/products/layered-scoop-and-flare-3-piece-set-38f421b2",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "product",
+          "value": "33ae189c-3962-4b31-b5b5-65971e6b9cb1"
+        }
+      ],
+      "destination": "/products/rose-lace-button-cardigan-33ae189c",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "product",
+          "value": "6bf5126c-0a1b-43c6-b3da-96f722a5fe11"
+        }
+      ],
+      "destination": "/products/lace-trim-bolero-top-6bf5126c",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "product",
+          "value": "ef851903-9977-44f3-bbeb-8d8dc28ef845"
+        }
+      ],
+      "destination": "/products/square-neck-bow-knit-ef851903",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "product",
+          "value": "b79c7e76-6c9e-4b79-bdb7-5d1b9439d47b"
+        }
+      ],
+      "destination": "/products/cocoa-dot-set-b79c7e76",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "product",
+          "value": "25b15dd2-2d03-4497-9b6f-6d640b69b179"
+        }
+      ],
+      "destination": "/products/baby-tee-collection-25b15dd2",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "product",
+          "value": "6083dbb3-1a39-49d4-a8f5-cdb99f70022b"
+        }
+      ],
+      "destination": "/products/ellie-padded-tank-6083dbb3",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "product",
+          "value": "44fd6a7a-23dd-48b0-b7be-1ecef3fdca07"
+        }
+      ],
+      "destination": "/products/recess-pup-dachshund-knit-and-jogger-set-44fd6a7a",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "product",
+          "value": "e59bbfe1-abfa-439f-b433-88eb20d9d011"
+        }
+      ],
+      "destination": "/products/flattering-silhouette-waist-fit-crewneck-ribbed-tee-e59bbfe1",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "product",
+          "value": "573351cc-0215-4fb2-b1f5-c6c6908b481f"
+        }
+      ],
+      "destination": "/products/soft-sunday-simple-a-line-skirt-573351cc",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "product",
+          "value": "e26470ef-5ffc-48de-aad4-1521e6b5a32d"
+        }
+      ],
+      "destination": "/products/morning-muse-draped-wide-leg-pants-e26470ef",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "product",
+          "value": "bef1b190-bd86-4e1f-b3c4-c2ce24c79bca"
+        }
+      ],
+      "destination": "/products/everyday-essential-drawstring-casual-shorts-bef1b190",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "product",
+          "value": "90d8f406-18e1-499d-8e16-3797b3e49bb7"
+        }
+      ],
+      "destination": "/products/seoul-street-tie-front-puff-sleeve-top-90d8f406",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "collection",
+          "value": "all"
+        }
+      ],
+      "destination": "/collections/all",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "collection",
+          "value": "petite"
+        }
+      ],
+      "destination": "/collections/petite",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "collection",
+          "value": "seoul"
+        }
+      ],
+      "destination": "/collections/seoul",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "collection",
+          "value": "basics"
+        }
+      ],
+      "destination": "/collections/basics",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "collection",
+          "value": "dresses"
+        }
+      ],
+      "destination": "/collections/dresses",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "collection",
+          "value": "tops"
+        }
+      ],
+      "destination": "/collections/tops",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "collection",
+          "value": "bottoms"
+        }
+      ],
+      "destination": "/collections/bottoms",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "collection",
+          "value": "skirts"
+        }
+      ],
+      "destination": "/collections/skirts",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "collection",
+          "value": "outerwear"
+        }
+      ],
+      "destination": "/collections/outerwear",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "collection",
+          "value": "sets"
+        }
+      ],
+      "destination": "/collections/sets",
+      "permanent": true
     }
   ]
 }

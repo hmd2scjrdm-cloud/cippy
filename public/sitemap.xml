@@ -3,90 +3,189 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://cippy.vercel.app/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://cippy.vercel.app/?collection=all</loc>
-    <lastmod>2026-12-02</lastmod>
+    <loc>https://cippy.vercel.app/collections/all</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cippy.vercel.app/?collection=petite</loc>
-    <lastmod>2026-12-02</lastmod>
+    <loc>https://cippy.vercel.app/collections/petite</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cippy.vercel.app/?collection=seoul</loc>
-    <lastmod>2026-12-02</lastmod>
+    <loc>https://cippy.vercel.app/collections/seoul</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cippy.vercel.app/?collection=basics</loc>
-    <lastmod>2026-12-02</lastmod>
+    <loc>https://cippy.vercel.app/collections/basics</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cippy.vercel.app/?collection=dresses</loc>
-    <lastmod>2026-12-02</lastmod>
+    <loc>https://cippy.vercel.app/collections/dresses</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cippy.vercel.app/?collection=tops</loc>
-    <lastmod>2026-12-02</lastmod>
+    <loc>https://cippy.vercel.app/collections/tops</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cippy.vercel.app/?collection=bottoms</loc>
-    <lastmod>2026-12-02</lastmod>
+    <loc>https://cippy.vercel.app/collections/bottoms</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cippy.vercel.app/?collection=skirts</loc>
-    <lastmod>2026-12-02</lastmod>
+    <loc>https://cippy.vercel.app/collections/skirts</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cippy.vercel.app/?collection=outerwear</loc>
-    <lastmod>2026-12-02</lastmod>
+    <loc>https://cippy.vercel.app/collections/outerwear</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cippy.vercel.app/?collection=sets</loc>
-    <lastmod>2026-12-02</lastmod>
+    <loc>https://cippy.vercel.app/collections/sets</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cippy.vercel.app/?product=a03b81ad-7412-420d-ab79-abe6c941d97e</loc>
-    <lastmod>2026-11-12</lastmod>
+    <loc>https://cippy.vercel.app/products/contrast-collar-knit-sweater-and-mini-skirt-set-ecf565c1</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://pub-0c1693782698482098fa2ba7577d4409.r2.dev/1794465566393-1794465563766.jpg</image:loc>
+      <image:loc>/assets/products/contrast-collar-knit-set/01.webp</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://cippy.vercel.app/?product=207818cb-9d81-4ce4-91c4-1cb725ead562</loc>
-    <lastmod>2026-10-13</lastmod>
+    <loc>https://cippy.vercel.app/products/fur-trim-cable-vest-and-ribbed-knit-top-set-48ace1d2</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://pub-0c1693782698482098fa2ba7577d4409.r2.dev/1791883988367-1791883987154.jpg</image:loc>
+      <image:loc>/assets/products/fur-trim-vest-set/01.webp</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://cippy.vercel.app/?product=b79c7e76-6c9e-4b79-bdb7-5d1b9439d47b</loc>
+    <loc>https://cippy.vercel.app/products/cream-high-waist-pleated-mini-skirt-0ed9bf5b</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>/assets/products/cream-pleated-skirt/04.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cippy.vercel.app/products/lace-cami-and-v-neck-knit-2-piece-set-d25234bb</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>/assets/products/pink-lace-knit-set/01.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cippy.vercel.app/products/black-polka-dot-a-line-mini-skirt-f9e692ce</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>/assets/products/black-polka-mini-skirt/01.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cippy.vercel.app/products/cream-polka-dot-slit-skort-7721e1c0</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>/assets/products/cream-polka-skort/01.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cippy.vercel.app/products/cable-knit-turtleneck-cape-and-knit-top-set-4d717821</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>/assets/products/cable-cape-set/01.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cippy.vercel.app/products/ivory-collar-ribbed-tee-2b6df369</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>/assets/vol01/look-paris-dot.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cippy.vercel.app/products/polka-dot-slit-skort-19b28dbd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>/assets/vol01/look-polka-skort.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cippy.vercel.app/products/layered-scoop-and-flare-3-piece-set-38f421b2</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>/assets/vol01/look-layered.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cippy.vercel.app/products/rose-lace-button-cardigan-33ae189c</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>/assets/vol01/look-rose.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cippy.vercel.app/products/lace-trim-bolero-top-6bf5126c</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>/assets/vol01/mirror-bolero.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cippy.vercel.app/products/square-neck-bow-knit-ef851903</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>/assets/vol01/look-bow-knit.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cippy.vercel.app/products/cocoa-dot-set-b79c7e76</loc>
     <lastmod>2026-10-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -95,7 +194,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://cippy.vercel.app/?product=25b15dd2-2d03-4497-9b6f-6d640b69b179</loc>
+    <loc>https://cippy.vercel.app/products/baby-tee-collection-25b15dd2</loc>
     <lastmod>2026-10-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -104,7 +203,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://cippy.vercel.app/?product=6083dbb3-1a39-49d4-a8f5-cdb99f70022b</loc>
+    <loc>https://cippy.vercel.app/products/ellie-padded-tank-6083dbb3</loc>
     <lastmod>2026-08-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -113,7 +212,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://cippy.vercel.app/?product=44fd6a7a-23dd-48b0-b7be-1ecef3fdca07</loc>
+    <loc>https://cippy.vercel.app/products/recess-pup-dachshund-knit-and-jogger-set-44fd6a7a</loc>
     <lastmod>2026-08-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -122,34 +221,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://cippy.vercel.app/?product=989d3feb-d604-4afe-952f-8cbea45c3bbc</loc>
-    <lastmod>2026-08-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://pub-0c1693782698482098fa2ba7577d4409.r2.dev/product-image/IMG_5629.jpeg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://cippy.vercel.app/?product=79de12d4-9a62-4048-a5a9-e500f384aa48</loc>
-    <lastmod>2026-08-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://pub-0c1693782698482098fa2ba7577d4409.r2.dev/product-image/IMG_5621.jpeg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://cippy.vercel.app/?product=4a1c3892-e16d-44a3-a970-237cbf37ef2e</loc>
-    <lastmod>2026-08-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://pub-0c1693782698482098fa2ba7577d4409.r2.dev/product-image/IMG_5614.jpeg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://cippy.vercel.app/?product=e59bbfe1-abfa-439f-b433-88eb20d9d011</loc>
+    <loc>https://cippy.vercel.app/products/flattering-silhouette-waist-fit-crewneck-ribbed-tee-e59bbfe1</loc>
     <lastmod>2026-07-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -158,25 +230,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://cippy.vercel.app/?product=5205d0ee-6fc6-48f3-9a37-c151381ff33b</loc>
-    <lastmod>2026-07-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://pub-0c1693782698482098fa2ba7577d4409.r2.dev/product-image/017.png</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://cippy.vercel.app/?product=f0b63670-1b4e-4eed-9f4c-1b5396cc67c9</loc>
-    <lastmod>2026-06-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://pub-0c1693782698482098fa2ba7577d4409.r2.dev/product-image/016.png</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://cippy.vercel.app/?product=573351cc-0215-4fb2-b1f5-c6c6908b481f</loc>
+    <loc>https://cippy.vercel.app/products/soft-sunday-simple-a-line-skirt-573351cc</loc>
     <lastmod>2026-06-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -185,7 +239,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://cippy.vercel.app/?product=e26470ef-5ffc-48de-aad4-1521e6b5a32d</loc>
+    <loc>https://cippy.vercel.app/products/morning-muse-draped-wide-leg-pants-e26470ef</loc>
     <lastmod>2026-06-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -194,7 +248,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://cippy.vercel.app/?product=bef1b190-bd86-4e1f-b3c4-c2ce24c79bca</loc>
+    <loc>https://cippy.vercel.app/products/everyday-essential-drawstring-casual-shorts-bef1b190</loc>
     <lastmod>2026-06-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -203,48 +257,12 @@
     </image:image>
   </url>
   <url>
-    <loc>https://cippy.vercel.app/?product=8063d07c-3062-4f2a-bc71-fc7d73b62803</loc>
-    <lastmod>2026-06-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://pub-0c1693782698482098fa2ba7577d4409.r2.dev/product-image/005.png</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://cippy.vercel.app/?product=90d8f406-18e1-499d-8e16-3797b3e49bb7</loc>
+    <loc>https://cippy.vercel.app/products/seoul-street-tie-front-puff-sleeve-top-90d8f406</loc>
     <lastmod>2026-06-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image>
       <image:loc>https://pub-0c1693782698482098fa2ba7577d4409.r2.dev/product-image/004.png</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://cippy.vercel.app/?product=33fa56e3-cafb-4502-82b6-0a5035b0cf3c</loc>
-    <lastmod>2026-06-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://pub-0c1693782698482098fa2ba7577d4409.r2.dev/product-image/003.png</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://cippy.vercel.app/?product=e3791f4a-949d-41eb-8e45-d091708ba5b2</loc>
-    <lastmod>2026-06-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://pub-0c1693782698482098fa2ba7577d4409.r2.dev/product-image/002.png</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://cippy.vercel.app/?product=4cf8db77-23f6-4da8-bb58-50a1026a4b2e</loc>
-    <lastmod>2026-06-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://pub-0c1693782698482098fa2ba7577d4409.r2.dev/product-image/018.JPG</image:loc>
     </image:image>
   </url>
 </urlset>

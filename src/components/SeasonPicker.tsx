@@ -15,7 +15,7 @@ export default function SeasonPicker({ lang, show, onPick }: SeasonPickerProps) 
 
   React.useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    if (!show || params.get('product') || params.get('collection')) { setOpen(false); return; }
+    if (!show || params.get('product') || params.get('collection') || window.location.pathname !== '/') { setOpen(false); return; }
     try {
       const prev = sessionStorage.getItem(KEY);
       if (prev === 'winter' || prev === 'summer') onPick(prev);

@@ -1318,27 +1318,64 @@ textarea {
   background: var(--theme-scrollbar-thumb-hover, #C99FA5);
 }
 
-/* Phones only: storefront scaled up 20% so text and photos read comfortably. */
+/* Phones: larger type without the non-standard CSS `zoom` (iOS Safari lays out zoomed pages
+   differently from Chrome, which made the whole page render small). Tailwind sizes are rem-based,
+   so a larger root font scales text and spacing the standard way; vw/% layouts are unaffected. */
 @media (max-width: 640px) {
-  #root {
-    zoom: 1.2;
+  html {
+    font-size: 18px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 }
-
-/* Phones: lift small text so it reads at a comfortable size (values before the 1.2 zoom). */
+/* Phones: lift small fixed-pixel text so it reads at a comfortable size. */
 @media (max-width: 640px) {
   #root .text-\[8px\],
-  #root .text-\[9px\] { font-size: 10px !important; }
+  #root .text-\[9px\] { font-size: 12px !important; }
   #root .text-\[10px\],
-  #root .text-\[10\.5px\] { font-size: 11px !important; }
+  #root .text-\[10\.5px\] { font-size: 13px !important; }
   #root .text-\[11px\],
-  #root .text-xs { font-size: 12px !important; line-height: 1.5 !important; }
+  #root .text-xs { font-size: 14px !important; line-height: 1.5 !important; }
   #root .text-\[12px\],
-  #root .text-\[12\.5px\] { font-size: 12.5px !important; }
+  #root .text-\[12\.5px\] { font-size: 14.5px !important; }
   #root .text-\[13px\],
-  #root .text-sm { font-size: 13.5px !important; line-height: 1.55 !important; }
+  #root .text-sm { font-size: 15.5px !important; line-height: 1.55 !important; }
   #root .text-\[14px\],
-  #root .cippy-teaser-desc { font-size: 14px !important; }
-  #root .cippy-editorial-kicker { font-size: 10.5px !important; }
-  #root .cippy-arrivals-grid h3 { font-size: 13.5px !important; line-height: 1.4 !important; }
+  #root .cippy-teaser-desc { font-size: 16.5px !important; }
+  #root .cippy-editorial-kicker { font-size: 12px !important; }
+  #root .cippy-arrivals-grid h3 { font-size: 15.5px !important; line-height: 1.4 !important; }
+}
+
+/* Phones: same lift for the shop's own small text classes (generated from the rules above). */
+@media (max-width: 640px) {
+  #root .cippy-editorial-header .cippy-editorial-nav-link { font-size: 13.6px !important; }
+  #root .cippy-editorial-header-zh .cippy-editorial-nav-link { font-size: 15px !important; }
+  #root .cippy-teaser-hero-browse-pill { font-size: 12.4px !important; }
+  #root .cippy-teaser-cover-cta { font-size: 13.0px !important; }
+  #root .cippy-teaser-pill { font-size: 13.0px !important; }
+  #root .cippy-teaser-swatches-label { font-size: 13.0px !important; }
+  #root .cippy-teaser-btn-primary { font-size: 14.8px !important; }
+  #root .cippy-teaser-btn-secondary { font-size: 14.8px !important; }
+  #root .cippy-teaser-toggle button { font-size: 13.6px !important; }
+  #root .cippy-teaser-card-num { font-size: 11.2px !important; }
+  #root .cippy-teaser-card-tag { font-size: 11.8px !important; }
+  #root .cippy-teaser-card-title { font-size: 15px !important; }
+  #root .cippy-persona-badge { font-size: 11.8px !important; }
+  #root .cippy-persona-desc { font-size: 15px !important; }
+  #root .cippy-persona-cta { font-size: 15px !important; }
+  #root .cippy-top-cat-btn { font-size: 14.2px !important; }
+  #root .cippy-hero-card-caption { font-size: 14.2px !important; }
+  #root .cippy-editorial-kicker { font-size: 11.8px !important; }
+  #root .cippy-editorial-subtitle { font-size: 14.8px !important; }
+  #root .cippy-editorial-link { font-size: 14.2px !important; }
+  #root .cippy-collection-tile span { font-size: 15px !important; }
+  #root .cippy-catalog-filters button { font-size: 14.2px !important; }
+  #root .cippy-catalog-filters-zh button { font-size: 15px !important; }
+  #root .cippy-editorial-catalog .product-price, #root .cippy-boutique-wall .product-price { font-size: 14.2px !important; }
+  #root .cippy-editorial-catalog #allProductsGrid h3, #root .cippy-boutique-wall .cippy-arrivals-grid h3 { font-size: 15px !important; }
+  #root .cippy-editorial-catalog.cippy-catalog-zh #allProductsGrid h3, #root .cippy-boutique-wall.cippy-catalog-zh .cippy-arrivals-grid h3 { font-size: 15px !important; }
+  #root .cippy-editorial-catalog select, #root .cippy-editorial-catalog input { font-size: 14.2px !important; }
+  #root .cippy-editorial-catalog .cippy-product-mobile-action { font-size: 14.2px !important; }
+  #root .cippy-editorial-notes h3 { font-size: 15px !important; }
+  #root .cippy-editorial-notes p { font-size: 14.2px !important; }
 }
