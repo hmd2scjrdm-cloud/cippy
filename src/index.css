@@ -1393,3 +1393,48 @@ textarea {
 /* One sans-serif family for UI text: navigation, product names, prices, buttons and stock labels. */
 .cippy-editorial-catalog select,
 .cippy-editorial-catalog input { font-family: var(--font-sans); }
+
+
+/* Mobile reading scale: enlarge shopping information, not the entire page or photos. */
+@media (max-width: 767px) {
+  #root .cippy-season-nav { flex-wrap: wrap; gap: 2px; padding-inline: 8px; }
+  #root .cippy-season-nav button { font-size: 16px !important; line-height: 1.35 !important; padding-inline: 8px; }
+  #root .cippy-editorial-header button[aria-label="Switch to English"],
+  #root .cippy-editorial-header button[aria-label="切换到中文"] { font-size: 16px !important; }
+  #root .cippy-editorial-header .cippy-editorial-nav-link,
+  #root .cippy-editorial-header-zh .cippy-editorial-nav-link { font-size: 16px !important; }
+  #root .cippy-editorial-home .cippy-teaser-section p.text-\[14px\],
+  #root .cippy-editorial-home .cippy-teaser-section p.text-\[15px\] { font-size: 17px !important; line-height: 1.65 !important; }
+  #root .cippy-editorial-home .cippy-teaser-section dl { font-size: 14px !important; line-height: 1.5; }
+  #root .cippy-editorial-home .cippy-teaser-section dl dd { overflow-wrap: anywhere; }
+  #root .cippy-editorial-home .cippy-teaser-section figcaption:not(.cippy-script) { font-size: 16px !important; line-height: 1.4 !important; overflow-wrap: anywhere; }
+  #root .cippy-editorial-home .cippy-teaser-section figcaption:not(.cippy-script) span { font-size: inherit !important; }
+  #root .cippy-editorial-home .cippy-teaser-section button[aria-controls$="-pieces"] { font-size: 16px !important; letter-spacing: .07em; }
+  #root .cippy-editorial-home .cippy-teaser-btn-primary { font-size: 17px !important; letter-spacing: .05em; }
+  #root section[id$="-pieces"] > div:first-child h3 { font-size: 26px !important; line-height: 1.25; }
+  #root section[id$="-pieces"] > div:first-child > span { font-size: 15px !important; }
+  #root section[id$="-pieces"] button > span { font-size: 17px !important; line-height: 1.4 !important; overflow-wrap: anywhere; }
+  #root section[id$="-pieces"] button > span:last-child { font-size: 18px !important; font-weight: 600; }
+  #root section[id$="-pieces"] button > div > span { font-size: 13px !important; line-height: 1.25; }
+  #root [id^="product-card-"] h3,
+  #root .cippy-editorial-catalog #allProductsGrid h3 { font-size: 17px !important; line-height: 1.4 !important; overflow-wrap: anywhere; -webkit-line-clamp: 3; }
+  #root [id^="product-card-"] .product-price,
+  #root .cippy-editorial-catalog .product-price { font-size: 18px !important; font-weight: 600; }
+  #root [id^="product-card-"] .product-price + span { font-size: 14px !important; }
+  #root .cippy-catalog-filters button,
+  #root .cippy-catalog-filters-zh button,
+  #root .cippy-editorial-catalog select,
+  #root .cippy-editorial-catalog input { font-size: 16px !important; }
+  #root .cippy-product-detail h1 { font-size: 24px !important; line-height: 1.3; overflow-wrap: anywhere; }
+  #root .cippy-product-detail .cippy-detail-price { font-size: 22px !important; line-height: 1.3; }
+  #root .cippy-product-detail .text-\[10px\],
+  #root .cippy-product-detail .text-\[11px\] { font-size: 14px !important; line-height: 1.45 !important; }
+  #root .cippy-product-detail .text-\[12px\], #root .cippy-product-detail .text-xs { font-size: 15px !important; line-height: 1.5 !important; }
+  #root .cippy-product-detail .text-\[13px\] { font-size: 16px !important; line-height: 1.45 !important; }
+  #root .cippy-product-detail .text-\[14px\], #root .cippy-product-detail .text-sm { font-size: 17px !important; line-height: 1.55 !important; }
+  #root .cippy-product-detail .cippy-detail-buy { font-size: 17px !important; line-height: 1.35; }
+  #root .cippy-product-detail .cippy-detail-options { flex-wrap: wrap; gap: 8px; }
+  #root .cippy-product-detail .cippy-detail-options > div { flex-wrap: wrap; }
+  #root .cippy-product-detail .cippy-detail-options button { min-height: 40px; }
+  #root .cippy-product-detail table th, #root .cippy-product-detail table td { font-size: 14px !important; line-height: 1.4; }
+}

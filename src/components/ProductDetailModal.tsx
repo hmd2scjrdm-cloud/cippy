@@ -247,7 +247,7 @@ export default function ProductDetailModal({
   const seasonLabel = /winter|冬/i.test(product.series || '') ? tx('Winter', '冬季') : tx('Summer', '夏季');
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#FFFDFB] sm:flex sm:items-center sm:justify-center sm:bg-zinc-950/40 sm:p-6 sm:backdrop-blur-md" role="dialog" aria-modal="true">
+    <div className="cippy-product-detail fixed inset-0 z-50 overflow-y-auto bg-[#FFFDFB] sm:flex sm:items-center sm:justify-center sm:bg-zinc-950/40 sm:p-6 sm:backdrop-blur-md" role="dialog" aria-modal="true">
       {/* Desktop: click outside to close */}
       <div className="absolute inset-0 hidden sm:block" onClick={onClose} />
 
@@ -352,7 +352,7 @@ export default function ProductDetailModal({
               <h1 className="pr-11 font-sans text-[20px] sm:text-[22px] font-semibold text-[#392A27] leading-snug">
                 {tx(product.name, product.cnName)}
               </h1>
-              <p className="font-sans text-[18px] font-semibold text-[#392A27]">RM {Number(product.price).toFixed(2)}</p>
+              <p className="cippy-detail-price font-sans text-[18px] font-semibold text-[#392A27]">RM {Number(product.price).toFixed(2)}</p>
               <p className={`font-sans text-[13px] font-medium ${stockStatus(product) === 'InStock' ? 'text-emerald-700' : 'text-[#9E6F76]'}`}>{STOCK_LABEL[stockStatus(product) as keyof typeof STOCK_LABEL][lang === 'zh' ? 'zh' : 'en']}</p>
               {tx(product.description, product.cnDescription) && (
                 <p className="pt-1 text-[14px] leading-relaxed text-[#5b4a46]">
@@ -431,7 +431,7 @@ export default function ProductDetailModal({
 
             {/* Colors selector (if applicable) */}
             {showColorPicker && (
-              <div className="flex items-center justify-between text-xs font-sans pt-2 border-t border-[#E7DDD6] gap-2">
+              <div className="cippy-detail-options flex items-center justify-between text-xs font-sans pt-2 border-t border-[#E7DDD6] gap-2">
                 <span className="text-[#705F5B] font-medium shrink-0">{tx("Choose Color:", "选择颜色:")}</span>
                 <div className="flex gap-2 flex-wrap justify-end">
                   {colorOptions.map((col) => {
@@ -464,7 +464,7 @@ export default function ProductDetailModal({
             )}
 
             {/* Sizes selector */}
-            <div className="flex items-center justify-between text-xs font-sans pt-2">
+            <div className="cippy-detail-options flex items-center justify-between text-xs font-sans pt-2">
               <span className="text-zinc-500 font-medium">{tx("Choose Size:", "选择尺码:")}</span>
               <div className="flex gap-2">
                 {availableSizes.map((sz) => {
@@ -613,7 +613,7 @@ export default function ProductDetailModal({
             <div className="-mx-5 flex gap-3 border-t border-[#E7DDD6] bg-[#FFFDFB]/95 px-5 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur-sm sm:mx-0 sm:bg-transparent sm:px-0 sm:pt-4 sm:pb-0 sm:backdrop-blur-none">
               <button
                 onClick={handleAddToCart}
-                className={`flex-1 min-h-[48px] py-3 text-[15px] font-semibold font-sans transition-all duration-300 flex items-center justify-center gap-2 rounded-xl shadow-xs cursor-pointer ${
+                className={`cippy-detail-buy flex-1 min-h-[48px] py-3 text-[15px] font-semibold font-sans transition-all duration-300 flex items-center justify-center gap-2 rounded-xl shadow-xs cursor-pointer ${
                   addedToCart
                     ? 'bg-[#4D3A36] hover:bg-[#392A27] text-[#F7F3EC]'
                     : selectionRequiredHint
