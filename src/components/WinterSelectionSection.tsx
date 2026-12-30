@@ -1,4 +1,5 @@
 import SeasonPiecesGrid from './SeasonPiecesGrid';
+import LinerRow from './LinerRow';
 import React from 'react';
 
 interface WinterPiece {
@@ -165,8 +166,13 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
           <p aria-hidden className="absolute -left-2 top-6 hidden origin-top-left translate-y-full -rotate-90 whitespace-nowrap font-mono text-[10px] tracking-[0.3em] text-[#705F5B] lg:block">
             01 — CIPPY WINTER — EP 01
           </p>
-          <img src="/assets/winter01/g-mood-rings.webp" alt="" className="block w-full lg:col-span-6 lg:col-start-2" />
-          <div className="flex flex-col lg:col-span-5">
+          <LinerRow lang={lang} liveProducts={liveProducts} onOpen={open} className="lg:col-span-10 lg:col-start-2" shots={[
+            { src: '/assets/products/pink-lace-knit-set/05.webp', product: 'Lace Cami & V-Neck Knit 2-Piece Set', en: 'dusty rose set, worn', zh: '雾粉两件套上身' },
+            { src: '/assets/products/contrast-collar-knit-set/02.webp', product: 'Contrast-Collar Knit Sweater & Mini Skirt Set', en: 'coffee knit set, worn', zh: '咖啡色针织套装上身' },
+            { src: '/assets/products/cable-cape-set/05.webp', product: 'Cable-Knit Turtleneck Cape & Knit Top Set', en: 'oat cape, worn', zh: '燕麦色斗篷上身' },
+            { src: '/assets/products/fur-trim-vest-set/06.webp', product: 'Fur-Trim Cable Vest & Ribbed Knit Top Set', en: 'red fur-trim vest, worn', zh: '红色毛毛领马甲上身' },
+          ]} />
+          <div className="flex flex-col lg:col-span-8 lg:col-start-3">
             <p className="font-mono text-[11px] tracking-[0.28em] text-[#392a27]">
               EP. 01 <span className="mx-2 text-[#C99FA5]">·</span>
               {Array.from({ length: Math.max(allWinter.length, WINTER_PIECES.length) }, (_, i) => String(i + 1).padStart(2, '0')).map(n => <span key={n} className="mr-3">{n}</span>)}

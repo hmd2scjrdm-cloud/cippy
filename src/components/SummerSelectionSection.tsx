@@ -1,5 +1,6 @@
 import React from 'react';
 import SeasonPiecesGrid, { SeasonProduct } from './SeasonPiecesGrid';
+import LinerRow from './LinerRow';
 import { stockStatus } from '../lib/seoShared.js';
 import { BRAND_INTRO } from '../lib/seoShared.js';
 
@@ -131,8 +132,10 @@ export default function SummerSelectionSection({ lang, liveProducts = [], onOpen
           <p aria-hidden className="absolute -left-2 top-6 hidden origin-top-left translate-y-full -rotate-90 whitespace-nowrap font-mono text-[10px] tracking-[0.3em] text-[#705F5B] lg:block">
             01 — CIPPY SUMMER — EP 01
           </p>
-          <img src={`${P}/cream-polka-skort/02.webp`} alt={zh ? '奶油波点开叉裤裙平铺' : 'Cream Polka-Dot Slit Skort, flat lay'}
-            className="block aspect-[4/3] w-full object-cover lg:col-span-6 lg:col-start-2" />
+<LinerRow lang={lang} liveProducts={liveProducts} onOpen={open} className="lg:col-span-6 lg:col-start-2" shots={[
+            { src: '/assets/products/cream-pleated-skirt/05.webp', product: 'Cream High-Waist Pleated Mini Skirt', en: 'pleated skirt, worn', zh: '奶油百褶裙上身' },
+            { src: '/assets/products/lace-bolero/mirror.webp', product: 'Lace-Trim Bolero Top', en: 'lace-trim top, worn', zh: '蕾丝假两件上衣上身' },
+          ]} />
           <div className="flex flex-col lg:col-span-5">
             <p className="font-mono text-[11px] tracking-[0.28em] text-[#392a27]">
               EP. 01 <span className="mx-2 text-[#C99FA5]">·</span>{zh ? `${allSummer.length} 件夏季单品` : `${allSummer.length} SUMMER PIECES`}
