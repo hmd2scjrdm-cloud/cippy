@@ -26,20 +26,19 @@
 - [Cardigans & Outerwear](https://cippy.vercel.app/collections/outerwear)
 - [Matching Sets](https://cippy.vercel.app/collections/sets)
 
-## Current Catalogue (22 public items, updated 2026-12-30)
-- [Contrast-Collar Knit Sweater & Mini Skirt Set (撞色翻领针织毛衣 + 撞色边针织短裙套装)](https://cippy.vercel.app/products/contrast-collar-knit-sweater-and-mini-skirt-set-ecf565c1): RM 88.00 | Preorder — ships about 7–21 working days after payment
-- [Lace Cami & V-Neck Knit 2-Piece Set (钩花蕾丝背心 + 毛衣罩衫两件套)](https://cippy.vercel.app/products/lace-cami-and-v-neck-knit-2-piece-set-d25234bb): RM 88.00 | In stock — ships in 1–3 working days
+## Current Catalogue (21 public items, updated 2026-12-30)
+- [Contrast-Collar Knit Sweater & Mini Skirt Set (撞色翻领针织毛衣 + 撞色边针织短裙套装)](https://cippy.vercel.app/products/contrast-collar-knit-sweater-and-mini-skirt-set-ecf565c1): RM 108.00 | In stock — ships in 1–3 working days
 - [Cream High-Waist Pleated Mini Skirt (奶油白高腰百褶短裙)](https://cippy.vercel.app/products/cream-high-waist-pleated-mini-skirt-0ed9bf5b): RM 42.00 | In stock — ships in 1–3 working days
-- [Fur-Trim Cable Vest & Ribbed Knit Top Set (毛毛领麻花马甲 + 内搭针织两件套)](https://cippy.vercel.app/products/fur-trim-cable-vest-and-ribbed-knit-top-set-48ace1d2): RM 108.00 | Preorder — ships about 7–21 working days after payment
+- [Lace Cami & V-Neck Knit 2-Piece Set (钩花蕾丝背心 + 毛衣罩衫两件套)](https://cippy.vercel.app/products/lace-cami-and-v-neck-knit-2-piece-set-d25234bb): RM 88.00 | In stock — ships in 1–3 working days
 - [Black Polka-Dot A-Line Mini Skirt (黑色波点 A 字短裙)](https://cippy.vercel.app/products/black-polka-dot-a-line-mini-skirt-f9e692ce): RM 42.00 | In stock — ships in 1–3 working days
 - [Cable-Knit Turtleneck Cape & Knit Top Set (不规则高领麻花斗篷 + 毛衣内搭套装)](https://cippy.vercel.app/products/cable-knit-turtleneck-cape-and-knit-top-set-4d717821): RM 108.00 | Preorder — ships about 7–21 working days after payment
 - [Cream Polka-Dot Slit Skort (奶油波点开叉裤裙)](https://cippy.vercel.app/products/cream-polka-dot-slit-skort-7721e1c0): RM 42.00 | In stock — ships in 1–3 working days
+- [Fur-Trim Cable Vest & Ribbed Knit Top Set (毛毛领麻花马甲 + 内搭针织两件套)](https://cippy.vercel.app/products/fur-trim-cable-vest-and-ribbed-knit-top-set-48ace1d2): RM 108.00 | Preorder — ships about 7–21 working days after payment
 - [Lace-Trim Bolero Top (深咖假两件蕾丝上衣)](https://cippy.vercel.app/products/lace-trim-bolero-top-6bf5126c): RM 48.00 | In stock — ships in 1–3 working days
 - [Ivory Collar Ribbed Tee (蕾丝领口木耳边长袖)](https://cippy.vercel.app/products/ivory-collar-ribbed-tee-2b6df369): RM 42.00 | In stock — ships in 1–3 working days
 - [Square-Neck Bow Knit (方领抽绳蝴蝶结针织)](https://cippy.vercel.app/products/square-neck-bow-knit-ef851903): RM 48.00 | In stock — ships in 1–3 working days
 - [Layered Scoop & Flare 3-Piece Set (奶咖撞色三件套)](https://cippy.vercel.app/products/layered-scoop-and-flare-3-piece-set-38f421b2): RM 82.00 | In stock — ships in 1–3 working days
 - [Rose Lace Button Cardigan (豆沙粉蕾丝排扣开衫)](https://cippy.vercel.app/products/rose-lace-button-cardigan-33ae189c): RM 48.00 | In stock — ships in 1–3 working days
-- [Polka-Dot Slit Skort (奶油波点开叉裤裙)](https://cippy.vercel.app/products/polka-dot-slit-skort-19b28dbd): RM 48.00 | In stock — ships in 1–3 working days
 - [Cocoa Dot Set (可可波点套装)](https://cippy.vercel.app/products/cocoa-dot-set-b79c7e76): RM 52.00 | In stock — ships in 1–3 working days
 - [Baby Tee Collection (短款BabyTee系列)](https://cippy.vercel.app/products/baby-tee-collection-25b15dd2): RM 24.00 | In stock — ships in 1–3 working days
 - [ELLIE PADDED TANK (自带胸垫修身背心)](https://cippy.vercel.app/products/ellie-padded-tank-6083dbb3): RM 16.00 | In stock — ships in 1–3 working days

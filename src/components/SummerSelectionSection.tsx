@@ -95,14 +95,20 @@ export default function SummerSelectionSection({ lang, liveProducts = [], onOpen
     );
   };
 
+  const Mood = ({ className = '' }: { className?: string }) => (
+    <figure className={`m-0 ${className}`}>
+      <img src="/assets/winter01/g-summer-ducks.webp" alt="" loading="lazy" className="block aspect-[4/5] w-full object-cover" />
+      <figcaption className="cippy-script mt-2 whitespace-nowrap text-center text-[22px] leading-none text-[#9E6F76]">{zh ? '清凉的夏日午后' : 'slow, sunny afternoons'}</figcaption>
+    </figure>
+  );
+
   return (
     <section className="cippy-teaser-section cippy-season-grade !bg-[#f7f3ec]" aria-label="Cippy Summer Collection">
       <div className="mx-auto max-w-6xl py-4 md:py-8">
         {/* Opening spread: full-bleed sunny photo of two Summer pieces, title written across it */}
         <div className="relative -mt-4 overflow-hidden md:-mt-8" style={{ marginInline: 'calc(-1 * clamp(16px, 4vw, 64px))' }}>
-          <img src={`${P}/black-polka-mini-skirt/05.webp`}
-            alt={zh ? '奶油波点开叉裤裙与黑色波点 A 字短裙上身' : 'Cream Polka-Dot Slit Skort and Black Polka-Dot A-Line Mini Skirt, worn'}
-            className="block h-[62vh] max-h-[620px] min-h-[380px] w-full object-cover object-[50%_45%]" fetchPriority="high" />
+          <img src="/assets/winter01/g-summer-boats.webp" alt=""
+            className="block h-[62vh] max-h-[620px] min-h-[380px] w-full object-cover object-[50%_55%]" fetchPriority="high" />
           <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#392a27]/35 via-[#392a27]/10 to-[#392a27]/70" />
           <div className="absolute inset-x-0 top-4 flex justify-between px-5 font-mono text-[10px] tracking-[0.3em] text-white md:px-10">
             <span>CIPPY</span><span>SUMMER COLLECTION · EP 01</span>
@@ -158,6 +164,7 @@ export default function SummerSelectionSection({ lang, liveProducts = [], onOpen
           <Cover k="pleated" />
           <div className="grid grid-cols-2 gap-3"><Detail i={0} /><Detail i={1} /></div>
           <Cover k="skort" />
+          <div className="mx-auto w-2/3"><Mood /></div>
           <Cover k="black" />
           <div className="grid grid-cols-2 gap-3"><Detail i={2} /><Detail i={3} /></div>
         </div>
@@ -172,7 +179,7 @@ export default function SummerSelectionSection({ lang, liveProducts = [], onOpen
             </div>
           </div>
           <div className="mt-16 grid grid-cols-12 items-start gap-x-8">
-            <Detail i={2} className="col-span-3 mt-24" />
+            <div className="col-span-3 mt-24 grid gap-y-10"><Mood /><Detail i={2} /></div>
             <Cover k="skort" className="col-span-5" />
             <div className="col-span-4 grid gap-y-8 pt-10">
               <Cover k="black" />

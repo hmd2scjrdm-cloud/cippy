@@ -89,18 +89,6 @@
         {
           "type": "query",
           "key": "product",
-          "value": "48ace1d2-19cd-4b58-bd53-750d22f7eaab"
-        }
-      ],
-      "destination": "/products/fur-trim-cable-vest-and-ribbed-knit-top-set-48ace1d2",
-      "permanent": true
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "query",
-          "key": "product",
           "value": "0ed9bf5b-7ba3-4043-9feb-52b7bfa899e5"
         }
       ],
@@ -137,6 +125,18 @@
         {
           "type": "query",
           "key": "product",
+          "value": "4d717821-2653-4b3d-ae23-0011d1cc453a"
+        }
+      ],
+      "destination": "/products/cable-knit-turtleneck-cape-and-knit-top-set-4d717821",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "product",
           "value": "7721e1c0-274d-420d-bb93-76e72f20483c"
         }
       ],
@@ -149,10 +149,22 @@
         {
           "type": "query",
           "key": "product",
-          "value": "4d717821-2653-4b3d-ae23-0011d1cc453a"
+          "value": "48ace1d2-19cd-4b58-bd53-750d22f7eaab"
         }
       ],
-      "destination": "/products/cable-knit-turtleneck-cape-and-knit-top-set-4d717821",
+      "destination": "/products/fur-trim-cable-vest-and-ribbed-knit-top-set-48ace1d2",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "product",
+          "value": "6bf5126c-0a1b-43c6-b3da-96f722a5fe11"
+        }
+      ],
+      "destination": "/products/lace-trim-bolero-top-6bf5126c",
       "permanent": true
     },
     {
@@ -173,10 +185,10 @@
         {
           "type": "query",
           "key": "product",
-          "value": "19b28dbd-ccc4-45fe-8a12-9e5918cbefcd"
+          "value": "ef851903-9977-44f3-bbeb-8d8dc28ef845"
         }
       ],
-      "destination": "/products/polka-dot-slit-skort-19b28dbd",
+      "destination": "/products/square-neck-bow-knit-ef851903",
       "permanent": true
     },
     {
@@ -201,30 +213,6 @@
         }
       ],
       "destination": "/products/rose-lace-button-cardigan-33ae189c",
-      "permanent": true
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "query",
-          "key": "product",
-          "value": "6bf5126c-0a1b-43c6-b3da-96f722a5fe11"
-        }
-      ],
-      "destination": "/products/lace-trim-bolero-top-6bf5126c",
-      "permanent": true
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "query",
-          "key": "product",
-          "value": "ef851903-9977-44f3-bbeb-8d8dc28ef845"
-        }
-      ],
-      "destination": "/products/square-neck-bow-knit-ef851903",
       "permanent": true
     },
     {

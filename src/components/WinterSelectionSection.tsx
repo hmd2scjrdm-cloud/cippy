@@ -140,7 +140,7 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
       <div className="mx-auto max-w-6xl py-4 md:py-8">
         {/* Opening spread: full-bleed film photo with the title written across it */}
         <div className="relative -mt-4 overflow-hidden md:-mt-8" style={{ marginInline: 'calc(-1 * clamp(16px, 4vw, 64px))' }}>
-          <img src="/assets/winter01/g-mood-deer.webp" alt="" className="block h-[62vh] max-h-[620px] min-h-[380px] w-full scale-105 object-cover object-[50%_75%] blur-[0.6px]" />
+          <img src="/assets/winter01/g-mood-deer-hd.webp" alt="" className="block h-[62vh] max-h-[620px] min-h-[380px] w-full scale-105 object-cover object-[50%_75%]" />
           <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#392a27]/25 via-transparent to-[#392a27]/30" />
           <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.22] mix-blend-overlay"
             style={{ backgroundImage: "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")" }} />
