@@ -1,4 +1,4 @@
-import { STOCK_LABEL, stockStatus } from '../lib/seoShared.js';
+import SeasonPiecesGrid from './SeasonPiecesGrid';
 import React from 'react';
 
 interface WinterPiece {
@@ -240,36 +240,7 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
 
         </div>
 
-        {allWinter.length > 0 && (
-          <section className="mt-14 md:mt-20" aria-label={zh ? '全部冬季单品' : 'All Winter Pieces'}>
-            <div className="mb-5 flex items-baseline justify-between border-b border-[#E7DDD6] pb-3">
-              <h3 className="font-serif text-[24px] font-medium text-[#392a27] md:text-[28px]">{zh ? '全部冬季单品' : 'All Winter Pieces'}</h3>
-              <span className="text-[13px] text-[#705F5B]">{zh ? `共 ${allWinter.length} 件` : `${allWinter.length} pieces`}</span>
-            </div>
-            <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-4 lg:gap-x-6">
-              {allWinter.map((p, i) => {
-                const status = stockStatus(p as any) as keyof typeof STOCK_LABEL;
-                const img = p.imageUrl || (p.images && p.images[0]) || '/assets/brand/cippy-logo-cocoa.png';
-                return (
-                  <button key={p.id} type="button" onClick={() => open(p.id)} className="group block text-left"
-                    aria-label={zh ? `查看 ${p.cnName || p.name}` : `View ${p.name}`}>
-                    <div className="relative aspect-[3/4] overflow-hidden bg-[#f3ede6]">
-                      <img src={img} alt={zh ? p.cnName || p.name : p.name} loading="lazy"
-                        className={`h-full w-full ${p.imageUrl ? 'object-cover' : 'object-contain p-8'} transition-transform duration-[900ms] group-hover:scale-[1.025]`} />
-                      <span className="absolute left-2 top-2 bg-[#FFFDFB]/92 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#392a27]">
-                        {status === 'InStock' ? (zh ? '现货' : 'In stock') : status === 'PreOrder' ? (zh ? '预购' : 'Preorder') : (zh ? '售罄' : 'Sold out')}
-                      </span>
-                    </div>
-                    <span className="mt-2.5 block px-0.5 text-[14px] font-medium leading-snug text-[#392a27]">
-                      <span className="mr-1.5 text-[#C99FA5]">{String(i + 1).padStart(2, '0')}</span>{zh ? p.cnName || p.name : p.name}
-                    </span>
-                    {p.price ? <span className="mt-1 block px-0.5 text-[14px] font-semibold text-[#392a27]">RM {Number(p.price).toFixed(2)}</span> : null}
-                  </button>
-                );
-              })}
-            </div>
-          </section>
-        )}
+        <SeasonPiecesGrid lang={lang} title={{ en: 'All Winter Pieces', zh: '全部冬季单品' }} products={allWinter} onOpen={(id) => open(id)} />
 
         <p aria-hidden className="cippy-script mt-16 select-none text-center text-[72px] leading-none text-[#392a27] md:mt-24 md:text-[160px]">Winter Collection</p>
 
