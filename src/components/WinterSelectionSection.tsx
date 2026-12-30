@@ -1,3 +1,5 @@
+import SeasonPiecesGrid from './SeasonPiecesGrid';
+import LinerRow from './LinerRow';
 import React from 'react';
 
 interface WinterPiece {
@@ -28,7 +30,7 @@ const DETAILS = [
 // Atmosphere photos (no products): snow and soft textures that set the winter mood.
 const MOODS = [
   { src: '/assets/winter01/g-mood-deer.webp', en: 'a world slowing down', zh: '世界慢了下来' },
-  { src: '/assets/winter01/g-mood-swans.webp', en: 'quiet, snowy mornings', zh: '安静的雪天早晨' },
+  { src: '/assets/winter01/g-mood-swans-2.webp', en: 'quiet, snowy mornings', zh: '安静的雪天早晨' },
   { src: '/assets/winter01/g-mood-fur.webp', en: 'soft things only', zh: '只想要软软的东西' },
   { src: '/assets/winter01/g-mood-bridge.webp', en: 'first snow, somewhere far', zh: '在远方，遇见初雪' },
 ];
@@ -42,7 +44,7 @@ const SELFIES = [
 
 interface WinterSelectionSectionProps {
   lang: 'en' | 'zh';
-  liveProducts?: { id: string; name: string; cnName?: string; price?: number; imageUrl?: string; series?: string }[];
+  liveProducts?: { id: string; name: string; cnName?: string; price?: number; imageUrl?: string; images?: string[]; series?: string; stock?: number; sizes?: unknown }[];
   onOpenProduct?: (productId: string) => void;
   onBrowseAll: () => void;
 }
@@ -54,10 +56,11 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
   const liveIdOf = (piece: WinterPiece) => liveProducts.find(p => matches(p, piece))?.id;
   const open = (liveId?: string) => (liveId && onOpenProduct ? onOpenProduct(liveId) : onBrowseAll());
 
-  // Any other product whose admin series mentions winter is listed below the moodboard.
-  const moreWinter = liveProducts.filter(
-    p => /winter|冬/i.test(p.series || '') && !WINTER_PIECES.some(piece => matches(p, piece)) && p.imageUrl
-  );
+  // Full "All Winter Pieces" grid: every listed product the Winter filter counts (same series test),
+  // featured pieces first so their numbers match the editorial above.
+  const allWinter = liveProducts
+    .filter(p => /winter|冬/i.test(p.series || ''))
+    .sort((a, b) => Number(WINTER_PIECES.some(w => matches(b, w))) - Number(WINTER_PIECES.some(w => matches(a, w))));
 
   const [pink] = WINTER_PIECES;
   const num = (piece: WinterPiece) => String(WINTER_PIECES.indexOf(piece) + 1).padStart(2, '0');
@@ -134,11 +137,11 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
   };
 
   return (
-    <section className="cippy-teaser-section !bg-[#f7f3ec]" aria-label="Cippy Winter Collection">
+    <section className="cippy-teaser-section cippy-season-grade !bg-[#f7f3ec]" aria-label="Cippy Winter Collection">
       <div className="mx-auto max-w-6xl py-4 md:py-8">
         {/* Opening spread: full-bleed film photo with the title written across it */}
         <div className="relative -mt-4 overflow-hidden md:-mt-8" style={{ marginInline: 'calc(-1 * clamp(16px, 4vw, 64px))' }}>
-          <img src="/assets/winter01/g-mood-deer.webp" alt="" className="block h-[62vh] max-h-[620px] min-h-[380px] w-full scale-105 object-cover object-[50%_75%] blur-[0.6px]" />
+          <img src="/assets/winter01/g-mood-deer-hd.webp" alt="" className="block h-[62vh] max-h-[620px] min-h-[380px] w-full scale-105 object-cover object-[50%_75%]" />
           <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#392a27]/25 via-transparent to-[#392a27]/30" />
           <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.22] mix-blend-overlay"
             style={{ backgroundImage: "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")" }} />
@@ -158,16 +161,32 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
           </div>
         </div>
 
+        {/* A discreet shop shortcut below the opening spread. */}
+        {allWinter.length > 0 && (
+          <div className="mt-4 flex justify-center md:mt-6">
+            <button type="button" aria-controls="winter-pieces"
+              onClick={() => { const grid = document.getElementById('winter-pieces'); if (grid) { grid.focus({ preventScroll: true }); grid.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); } }}
+              className="inline-flex min-h-[44px] items-center gap-2 border-b border-[#392A27] px-3 text-[12px] font-semibold uppercase tracking-[0.16em] text-[#392A27] hover:text-[#9E6F76] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
+              <span>{zh ? `浏览冬季全部 ${allWinter.length} 件` : `Shop Winter · ${allWinter.length} pieces`}</span><span aria-hidden="true">↓</span>
+            </button>
+          </div>
+        )}
+
         {/* Liner-notes spread */}
         <div className="relative mt-10 grid gap-6 md:mt-16 lg:grid-cols-12 lg:gap-x-10">
           <p aria-hidden className="absolute -left-2 top-6 hidden origin-top-left translate-y-full -rotate-90 whitespace-nowrap font-mono text-[10px] tracking-[0.3em] text-[#705F5B] lg:block">
             01 — CIPPY WINTER — EP 01
           </p>
-          <img src="/assets/winter01/g-mood-fur.webp" alt="" className="block w-full lg:col-span-6 lg:col-start-2" />
-          <div className="flex flex-col lg:col-span-5">
+          <LinerRow lang={lang} liveProducts={liveProducts} onOpen={open} className="lg:col-span-10 lg:col-start-2" shots={[
+            { src: '/assets/products/pink-lace-knit-set/05.webp', product: 'Lace Cami & V-Neck Knit 2-Piece Set', en: 'dusty rose set, worn', zh: '雾粉两件套上身' },
+            { src: '/assets/products/cable-cape-set/05.webp', product: 'Cable-Knit Turtleneck Cape & Knit Top Set', en: 'oat cape, worn', zh: '燕麦色斗篷上身' },
+            { src: '/assets/products/contrast-collar-knit-set/02.webp', product: 'Contrast-Collar Knit Sweater & Mini Skirt Set', en: 'coffee knit set, worn', zh: '咖啡色针织套装上身' },
+            { src: '/assets/products/fur-trim-vest-set/06.webp', product: 'Fur-Trim Cable Vest & Ribbed Knit Top Set', en: 'red fur-trim vest, worn', zh: '红色毛毛领马甲上身' },
+          ]} />
+          <div className="flex flex-col lg:col-span-8 lg:col-start-3">
             <p className="font-mono text-[11px] tracking-[0.28em] text-[#392a27]">
               EP. 01 <span className="mx-2 text-[#C99FA5]">·</span>
-              {Array.from({ length: WINTER_PIECES.length + moreWinter.length }, (_, i) => String(i + 1).padStart(2, '0')).map(n => <span key={n} className="mr-3">{n}</span>)}
+              {Array.from({ length: Math.max(allWinter.length, WINTER_PIECES.length) }, (_, i) => String(i + 1).padStart(2, '0')).map(n => <span key={n} className="mr-3">{n}</span>)}
             </p>
             <p className="mt-5 text-[15px] leading-relaxed text-[#392a27]">
               {zh
@@ -238,24 +257,7 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
 
         </div>
 
-        {moreWinter.length > 0 && (
-          <div className="mt-14 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-8">
-            {moreWinter.map((p, i) => (
-              <button key={p.id} type="button" onClick={() => open(p.id)} className="group block text-left">
-                <div className={MAT}>
-                  <div className="aspect-[3/4] overflow-hidden">
-                    <img src={p.imageUrl} alt={zh ? p.cnName || p.name : p.name} loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-[900ms] group-hover:scale-[1.025]" />
-                  </div>
-                </div>
-                <span className="mt-2.5 block px-0.5 text-[13px] leading-snug text-[#392a27]">
-                  <span className="mr-1.5 text-[#C99FA5]">{String(WINTER_PIECES.length + i + 1).padStart(2, '0')}</span>{zh ? p.cnName || p.name : p.name}
-                </span>
-                {p.price ? <span className="mt-1 block px-0.5 text-[12.5px] font-medium text-[#5b4a46]">RM {p.price}</span> : null}
-              </button>
-            ))}
-          </div>
-        )}
+        <SeasonPiecesGrid id="winter-pieces" lang={lang} title={{ en: 'All Winter Pieces', zh: '全部冬季单品' }} products={allWinter} onOpen={(id) => open(id)} />
 
         <p aria-hidden className="cippy-script mt-16 select-none text-center text-[72px] leading-none text-[#392a27] md:mt-24 md:text-[160px]">Winter Collection</p>
 

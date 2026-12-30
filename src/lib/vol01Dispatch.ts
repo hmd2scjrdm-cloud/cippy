@@ -1,4 +1,7 @@
-// Vol. 01 launch batch (SKUs 021-026) ships slightly later than regular ready stock (before 12.12).
+// Vol. 01 launch batch (SKUs 021-026). The special "ships before 12.12" date has passed, so these
+// items now follow the normal ready-stock / preorder timing. Flip VOL01_SPECIAL_DISPATCH back on only
+// with a newly confirmed date (and update the wording that uses it).
+const VOL01_SPECIAL_DISPATCH = false;
 const VOL01_BATCH_SKUS = new Set(['021', '022', '023', '024', '025', '026']);
 const VOL01_BATCH_IDS = new Set([
   '6bf5126c-0a1b-43c6-b3da-96f722a5fe11', // 021
@@ -10,7 +13,7 @@ const VOL01_BATCH_IDS = new Set([
 ]);
 
 export function isDec12BatchProduct(product?: { id?: string; baseProductId?: string; sku?: string } | null): boolean {
-  if (!product) return false;
+  if (!VOL01_SPECIAL_DISPATCH || !product) return false;
   if (product.sku && VOL01_BATCH_SKUS.has(String(product.sku).trim())) return true;
   const rawId = String(product.baseProductId || product.id || '').trim();
   for (const id of VOL01_BATCH_IDS) {

@@ -1,3 +1,4 @@
+import { productPath } from '../lib/seoShared.js';
 import { autoSelectedColor, isNoColor, shouldShowColorPicker } from '../lib/productColors';
 import React, { useState } from 'react';
 import { Product } from '../types';
@@ -302,7 +303,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
 
         {product.imageUrl ? (
           <a
-            href={`/?product=${encodeURIComponent(product.id)}`}
+            href={productPath(product)}
             onClick={(event) => { event.stopPropagation(); if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); handleCardClick(); }}
             className="relative block w-full h-full overflow-hidden"
             aria-label={lang === 'zh' ? `查看 ${product.cnName}` : `View ${product.name}`}
@@ -316,9 +317,10 @@ const ProductCard: React.FC<ProductCardProps> = ({
             {secondaryImage && (
               <img loading="lazy" decoding="async"
                 src={secondaryImage}
-                alt=""
+                alt="" aria-hidden="true"
+                onError={event => { event.currentTarget.style.display = 'none'; }}
                 referrerPolicy="no-referrer"
-                className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-300 motion-reduce:transition-none"
               />
             )}
           </a>
@@ -449,7 +451,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
       {/* Clean 2-Line Boutique Details (Taobao / Korean Showroom style) */}
       <div className="pt-2.5 flex-1 flex flex-col justify-between space-y-1">
         <h3 className={`${activeArchetype.fontTitle} font-medium text-[#392A27] text-sm leading-snug tracking-tight group-hover:text-[#9A7680] transition-colors duration-200 line-clamp-2`}>
-          <a href={`/?product=${encodeURIComponent(product.id)}`} onClick={(event) => { if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); handleCardClick(); }}>
+          <a href={productPath(product)} onClick={(event) => { if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); handleCardClick(); }}>
             {lang === 'zh' ? product.cnName : product.name}
           </a>
         </h3>

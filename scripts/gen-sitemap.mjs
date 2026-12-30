@@ -1,6 +1,7 @@
 // Generates public/sitemap.xml and public/llms.txt from live Supabase products + store collections.
 // Runs before `vite build`; output is committed so crawlers & AI search engines always have fresh files.
 import { writeFileSync, existsSync } from 'node:fs';
+import { productPath, collectionPath, isPublicProduct } from '../src/lib/seoShared.js';
 
 const SITE_URL = 'https://cippy.vercel.app';
 const SUPABASE_URL = 'https://ilzeziznxzaxxudzhdmu.supabase.co';
@@ -19,16 +20,16 @@ const escapeXml = (str) =>
 // Static collection pages with priorities
 const staticPages = [
   { loc: '/', changefreq: 'daily', priority: '1.0', title: 'Cippy Malaysia | Korean Romantic Wardrobe & Petite Edit' },
-  { loc: '/?collection=all', changefreq: 'daily', priority: '0.9', title: 'Shop All Women\'s Clothing' },
-  { loc: '/?collection=petite', changefreq: 'weekly', priority: '0.8', title: 'Petite Edit (S-M, 150-162cm)' },
-  { loc: '/?collection=seoul', changefreq: 'weekly', priority: '0.8', title: 'Afternoon Seoul Korean Edit' },
-  { loc: '/?collection=basics', changefreq: 'weekly', priority: '0.8', title: 'Daily Basics' },
-  { loc: '/?collection=dresses', changefreq: 'weekly', priority: '0.8', title: 'Little Dress & Occasion Dresses' },
-  { loc: '/?collection=tops', changefreq: 'weekly', priority: '0.8', title: 'Women\'s Tops' },
-  { loc: '/?collection=bottoms', changefreq: 'weekly', priority: '0.8', title: 'Bottoms (Shorts & Wide Pants)' },
-  { loc: '/?collection=skirts', changefreq: 'weekly', priority: '0.8', title: 'Mini & A-Line Skirts' },
-  { loc: '/?collection=outerwear', changefreq: 'weekly', priority: '0.8', title: 'Cardigans & Outerwear' },
-  { loc: '/?collection=sets', changefreq: 'weekly', priority: '0.8', title: 'Matching Outfit Sets' },
+  { loc: collectionPath('all'), changefreq: 'daily', priority: '0.9', title: 'Shop All Women\'s Clothing' },
+  { loc: collectionPath('petite'), changefreq: 'weekly', priority: '0.8', title: 'Petite Edit (S-M, 150-162cm)' },
+  { loc: collectionPath('seoul'), changefreq: 'weekly', priority: '0.8', title: 'Afternoon Seoul Korean Edit' },
+  { loc: collectionPath('basics'), changefreq: 'weekly', priority: '0.8', title: 'Daily Basics' },
+  { loc: collectionPath('dresses'), changefreq: 'weekly', priority: '0.8', title: 'Little Dress & Occasion Dresses' },
+  { loc: collectionPath('tops'), changefreq: 'weekly', priority: '0.8', title: 'Women\'s Tops' },
+  { loc: collectionPath('bottoms'), changefreq: 'weekly', priority: '0.8', title: 'Bottoms (Shorts & Wide Pants)' },
+  { loc: collectionPath('skirts'), changefreq: 'weekly', priority: '0.8', title: 'Mini & A-Line Skirts' },
+  { loc: collectionPath('outerwear'), changefreq: 'weekly', priority: '0.8', title: 'Cardigans & Outerwear' },
+  { loc: collectionPath('sets'), changefreq: 'weekly', priority: '0.8', title: 'Matching Outfit Sets' },
 ];
 
 // Fetch all products from Supabase
@@ -83,7 +84,7 @@ for (const product of products) {
     ? `\n    <image:image>\n      <image:loc>${escapeXml(product.image_url)}</image:loc>\n    </image:image>`
     : '';
   urlEntries.push(`  <url>
-    <loc>${escapeXml(`${SITE_URL}/?product=${encodeURIComponent(product.id)}`)}</loc>
+    <loc>${escapeXml(`${SITE_URL}${productPath(product)}`)}</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>${imageTag}
@@ -101,13 +102,13 @@ writeFileSync('public/sitemap.xml', xml);
 console.log(`sitemap.xml: ${urlEntries.length} URLs (${staticPages.length} static + ${products.length} products)`);
 
 // Generate public/llms.txt for AI Search Engines (ChatGPT Search, Perplexity, Claude, Google AI Overviews)
-const productLines = products.map((p) => {
+const productLines = products.filter((p) => isPublicProduct(p)).map((p) => {
   const name = String(p.name || '').trim();
   const zh = p.name_zh ? ` (${String(p.name_zh).trim()})` : '';
   const price = p.price != null ? `RM ${p.price}` : 'MYR';
   const stockLabel = Number(p.stock || 0) > 0 ? 'In Stock' : 'Preorder';
   const desc = p.description ? ` — ${String(p.description).replace(/\s+/g, ' ').trim().slice(0, 140)}` : '';
-  return `- [${name}${zh}](${SITE_URL}/?product=${encodeURIComponent(p.id)}): ${price} | ${p.category || 'womenswear'} | ${stockLabel}${desc}`;
+  return `- [${name}${zh}](${SITE_URL}${productPath(p)}): ${price} | ${p.category || 'womenswear'} | ${stockLabel}${desc}`;
 });
 
 const llmsTxt = `# Cippy Malaysia (Cippy KL)
@@ -130,7 +131,7 @@ const llmsTxt = `# Cippy Malaysia (Cippy KL)
 ${staticPages.map((p) => `- [${p.title}](${SITE_URL}${p.loc})`).join('\n')}
 
 ## Current Catalog (${products.length} items, updated ${today})
-${productLines.length > 0 ? productLines.join('\n') : '- Browse all pieces at ' + SITE_URL + '/?collection=all'}
+${productLines.length > 0 ? productLines.join('\n') : '- Browse all pieces at ' + SITE_URL + '/collections/all'}
 `;
 
 writeFileSync('public/llms.txt', llmsTxt);

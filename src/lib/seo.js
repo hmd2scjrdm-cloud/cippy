@@ -1,4 +1,5 @@
-export const SITE_URL = 'https://cippy.vercel.app';
+import { SITE_URL, productPath, collectionPath, buildProductJsonLd, buildFaqJsonLd } from './seoShared.js';
+export { SITE_URL };
 
 const categoryCopy = {
   all: { en: ['Shop All Women\'s Clothing', 'Shop Cippy petite-friendly Korean-inspired womenswear in Malaysia. Browse dresses, tops, bottoms and matching sets with prices in RM.'], zh: ['全部女装', '选购 Cippy 马来西亚小个子韩系女装：连衣裙、上装、下装与套装搭配，价格以 RM 显示。'] },
@@ -38,7 +39,7 @@ export function getSeoData({ category = null, product = null, lang = 'en' } = {}
     return {
       title: `${name} | Cippy Malaysia`,
       description: String(description).replace(/\s+/g, ' ').trim().slice(0, 260),
-      url: `${SITE_URL}/?product=${encodeURIComponent(product.id)}`,
+      url: `${SITE_URL}${productPath(product)}`,
       image: product.imageUrl || `${SITE_URL}/assets/cippy-logo-new.png`,
       type: 'product',
       product,
@@ -52,7 +53,7 @@ export function getSeoData({ category = null, product = null, lang = 'en' } = {}
 
   if (category && categoryCopy[category]) {
     const [name, description] = categoryCopy[category][lang === 'zh' ? 'zh' : 'en'];
-    return { title: `${name} | Cippy Malaysia`, description, url: `${SITE_URL}/?collection=${category}`, image: `${SITE_URL}/assets/cippy-logo-new.png`, type: 'website', category };
+    return { title: `${name} | Cippy Malaysia`, description, url: `${SITE_URL}${collectionPath(category)}`, image: `${SITE_URL}/assets/cippy-logo-new.png`, type: 'website', category };
   }
 
   return {
@@ -128,54 +129,13 @@ export function applySeo(data, lang = 'en') {
       ...(product.detailImages || []).map(toAbs),
     ].filter(Boolean)));
 
-    const productData = {
-      '@context': 'https://schema.org',
-      '@type': 'Product',
-      name: product.name,
-      description: data.description,
-      image: images,
+    // Same builder as the pre-rendered HTML, fed with live data so stock and price stay current.
+    const productData = buildProductJsonLd(product, {
       url: data.url,
-      sku: product.id,
-      brand: { '@type': 'Brand', name: 'Cippy' },
-      category: lang === 'zh' ? (categoryNames[product.category]?.zh || product.category) : (categoryNames[product.category]?.en || product.category),
-      offers: {
-        '@type': 'Offer',
-        priceCurrency: 'MYR',
-        price: Number(product.price),
-        availability: Number(product.stock || 0) > 0 ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder',
-        url: data.url,
-        seller: { '@type': 'Organization', name: 'Cippy Malaysia' },
-        itemCondition: 'https://schema.org/NewCondition',
-        shippingDetails: {
-          '@type': 'OfferShippingDetails',
-          shippingRate: {
-            '@type': 'MonetaryAmount',
-            value: '8',
-            currency: 'MYR',
-          },
-          shippingDestination: {
-            '@type': 'DefinedRegion',
-            addressCountry: 'MY',
-          },
-          deliveryTime: {
-            '@type': 'ShippingDeliveryTime',
-            handlingTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 3, unitCode: 'DAY' },
-            transitTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 5, unitCode: 'DAY' },
-          },
-        },
-        hasMerchantReturnPolicy: {
-          '@type': 'MerchantReturnPolicy',
-          applicableCountry: 'MY',
-          returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-          merchantReturnDays: 1,
-          returnMethod: 'https://schema.org/ReturnByMail',
-        },
-      },
-    };
-
-    if (product.cnName && product.cnName !== product.name) {
-      productData.alternateName = product.cnName;
-    }
+      description: data.description,
+      images,
+      categoryName: lang === 'zh' ? (categoryNames[product.category]?.zh || product.category) : (categoryNames[product.category]?.en || product.category),
+    });
 
     injectJsonLd('cippy-product-schema', productData);
   }
@@ -187,7 +147,7 @@ export function applySeo(data, lang = 'en') {
   if (data.category && categoryNames[data.category] && !data.product) {
     const catName = lang === 'zh' ? categoryNames[data.category].zh : categoryNames[data.category].en;
     breadcrumbItems.push({
-      '@type': 'ListItem', position: 2, name: catName, item: `${SITE_URL}/?collection=${data.category}`,
+      '@type': 'ListItem', position: 2, name: catName, item: `${SITE_URL}${collectionPath(data.category)}`,
     });
   }
   if (data.product) {
@@ -195,7 +155,7 @@ export function applySeo(data, lang = 'en') {
     if (productCat && categoryNames[productCat]) {
       const catName = lang === 'zh' ? categoryNames[productCat].zh : categoryNames[productCat].en;
       breadcrumbItems.push({
-        '@type': 'ListItem', position: 2, name: catName, item: `${SITE_URL}/?collection=${productCat}`,
+        '@type': 'ListItem', position: 2, name: catName, item: `${SITE_URL}${collectionPath(productCat)}`,
       });
     }
     const productName = lang === 'zh' ? (data.product.cnName || data.product.name) : data.product.name;
@@ -224,7 +184,7 @@ export function applySeo(data, lang = 'en') {
       itemListElement: currentCollectionProducts.slice(0, 20).map((p, i) => ({
         '@type': 'ListItem',
         position: i + 1,
-        url: `${SITE_URL}/?product=${encodeURIComponent(p.id)}`,
+        url: `${SITE_URL}${productPath(p)}`,
         name: lang === 'zh' ? (p.cnName || p.name) : p.name,
       })),
     });
@@ -235,20 +195,13 @@ export function applySeo(data, lang = 'en') {
 }
 
 // Inject FAQ schema (call on load and when language changes)
+// The FAQPage schema mirrors the FAQ visible on the home page only; other pages carry none.
 export function injectFaqSchema(faqs, lang = 'en') {
-  if (!Array.isArray(faqs) || faqs.length === 0) return;
-  injectJsonLd('cippy-faq-schema', {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map(faq => ({
-      '@type': 'Question',
-      name: lang === 'zh' ? faq.qZh : faq.qEn,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: lang === 'zh' ? faq.aZh : faq.aEn,
-      },
-    })),
-  });
+  if (!Array.isArray(faqs) || faqs.length === 0) {
+    document.getElementById('cippy-faq-schema')?.remove();
+    return;
+  }
+  injectJsonLd('cippy-faq-schema', buildFaqJsonLd(faqs, lang));
 }
 
 // Store filtered products for collection-level ItemList schema

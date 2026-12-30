@@ -9,11 +9,28 @@ import ShoppingBagDrawer from './components/ShoppingBag';
 import CheckoutPage from './components/CheckoutPage';
 import ProductDetailModal from './components/ProductDetailModal';
 import Vol01TeaserSection from './components/Vol01TeaserSection';
-import WinterSelectionSection from './components/WinterSelectionSection';
 import SeasonPicker from './components/SeasonPicker';
+import WinterSelectionSection from './components/WinterSelectionSection';
+import SummerSelectionSection from './components/SummerSelectionSection';
+import HomeFaq from './components/HomeFaq';
 import { supabase } from './lib/supabase';
 import { opt, optAll } from './lib/optimizeImage';
-import { loadSiteConfig } from './lib/siteConfig';
+import { loadSiteConfig, useSiteConfig } from './lib/siteConfig';
+import { parseSeoPath, productPath, collectionPath, idMatchesPrefix, homeFaqs, BRAND_INTRO } from './lib/seoShared.js';
+
+// Builds a same-site URL for a clean path while keeping the shopper's language and season.
+const seoUrl = (path: string, extra: Record<string, string> = {}) => {
+  const current = new URLSearchParams(window.location.search);
+  const next = new URLSearchParams();
+  for (const key of ['lang', 'season']) {
+    const v = current.get(key);
+    if (v) next.set(key, v);
+  }
+  for (const [k, v] of Object.entries(extra)) next.set(k, v);
+  const qs = next.toString();
+  return `${path}${qs ? `?${qs}` : ''}`;
+};
+const routeNow = () => parseSeoPath(window.location.pathname) as { productIdPrefix?: string; collection?: string };
 import { loadSiteContent, useSiteContent, homeImage } from './lib/siteContent';
 import { applyContentOverrides } from './lib/contentWalk';
 import { containsChinese, specLabel } from './lib/productLocalization';
@@ -434,11 +451,11 @@ export default function App() {
   
   // Category filter state
   const [selectedCategory, setSelectedCategory] = useState<CatalogCategory>(() => {
-    const category = new URLSearchParams(window.location.search).get('collection') as CatalogCategory;
+    const category = (routeNow().collection || new URLSearchParams(window.location.search).get('collection')) as CatalogCategory;
     return catalogCategories.includes(category) ? category : 'all';
   });
   const [collectionOpen, setCollectionOpen] = useState(() =>
-    new URLSearchParams(window.location.search).has('collection') || new URLSearchParams(window.location.search).has('q')
+    !routeNow().collection && (new URLSearchParams(window.location.search).has('collection') || new URLSearchParams(window.location.search).has('q'))
   );
   const [productSearchQuery, setProductSearchQuery] = useState(() => new URLSearchParams(window.location.search).get('q') || '');
   const [sortBy, setSortBy] = useState<'newest' | 'price-asc' | 'price-desc' | 'best-sellers'>('newest');
@@ -451,10 +468,7 @@ export default function App() {
     setSelectedCategory(category);
     setSelectedProduct(null);
     setProductSearchQuery('');
-    const url = new URL(window.location.href);
-    url.searchParams.delete('product');
-    url.searchParams.set('collection', category);
-    window.history.pushState({}, '', url);
+    window.history.pushState({}, '', seoUrl(collectionPath(category)));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -462,10 +476,7 @@ export default function App() {
     setActiveTab('rtw');
     setCollectionOpen(false);
     setSelectedProduct(null);
-    const url = new URL(window.location.href);
-    url.searchParams.delete('collection');
-    url.searchParams.delete('product');
-    window.history.pushState({}, '', url);
+    window.history.pushState({}, '', seoUrl('/'));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -478,83 +489,117 @@ export default function App() {
   const setSeason = (v: 'winter' | 'summer') => {
     setSeasonState(v);
     setViewAllState(false);
-    const url = new URL(window.location.href);
-    url.searchParams.set('season', v);
-    url.searchParams.delete('view');
-    window.history.pushState({}, '', url);
+    window.history.pushState({}, '', seoUrl('/', { season: v }));
     window.scrollTo({ top: 0 });
   };
   React.useEffect(() => {
     const onPop = () => {
       const v = new URLSearchParams(window.location.search).get('season');
       setSeasonState(v === 'winter' || v === 'summer' ? v : null);
-      setViewAllState(new URLSearchParams(window.location.search).get('view') === 'all');
+      setViewAllState(!!routeNow().collection || new URLSearchParams(window.location.search).get('view') === 'all');
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
-  const [viewAll, setViewAllState] = useState<boolean>(() => typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('view') === 'all');
+  const [viewAll, setViewAllState] = useState<boolean>(() => typeof window !== 'undefined' && (!!routeNow().collection || new URLSearchParams(window.location.search).get('view') === 'all'));
+  const pendingCategoryRef = React.useRef<CatalogCategory | null>(null);
   const goAll = () => {
+    // From the home page (Summer by default) the listing keeps that season instead of mixing in Winter.
+    const listSeason = season ?? 'summer';
+    if (!season) setSeasonState(listSeason);
     setViewAllState(true);
-    const url = new URL(window.location.href);
-    url.searchParams.set('view', 'all');
-    window.history.pushState({}, '', url);
+    const category = pendingCategoryRef.current || selectedCategory || 'all';
+    pendingCategoryRef.current = null;
+    window.history.pushState({}, '', seoUrl(collectionPath(category), { season: listSeason }));
+    window.scrollTo({ top: 0 });
+  };
+  const showAllSeasons = () => {
+    setSeasonState(null);
+    setViewAllState(true);
+    setCollectionOpen(false);
+    const url = new URL(seoUrl(collectionPath(selectedCategory || 'all')), window.location.origin);
+    url.searchParams.delete('season');
+    window.history.pushState({}, '', url.pathname + url.search);
     window.scrollTo({ top: 0 });
   };
   const leaveAll = () => {
     setViewAllState(false);
-    const url = new URL(window.location.href);
-    url.searchParams.delete('view');
-    window.history.pushState({}, '', url);
+    window.history.pushState({}, '', seoUrl('/'));
     window.scrollTo({ top: 0 });
   };
 
   const selectCollectionCategory = (category: CatalogCategory) => {
     setSelectedCategory(category);
-    const url = new URL(window.location.href);
-    url.searchParams.set('collection', category);
-    window.history.replaceState({}, '', url);
+    pendingCategoryRef.current = category;
+    if (routeNow().collection) window.history.replaceState({}, '', seoUrl(collectionPath(category)));
   };
 
+  // Where "Back" on a product page returns to (the list or page the shopper came from).
+  const productReturnUrlRef = React.useRef<string | null>(null);
   const openProduct = (product: Product) => {
     setSelectedProduct(product);
-    const url = new URL(window.location.href);
-    url.searchParams.delete('collection');
-    url.searchParams.set('product', product.id);
-    window.history.pushState({}, '', url);
+    if (!routeNow().productIdPrefix) productReturnUrlRef.current = window.location.pathname + window.location.search;
+    window.history.pushState({}, '', seoUrl(productPath(product)));
   };
 
   const closeProduct = () => {
     setSelectedProduct(null);
-    const url = new URL(window.location.href);
-    url.searchParams.delete('product');
-    url.searchParams.set('collection', selectedCategory);
-    window.history.replaceState({}, '', url);
+    const back = productReturnUrlRef.current || seoUrl(collectionPath(selectedCategory));
+    if (!productReturnUrlRef.current) { setCollectionOpen(false); setViewAllState(true); }
+    productReturnUrlRef.current = null;
+    window.history.replaceState({}, '', back);
+  };
+
+  // Resolve /products/<slug> (and the legacy ?product=<id> link, which is then rewritten to the clean URL).
+  const findRouteProduct = () => {
+    const prefix = routeNow().productIdPrefix;
+    const legacyId = new URLSearchParams(window.location.search).get('product');
+    if (prefix) return dbProducts.find((item) => idMatchesPrefix(item.id, prefix)) || null;
+    if (legacyId) return dbProducts.find((item) => item.id === legacyId) || null;
+    return null;
   };
 
   React.useEffect(() => {
-    const productId = new URLSearchParams(window.location.search).get('product');
-    if (!productId) return;
-    const product = dbProducts.find((item) => item.id === productId);
+    const legacy = new URLSearchParams(window.location.search);
+    // Legacy ?collection= link without a product: move to the clean collection URL (client-side fallback).
+    if (!routeNow().productIdPrefix && !legacy.get('product') && legacy.get('collection') && window.location.pathname === '/') {
+      const category = legacy.get('collection') as CatalogCategory;
+      if (catalogCategories.includes(category) && category !== 'wishlist') {
+        window.history.replaceState({}, '', seoUrl(collectionPath(category)));
+        setViewAllState(true);
+        setCollectionOpen(false);
+      }
+    }
+    const product = findRouteProduct();
     if (product) {
       setSelectedProduct(product);
       setCollectionOpen(true);
       setSelectedCategory((product.category as CatalogCategory) || 'all');
+      const clean = seoUrl(productPath(product));
+      if (window.location.pathname + window.location.search !== clean) window.history.replaceState({}, '', clean);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dbProducts]);
 
+  const liveSiteConfig = useSiteConfig();
+  const homeFaqList = React.useMemo(() => homeFaqs(liveSiteConfig), [liveSiteConfig]);
+  const isHomeView = !selectedProduct && !viewAll && !routeNow().collection;
   React.useEffect(() => {
-    injectFaqSchema(faqs, lang);
-  }, [faqs, lang]);
+    injectFaqSchema(isHomeView ? homeFaqList : [], lang);
+  }, [homeFaqList, lang, isHomeView]);
 
   React.useEffect(() => {
     const restoreCollectionView = () => {
-      const category = new URLSearchParams(window.location.search).get('collection') as CatalogCategory | null;
-      setCollectionOpen(category !== null);
+      const route = routeNow();
+      const category = (route.collection || new URLSearchParams(window.location.search).get('collection')) as CatalogCategory | null;
+      // Clean /collections/<name> URLs use the "all pieces" page; only legacy ?collection= opens the old catalog view.
+      setCollectionOpen(!route.collection && category !== null);
       setSelectedCategory(category && catalogCategories.includes(category) ? category : 'all');
       const productId = new URLSearchParams(window.location.search).get('product');
-      const product = dbProducts.find((item) => item.id === productId);
+      const product = route.productIdPrefix
+        ? dbProducts.find((item) => idMatchesPrefix(item.id, route.productIdPrefix))
+        : dbProducts.find((item) => item.id === productId);
       setSelectedProduct(product || null);
       if (product) setCollectionOpen(true);
       setActiveTab('rtw');
@@ -985,6 +1030,7 @@ export default function App() {
   const [composerMessageZH, setComposerMessageZH] = useState('亲爱的闺蜜，Cippy 严选甄选的成衣新品 {product_name} 正式发布啦！这次的新品融合了我们最具标志性的剪裁美学，无论是蕾丝花边、棉麻垂感，还是精美蝴蝶结，都能为您带来绝妙的温润质感。欢迎点击下方链接查看新品详情与一键下单。');
   const [composerMessage, setComposerMessage] = useState('Hi there, Cippy’s new piece {product_name} has just landed! Curated for our Korean romantic wardrobe with thoughtful S–M proportions and soft feminine details. View sizing and shop via the link below.');
   // Filter products by category and search query
+  const summerProducts = dbProducts.filter(p => !isWinterProduct(p));
   const filteredProducts = dbProducts.filter(p => {
     const matchesCategory = selectedCategory === 'all'
       || (selectedCategory === 'wishlist'
@@ -1029,12 +1075,12 @@ export default function App() {
   React.useEffect(() => {
     setCollectionProducts(sortedProducts);
     applySeo(getSeoData({
-      category: activeTab === 'rtw' && collectionOpen ? selectedCategory : null,
+      category: activeTab === 'rtw' && (collectionOpen || viewAll) ? selectedCategory : null,
       product: selectedProduct,
       lang,
     }), lang);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeTab, collectionOpen, selectedCategory, selectedProduct, lang, collectionSeoKey]);
+  }, [activeTab, collectionOpen, viewAll, selectedCategory, selectedProduct, lang, collectionSeoKey]);
 
   // Cart operations
   const handleAddProductToCart = (product: Product, size: 'S' | 'M') => {
@@ -1419,7 +1465,7 @@ export default function App() {
                   aria-label="Menu"
                   aria-expanded={mobileNavOpen}
                   onClick={() => setMobileNavOpen((o) => !o)}
-                  className="lg:hidden absolute left-0 top-1/2 -translate-y-1/2 p-2 -ml-2 text-[#392A27] cursor-pointer"
+                  className="lg:hidden absolute left-0 top-1/2 -translate-y-1/2 p-2.5 -ml-2.5 text-[#392A27] cursor-pointer"
                 >
                   {mobileNavOpen ? <X className="w-6 h-6" /> : (
                     <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
@@ -1427,9 +1473,17 @@ export default function App() {
                 </button>
                 <button
                   type="button"
+                  onClick={toggleLanguage}
+                  aria-label={lang === 'zh' ? 'Switch to English' : '切换到中文'}
+                  className="sm:hidden absolute right-10 top-1/2 -translate-y-1/2 min-h-[44px] min-w-[44px] px-1 text-[13px] font-semibold text-[#392A27] cursor-pointer"
+                >
+                  {lang === 'zh' ? 'EN' : '中文'}
+                </button>
+                <button
+                  type="button"
                   aria-label="Cart"
                   onClick={() => setIsCartOpen(true)}
-                  className={`lg:hidden absolute right-0 top-1/2 -translate-y-1/2 p-2 -mr-2 cursor-pointer ${isCartAnimating ? 'animate-cart-shake' : ''} text-[#392A27]`}
+                  className={`lg:hidden absolute right-0 top-1/2 -translate-y-1/2 p-2.5 -mr-2.5 cursor-pointer ${isCartAnimating ? 'animate-cart-shake' : ''} text-[#392A27]`}
                 >
                   <ShoppingBag className="w-6 h-6" />
                   {totalCartCount > 0 && (
@@ -2043,21 +2097,19 @@ export default function App() {
                 </div>
               ) : isChaewon ? (
                 <div className="cippy-editorial-home">
-                  <SeasonPicker
-                    lang={lang}
-                    show={season === null}
-                    onPick={(v) => setSeason(v)}
-                  />
-                  {/* Season switcher: Winter and Summer are separate pages */}
-                  <nav className="mx-auto flex max-w-[1380px] items-baseline justify-center gap-7 px-4 pb-1 pt-5" role="tablist" aria-label={lang === 'zh' ? '选择季节' : 'Choose season'}>
-                    {(['winter', 'summer'] as const).map(v => {
-                      const active = (season ?? 'summer') === v;
+                  <SeasonPicker lang={lang} show={isHomeView && season === null} onPick={setSeason} />
+                  {/* Season switcher: Summer / Winter pages, plus an explicit "All seasons" listing. */}
+                  <nav className="cippy-season-nav mx-auto flex max-w-[1380px] items-center justify-center gap-1 px-3 pt-1" role="tablist" aria-label={lang === 'zh' ? '选择季节' : 'Choose season'}>
+                    {(['summer', 'winter', 'all'] as const).map(v => {
+                      const current = viewAll && season === null ? 'all' : (season ?? 'summer');
+                      const active = current === v;
+                      const label = v === 'summer' ? (lang === 'zh' ? '夏季 Summer' : 'Summer') : v === 'winter' ? (lang === 'zh' ? '冬季 Winter' : 'Winter') : (lang === 'zh' ? '全部季节' : 'All seasons');
                       return (
-                        <button key={v} type="button" role="tab" aria-selected={active} onClick={() => setSeason(v)}
-                          style={{ fontSize: 32, lineHeight: 1 }}
-                          className={`cippy-script relative pb-1.5 transition-colors ${active ? 'text-[#392a27]' : 'text-[#392a27]/35 hover:text-[#392a27]/70'}`}>
-                          {v === 'winter' ? 'Winter' : 'Summer'}
-                          <span aria-hidden className={`absolute inset-x-1 -bottom-0.5 h-px bg-[#C99FA5] transition-opacity ${active ? 'opacity-100' : 'opacity-0'}`} />
+                        <button key={v} type="button" role="tab" aria-selected={active}
+                          onClick={() => (v === 'all' ? showAllSeasons() : setSeason(v))}
+                          className={`relative min-h-[44px] px-3 text-[14px] font-medium tracking-[0.02em] transition-colors ${active ? 'text-[#392a27]' : 'text-[#8A7773] hover:text-[#392a27]'}`}>
+                          {label}
+                          <span aria-hidden className={`absolute inset-x-3 bottom-2 h-[1.5px] bg-[#392a27] transition-opacity ${active ? 'opacity-100' : 'opacity-0'}`} />
                         </button>
                       );
                     })}
@@ -2070,7 +2122,7 @@ export default function App() {
                       ← {lang === 'zh' ? '返回' : 'Back'}
                     </button>
                     <h1 className="cippy-teaser-title !mt-3 !text-[26px]">
-                      {season === 'winter' ? (lang === 'zh' ? '冬季全部商品' : 'All Winter Pieces') : (lang === 'zh' ? '全部商品' : 'All Pieces')}
+                      {season === 'winter' ? (lang === 'zh' ? '冬季全部商品' : 'Winter · All Pieces') : season === 'summer' ? (lang === 'zh' ? '夏季全部商品' : 'Summer · All Pieces') : (lang === 'zh' ? '全部季节 · 全部商品' : 'All seasons · All Pieces')}
                     </h1>
                   </div>
                   {/* Inline Taobao-Boutique Shop Wall (Direct Filter Header + Clean 4-Col Grid) */}
@@ -2174,234 +2226,18 @@ export default function App() {
                   </>
                   ) : (
                   <>
-                  {/* Brand New Cippy Vol. 01 Drop Teaser (Top Hero) */}
-                  <Vol01TeaserSection
+                  <SummerSelectionSection
                     lang={lang}
-                    onBrowseCurrentStock={() => {
+                    liveProducts={dbProducts}
+                    onOpenProduct={(id) => { const p = dbProducts.find(x => x.id === id); if (p) openProduct(p); }}
+                    onBrowseAll={() => {
                       selectCollectionCategory('all');
                       goAll();
                     }}
-                    liveProducts={dbProducts}
-                    onOpenProduct={(id) => { const p = dbProducts.find(x => x.id === id); if (p) openProduct(p); }}
                   />
-
-                  {/* 3-Column Full 3:4 Faux-Real Lookbook Gallery (Uncropped, Taobao/Korean Boutique Feel) */}
-                  <div className="cippy-editorial-gallery">
-                    <div
-                      ref={heroGalleryRef}
-                      className="cippy-editorial-hero"
-                      aria-label={lang === 'zh' ? 'Cippy 首页穿搭图集' : 'Cippy outfit gallery'}
-                      onScroll={(event) => {
-                        const gallery = event.currentTarget;
-                        if (gallery.clientWidth) setHeroSlideIndex(Math.round(gallery.scrollLeft / (gallery.clientWidth * 0.84)));
-                      }}
-                    >
-                      {([
-                        { key: 'hero.lookbookLeft', cat: 'tops' as CatalogCategory, num: '01', en: '01 · Tops', zh: '01 · 上衣', alt: 'Cippy tops on wooden hangers' },
-                        { key: 'hero.lookbookCenter', cat: 'sets' as CatalogCategory, num: '02', en: '02 · Sets & Skirts', zh: '02 · 套装 & 短裙', alt: 'Cippy lace top and plaid skirt flatlay' },
-                        { key: 'hero.lookbookRight', cat: 'bottoms' as CatalogCategory, num: '03', en: '03 · Bottoms', zh: '03 · 下装', alt: 'Cippy wide-leg drawstring pants stack' },
-                      ]).map((card) => (
-                        <button
-                          key={card.key}
-                          type="button"
-                          onClick={() => {
-                            selectCollectionCategory(card.cat);
-                            goAll();
-                          }}
-                          className="cippy-hero-card"
-                        >
-                          <div className="cippy-hero-card-media">
-                            <img src={homeImage(card.key, siteContent)} alt={card.alt} loading="eager" />
-                          </div>
-                          <div className="cippy-hero-card-caption">
-                            <span className="font-medium">{lang === 'zh' ? card.zh : card.en}</span>
-                            <ArrowRight className="w-3.5 h-3.5 text-[#9A7680] shrink-0" />
-                          </div>
-                        </button>
-                      ))}
-                    </div>
-                    <div className="cippy-editorial-gallery-dots" aria-label={lang === 'zh' ? '选择图集照片' : 'Select gallery photo'}>
-                      {[0, 1, 2].map((index) => (
-                        <button
-                          key={index}
-                          type="button"
-                          aria-label={lang === 'zh' ? `查看第 ${index + 1} 张照片` : `View photo ${index + 1}`}
-                          aria-current={heroSlideIndex === index ? 'true' : undefined}
-                          onClick={() => heroGalleryRef.current?.scrollTo({ left: index * heroGalleryRef.current.clientWidth * 0.84, behavior: 'smooth' })}
-                        />
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* "精选系列" (Vol. flatlay showcase) hidden at the owner's request. */}
-
-                  {/* Section 2: 2x2 Curated Edits (Afternoon Seoul / Daily Basics / Little Dress / Petite Edit) */}
-                  <section className="cippy-category-spotlight" aria-label={lang === 'zh' ? '按风格挑衣服' : 'Curated Edits'}>
-                    <div className="cippy-category-spotlight-head">
-                      <div>
-                        <p className="cippy-editorial-kicker">CURATED EDITS &middot; STYLE & FIT</p>
-                        <h2>{lang === 'zh' ? '按风格挑衣服' : 'Curated by Style & Fit'}</h2>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          selectCollectionCategory('all');
-                          goAll();
-                        }}
-                        className="cippy-editorial-link"
-                      >
-                        {lang === 'zh' ? '查看全部' : 'View all pieces'} <ArrowRight className="h-4 w-4" />
-                      </button>
-                    </div>
-
-                    <div className="cippy-persona-grid">
-                      {[
-                        {
-                          cat: 'seoul' as CatalogCategory,
-                          script: 'Afternoon Seoul',
-                          titleZh: '韩系日常',
-                          titleEn: 'Afternoon Seoul · Korean Edit',
-                          descEn: 'Lace-collar knits, puff sleeves & effortless Seoul layering',
-                          descZh: '蕾丝领针织、泡泡袖上衣，出门轻松搭出韩系感',
-                          ctaEn: 'Shop edit',
-                          ctaZh: '看看这组',
-                          featured: false,
-                        },
-                        {
-                          cat: 'basics' as CatalogCategory,
-                          script: 'Daily Basics',
-                          titleZh: '显瘦基础款',
-                          titleEn: 'Daily Basics · Everyday Fit',
-                          descEn: 'Waist-fit baby tees, A-line skirts, shorts & wide-leg pants',
-                          descZh: '收腰 Baby Tee、A 字短裙、抽绳短裤和显高阔腿裤',
-                          ctaEn: 'Shop edit',
-                          ctaZh: '看看这组',
-                          featured: false,
-                        },
-                        {
-                          cat: 'dresses' as CatalogCategory,
-                          script: 'Little Dress',
-                          titleZh: '约会连衣裙',
-                          titleEn: 'Little Dress · Occasion Edit',
-                          descEn: 'Floral lace, polka-dot cami & halter dresses for celebrations',
-                          descZh: '碎花蕾丝、波点吊带和挂脖短裙，约会生日拍照很出片',
-                          ctaEn: 'Shop edit',
-                          ctaZh: '看看这组',
-                          featured: false,
-                        },
-                        {
-                          cat: 'petite' as CatalogCategory,
-                          script: 'Petite Edit',
-                          titleZh: '150–162cm 小个子精选',
-                          titleEn: 'Petite Edit · S–M Proportions',
-                          descEn: 'Proportions curated for 150–162cm S–M frames',
-                          descZh: '帮小个子核对好衣长、裙长和腰线，不用再去改裤脚',
-                          ctaEn: 'Shop edit',
-                          ctaZh: '看看这组',
-                          featured: true,
-                        },
-                      ].map((card) => (
-                        <button
-                          key={card.cat}
-                          type="button"
-                          onClick={() => {
-                            selectCollectionCategory(card.cat);
-                            goAll();
-                          }}
-                          className={`cippy-persona-card cippy-edit-card ${card.featured ? 'is-featured' : ''}`}
-                        >
-                          <div>
-                            <div className="cippy-persona-script cippy-script">{card.script}</div>
-                            <div className="cippy-persona-title">{lang === 'zh' ? card.titleZh : card.titleEn}</div>
-                            <p className="cippy-persona-desc">{lang === 'zh' ? card.descZh : card.descEn}</p>
-                          </div>
-                          <div className="cippy-persona-cta">
-                            <span>{lang === 'zh' ? card.ctaZh : card.ctaEn}</span>
-                            <ArrowRight className="w-4 h-4" />
-                          </div>
-                        </button>
-                      ))}
-                    </div>
-                  </section>
-
-                  {/* Minimal Editorial Header */}
-                  <div className="cippy-editorial-intro">
-                    <div className="min-w-0">
-                      <p className="cippy-editorial-kicker">CIPPY &middot; VOL. 01 &middot; KUALA LUMPUR</p>
-                      <h1>
-                        {lang === 'zh' ? (
-                          <>好穿的韩系日常女装</>
-                        ) : (
-                          <>
-                            <span className="cippy-script text-[1.25em] text-[#C99FA5] mr-2 align-baseline">The</span>
-                            Romantic Wardrobe
-                          </>
-                        )}
-                      </h1>
-                      <p className="cippy-editorial-subtitle">
-                        {lang === 'zh'
-                          ? '150–162cm 小个子友好版型 · 全马现货发货'
-                          : 'Curated Korean pieces for petite S–M frames · Ready stock in Malaysia.'}
-                      </p>
-                    </div>
-                    <button type="button" onClick={() => { selectCollectionCategory('all'); goAll(); }} className="cippy-editorial-link">
-                      {lang === 'zh' ? `浏览全部 (${dbProducts.length})` : `Shop all (${dbProducts.length})`} <ArrowRight className="h-4 w-4" />
-                    </button>
-                  </div>
-
-
-
-                  {/* Shop the Look — Taobao-style Visual Pairing Feature */}
-                  {dbProducts.length >= 2 && (
-                    <section className="cippy-lookbook-feature" aria-label={lang === 'zh' ? '穿搭同款直达' : 'Shop the Look'}>
-                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                        <div className="lg:col-span-7 grid grid-cols-2 gap-3 sm:gap-4">
-                          <div className="aspect-[3/4] overflow-hidden bg-[#EDE4DC]">
-                            <img src="/assets/brand/faux-real-exp2-pov.webp" alt={lang === 'zh' ? '咖啡店俯拍穿搭' : 'Cafe POV outfit look'} className="w-full h-full object-cover" loading="lazy" />
-                          </div>
-                          <div className="aspect-[3/4] overflow-hidden bg-[#EDE4DC]">
-                            <img src="/assets/brand/faux-real-4-mirror.webp" alt={lang === 'zh' ? '对镜日常试穿' : 'Mirror try-on outfit'} className="w-full h-full object-cover" loading="lazy" />
-                          </div>
-                        </div>
-                        <div className="lg:col-span-5 space-y-5">
-                          <div>
-                            <p className="cippy-editorial-kicker">SHOP THE LOOK &middot; 上身穿搭参考</p>
-                            <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[#392A27] mt-1">
-                              {lang === 'zh' ? '照着穿就很顺眼' : 'Put-together looks, zero guesswork'}
-                            </h2>
-                            <p className="text-xs text-[#705F5B] mt-2 leading-relaxed">
-                              {lang === 'zh'
-                                ? '自然光实拍上身效果。点开单品就能看衣长、裙长和 S / M 实测尺寸。'
-                                : 'Honest everyday fit checks in natural light. Tap any piece below for exact measurements and S / M sizing.'}
-                            </p>
-                          </div>
-                          <div className="space-y-2.5">
-                            {dbProducts.slice(0, 3).map((item) => (
-                              <button
-                                key={item.id}
-                                type="button"
-                                onClick={() => openProduct(item)}
-                                className="w-full flex items-center justify-between gap-3 p-2.5 bg-[#FFFDFB] border border-[#E7DDD6] hover:border-[#392A27] transition-colors text-left cursor-pointer"
-                              >
-                                <div className="flex items-center gap-3 min-w-0">
-                                  {item.imageUrl && (
-                                    <img src={item.imageUrl} alt={lang === 'zh' ? item.cnName : item.name} className="w-12 h-16 object-cover bg-[#F3EDE6] shrink-0" referrerPolicy="no-referrer" />
-                                  )}
-                                  <div className="min-w-0">
-                                    <p className="text-xs font-medium text-[#392A27] truncate">{lang === 'zh' ? item.cnName : item.name}</p>
-                                    <p className="text-[11px] text-[#8A7773] mt-0.5">RM {item.price}</p>
-                                  </div>
-                                </div>
-                                <ArrowRight className="w-3.5 h-3.5 text-[#9A7680] shrink-0" />
-                              </button>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    </section>
-                  )}
                   </>
                   )}
+                  {!viewAll && <HomeFaq lang={lang} faqs={homeFaqList} />}
                 </div>
               ) : (
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch pt-2 pb-6">
@@ -3895,7 +3731,7 @@ export default function App() {
                                               {item.preorder
                                                 ? (lang === 'zh' ? '预订 · 预计 7–21 个工作日' : 'Preorder · 7–21 working days')
                                                 : isDec12BatchProduct({ id: item.product_id || item.id, sku: item.sku })
-                                                ? (lang === 'zh' ? 'Vol. 01 · 预计 12.12 前发出' : 'Vol. 01 · Ships before 12.12')
+                                                ? (lang === 'zh' ? 'Vol. 01 · 发货时间请向客服确认' : 'Vol. 01 · Confirm dispatch with us')
                                                 : (lang === 'zh' ? '现货 · 预计 1–3 个工作日' : 'Ready stock · 1–3 working days')}
                                             </span>
                                           </div>
