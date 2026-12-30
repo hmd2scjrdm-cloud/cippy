@@ -9,6 +9,7 @@ import ShoppingBagDrawer from './components/ShoppingBag';
 import CheckoutPage from './components/CheckoutPage';
 import ProductDetailModal from './components/ProductDetailModal';
 import Vol01TeaserSection from './components/Vol01TeaserSection';
+import SeasonPicker from './components/SeasonPicker';
 import WinterSelectionSection from './components/WinterSelectionSection';
 import SummerSelectionSection from './components/SummerSelectionSection';
 import HomeFaq from './components/HomeFaq';
@@ -2096,6 +2097,7 @@ export default function App() {
                 </div>
               ) : isChaewon ? (
                 <div className="cippy-editorial-home">
+                  <SeasonPicker lang={lang} show={isHomeView && season === null} onPick={setSeason} />
                   {/* Season switcher: Summer / Winter pages, plus an explicit "All seasons" listing. */}
                   <nav className="cippy-season-nav mx-auto flex max-w-[1380px] items-center justify-center gap-1 px-3 pt-1" role="tablist" aria-label={lang === 'zh' ? '选择季节' : 'Choose season'}>
                     {(['summer', 'winter', 'all'] as const).map(v => {
