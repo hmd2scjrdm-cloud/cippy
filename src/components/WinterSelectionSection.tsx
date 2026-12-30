@@ -29,7 +29,7 @@ const DETAILS = [
 // Atmosphere photos (no products): snow and soft textures that set the winter mood.
 const MOODS = [
   { src: '/assets/winter01/g-mood-deer.webp', en: 'a world slowing down', zh: '世界慢了下来' },
-  { src: '/assets/winter01/g-mood-swans.webp', en: 'quiet, snowy mornings', zh: '安静的雪天早晨' },
+  { src: '/assets/winter01/g-mood-swans-2.webp', en: 'quiet, snowy mornings', zh: '安静的雪天早晨' },
   { src: '/assets/winter01/g-mood-fur.webp', en: 'soft things only', zh: '只想要软软的东西' },
   { src: '/assets/winter01/g-mood-bridge.webp', en: 'first snow, somewhere far', zh: '在远方，遇见初雪' },
 ];
