@@ -7,13 +7,13 @@ export interface SeasonProduct {
 
 // "All <Season> Pieces" grid shared by the Summer and Winter pages: 3:4 photos, real stock labels,
 // two columns on phones and four on desktop. Every card opens the shared product page.
-export default function SeasonPiecesGrid({ lang, title, products, onOpen }: {
-  lang: 'en' | 'zh'; title: { en: string; zh: string }; products: SeasonProduct[]; onOpen: (id: string) => void;
+export default function SeasonPiecesGrid({ lang, title, products, onOpen, id }: {
+  lang: 'en' | 'zh'; title: { en: string; zh: string }; products: SeasonProduct[]; onOpen: (id: string) => void; id?: string;
 }) {
   const zh = lang === 'zh';
   if (!products.length) return null;
   return (
-    <section className="mt-14 md:mt-20" aria-label={zh ? title.zh : title.en}>
+    <section id={id} tabIndex={id ? -1 : undefined} className="mt-14 scroll-mt-28 md:mt-20" aria-label={zh ? title.zh : title.en}>
       <div className="mb-5 flex items-baseline justify-between border-b border-[#E7DDD6] pb-3">
         <h3 className="font-serif text-[24px] font-medium text-[#392a27] md:text-[28px]">{zh ? title.zh : title.en}</h3>
         <span className="text-[13px] text-[#705F5B]">{zh ? `共 ${products.length} 件` : `${products.length} pieces`}</span>

@@ -127,6 +127,17 @@ export default function SummerSelectionSection({ lang, liveProducts = [], onOpen
           </div>
         </div>
 
+        {/* A discreet shop shortcut below the opening spread. */}
+        {allSummer.length > 0 && (
+          <div className="mt-4 flex justify-center md:mt-6">
+            <button type="button" aria-controls="summer-pieces"
+              onClick={() => { const grid = document.getElementById('summer-pieces'); if (grid) { grid.focus({ preventScroll: true }); grid.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); } }}
+              className="inline-flex min-h-[44px] items-center gap-2 border-b border-[#392A27] px-3 text-[12px] font-semibold uppercase tracking-[0.16em] text-[#392A27] hover:text-[#9E6F76] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
+              <span>{zh ? `浏览夏季全部 ${allSummer.length} 件` : `Shop Summer · ${allSummer.length} pieces`}</span><span aria-hidden="true">↓</span>
+            </button>
+          </div>
+        )}
+
         {/* Liner-notes spread */}
         <div className="relative mt-10 grid gap-6 md:mt-16 lg:grid-cols-12 lg:gap-x-10">
           <p aria-hidden className="absolute -left-2 top-6 hidden origin-top-left translate-y-full -rotate-90 whitespace-nowrap font-mono text-[10px] tracking-[0.3em] text-[#705F5B] lg:block">
@@ -170,7 +181,7 @@ export default function SummerSelectionSection({ lang, liveProducts = [], onOpen
         </div>
         <div className="mx-auto mt-10 w-2/3 lg:w-1/3"><Mood /></div>
 
-        <SeasonPiecesGrid lang={lang} title={{ en: 'All Summer Pieces', zh: '全部夏季单品' }} products={allSummer} onOpen={(id) => open(id)} />
+        <SeasonPiecesGrid id="summer-pieces" lang={lang} title={{ en: 'All Summer Pieces', zh: '全部夏季单品' }} products={allSummer} onOpen={(id) => open(id)} />
 
         <p aria-hidden className="cippy-script mt-16 select-none text-center text-[72px] leading-none text-[#392a27] md:mt-24 md:text-[160px]">Summer Collection</p>
 

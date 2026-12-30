@@ -345,7 +345,7 @@ export default function ProductDetailModal({
 
         {/* Right Side: Details & Interaction */}
         <div className="w-full md:w-1/2 p-5 sm:p-8 flex flex-col space-y-6 pb-16 sm:pb-8 md:max-h-full md:overflow-y-auto">
-          <div className="space-y-5">
+          <div className="order-1 space-y-5">
             {/* Title Block: name, price and real stock first */}
             <div className="space-y-1.5 border-b border-[#E7DDD6] pb-4">
               <span className="block pr-11 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#9E6F76]">{seasonLabel}{product.series ? ` · ${product.series}` : ''}</span>
@@ -360,6 +360,74 @@ export default function ProductDetailModal({
                 </p>
               )}
             </div>
+
+            {/* Specification Checklist */}
+            <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-[12px] text-[#705F5B] font-sans border-b border-[#E7DDD6] pb-4">
+              {/* Only specs that were actually filled in are shown — nothing is guessed. */}
+              {product.fabric && (
+                <div>
+                  <span className="text-[#705F5B] font-sans">{tx("FABRIC:", "面料:")}</span>
+                  <strong className="text-zinc-700 ml-1">{specLabel(product.fabric, lang)}</strong>
+                </div>
+              )}
+              {product.clothingType && (
+                <div>
+                  <span className="text-[#705F5B] font-sans">{tx("FIT:", "版型:")}</span>
+                  <strong className="text-zinc-700 ml-1">{specLabel(product.clothingType, lang)}</strong>
+                </div>
+              )}
+              {product.care && (
+                <div>
+                  <span className="text-[#705F5B] font-sans">{tx("CARE:", "洗涤:")}</span>
+                  <strong className="text-zinc-700 ml-1">{specLabel(product.care, lang)}</strong>
+                </div>
+              )}
+              <div>
+                <span className="text-[#705F5B] font-sans">{tx("STOCK:", "状态:")}</span>
+                <strong className={`ml-1 ${!selectedIsPreorder && (product.stock || 0) > 0 ? 'text-emerald-600' : 'text-[#9E6F76]'}`}>
+                  {(() => {
+                    const inStockSizes = isColorProduct
+                      ? availableSizes.filter(sz => !isPreorderSelection(product.sizes, selectedColor, sz))
+                      : availableSizes;
+                    if (selectedIsPreorder) {
+                      return isColorProduct && selectedSize
+                        ? tx('Out of stock / Preorder (7–21 working days)', '缺货 / 预购（7–21 个工作日发货）')
+                        : tx('Preorder (ships in 7–21 working days)', '预购（预计 7–21 个工作日发货）');
+                    }
+                    if ((product.stock || 0) > 0 && inStockSizes.length > 0) {
+                      return isDec12BatchProduct(product)
+                        ? tx(`In stock (${inStockSizes.map(size => sizeLabel(size, lang)).join(', ')} · please confirm dispatch with us)`, `现货 (${inStockSizes.map(size => sizeLabel(size, lang)).join('、')} · 发货时间请向客服确认)`)
+                        : tx(`In stock (${inStockSizes.map(size => sizeLabel(size, lang)).join(', ')})`, `现货 (${inStockSizes.map(size => sizeLabel(size, lang)).join('、')})`);
+                    }
+                    return tx('Preorder (ships in 7–21 working days)', '预购（预计 7–21 个工作日发货）');
+                  })()}
+                </strong>
+              </div>
+              {product.lining && (
+                <div>
+                  <span className="text-[#705F5B] font-sans">{tx("LINING:", "内衬:")}</span>
+                  <strong className="text-zinc-700 ml-1">{specLabel(product.lining, lang)}</strong>
+                </div>
+              )}
+              {product.stretch && (
+                <div>
+                  <span className="text-[#705F5B] font-sans">{tx("STRETCH:", "弹性:")}</span>
+                  <strong className="text-zinc-700 ml-1">{specLabel(product.stretch, lang)}</strong>
+                </div>
+              )}
+              {product.transparency && (
+                <div>
+                  <span className="text-[#705F5B] font-sans">{tx("SHEERNESS:", "透肤程度:")}</span>
+                  <strong className="text-zinc-700 ml-1">{specLabel(product.transparency, lang)}</strong>
+                </div>
+              )}
+            </div>
+            <p className="text-[11px] text-[#705F5B] -mt-2 pr-10">
+              {tx('Questions about fabric, lining or measurements?', '想了解面料、内衬或尺寸？')}{' '}
+              <a href="https://wa.me/601120861073" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#9E6F76] underline underline-offset-2 hover:text-[#392A27]">
+                {tx('Ask us on WhatsApp', '欢迎 WhatsApp 咨询')}
+              </a>
+            </p>
 
             {/* Colors selector (if applicable) */}
             {showColorPicker && (
@@ -428,129 +496,19 @@ export default function ProductDetailModal({
                 `本款只有 ${getSizesForColor(product.sizes, null).map(sz => sizeLabel(sz, lang)).join(' / ')} · 暂无更大尺码`
               )}
             </p>
-            <SizeRequestBox productId={String(product.baseProductId || product.id)} lang={lang === 'zh' ? 'zh' : 'en'} />
-
-            {/* Style Note — only when there's real copy, an empty
-                block with quote marks and nothing between them reads as broken, not minimal */}
-            {/\p{L}|\p{N}/u.test(tx(product.story, product.cnStory) || '') && (
-              <div className="bg-[#FAF6F4] p-4 rounded-xl border border-[#EEDDE0] space-y-2">
-                <div className="flex items-center gap-1.5 text-[10px] font-sans uppercase tracking-wider text-[#9A7680] font-bold">
-                  <BookOpen className="w-3.5 h-3.5" />
-                  <span>{tx("Style Note", "穿搭手记")}</span>
-                </div>
-                <p className="text-[14px] text-[#5E4D4A] leading-relaxed">
-                  "{tx(product.story, product.cnStory)}"
-                </p>
-              </div>
-            )}
-
-            {/* Specification Checklist */}
-            <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-[11px] text-[#705F5B] font-sans border-b border-[#E7DDD6] pb-4">
-              {/* Only specs that were actually filled in are shown — nothing is guessed. */}
-              {product.fabric && (
-                <div>
-                  <span className="text-zinc-400 font-sans">{tx("FABRIC:", "面料:")}</span>
-                  <strong className="text-zinc-700 ml-1">{specLabel(product.fabric, lang)}</strong>
-                </div>
-              )}
-              {product.clothingType && (
-                <div>
-                  <span className="text-zinc-400 font-sans">{tx("FIT:", "版型:")}</span>
-                  <strong className="text-zinc-700 ml-1">{specLabel(product.clothingType, lang)}</strong>
-                </div>
-              )}
-              {product.care && (
-                <div>
-                  <span className="text-zinc-400 font-sans">{tx("CARE:", "洗涤:")}</span>
-                  <strong className="text-zinc-700 ml-1">{specLabel(product.care, lang)}</strong>
-                </div>
-              )}
-              <div>
-                <span className="text-zinc-400 font-sans">{tx("STOCK:", "状态:")}</span>
-                <strong className={`ml-1 ${!selectedIsPreorder && (product.stock || 0) > 0 ? 'text-emerald-600' : 'text-[#9E6F76]'}`}>
-                  {(() => {
-                    const inStockSizes = isColorProduct
-                      ? availableSizes.filter(sz => !isPreorderSelection(product.sizes, selectedColor, sz))
-                      : availableSizes;
-                    if (selectedIsPreorder) {
-                      return isColorProduct && selectedSize
-                        ? tx('Out of stock / Preorder (7–21 working days)', '缺货 / 预购（7–21 个工作日发货）')
-                        : tx('Preorder (ships in 7–21 working days)', '预购（预计 7–21 个工作日发货）');
-                    }
-                    if ((product.stock || 0) > 0 && inStockSizes.length > 0) {
-                      return isDec12BatchProduct(product)
-                        ? tx(`In stock (${inStockSizes.map(size => sizeLabel(size, lang)).join(', ')} · please confirm dispatch with us)`, `现货 (${inStockSizes.map(size => sizeLabel(size, lang)).join('、')} · 发货时间请向客服确认)`)
-                        : tx(`In stock (${inStockSizes.map(size => sizeLabel(size, lang)).join(', ')})`, `现货 (${inStockSizes.map(size => sizeLabel(size, lang)).join('、')})`);
-                    }
-                    return tx('Preorder (ships in 7–21 working days)', '预购（预计 7–21 个工作日发货）');
-                  })()}
-                </strong>
-              </div>
-              {product.lining && (
-                <div>
-                  <span className="text-zinc-400 font-sans">{tx("LINING:", "内衬:")}</span>
-                  <strong className="text-zinc-700 ml-1">{specLabel(product.lining, lang)}</strong>
-                </div>
-              )}
-              {product.stretch && (
-                <div>
-                  <span className="text-zinc-400 font-sans">{tx("STRETCH:", "弹性:")}</span>
-                  <strong className="text-zinc-700 ml-1">{specLabel(product.stretch, lang)}</strong>
-                </div>
-              )}
-              {product.transparency && (
-                <div>
-                  <span className="text-zinc-400 font-sans">{tx("SHEERNESS:", "透肤程度:")}</span>
-                  <strong className="text-zinc-700 ml-1">{specLabel(product.transparency, lang)}</strong>
-                </div>
-              )}
-            </div>
-            <p className="text-[11px] text-[#705F5B] -mt-2 pr-10">
-              {tx('Questions about fabric, lining or measurements?', '想了解面料、内衬或尺寸？')}{' '}
-              <a href="https://wa.me/601120861073" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#9E6F76] underline underline-offset-2 hover:text-[#392A27]">
-                {tx('Ask us on WhatsApp', '欢迎 WhatsApp 咨询')}
-              </a>
-            </p>
-
-            <div className="text-[11px] text-[#705F5B] bg-[#FAF6F4] border border-[#E7DDD6] px-3.5 py-2.5 space-y-1">
-              <div className="flex items-start gap-2">
-                <Truck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#9A7680]" />
-                <span>
-                  {isDec12BatchProduct(product)
-                    ? tx(`Please confirm dispatch with us · West MY RM${siteConfig.shippingWest} / East MY RM${siteConfig.shippingEast} (Free over RM${siteConfig.freeShippingMin})`, `发货时间请向客服确认 · 西马 RM${siteConfig.shippingWest} / 东马 RM${siteConfig.shippingEast}（满 RM${siteConfig.freeShippingMin} 免邮）`)
-                    : tx(`Ready stock ships in 1–3 working days · West MY RM${siteConfig.shippingWest} / East MY RM${siteConfig.shippingEast} (Free over RM${siteConfig.freeShippingMin})`, `现货 1–3 个工作日发货 · 西马 RM${siteConfig.shippingWest} / 东马 RM${siteConfig.shippingEast}（满 RM${siteConfig.freeShippingMin} 免邮）`)}
-                </span>
-              </div>
-              <div className="flex items-start gap-2">
-                <RefreshCw className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#9A7680]" />
-                <span>{tx('24h return/exchange window after delivery with unboxing video.', '收货后 24 小时内凭完整开箱视频可申请售后。')}</span>
-              </div>
-            </div>
-
-            <details className="border-t border-b border-[#E7DDD6] py-2.5 text-[11px] text-[#5E4D4A]">
-              <summary className="cursor-pointer font-semibold text-[#392A27]">
-                {tx('Full product and fit notes', '完整商品与实测尺寸表')}
-              </summary>
-              <ul className="mt-3 list-disc space-y-1.5 pl-4 leading-relaxed">
-                {(lang === 'zh' ? product.cnDetails : product.details).map((detail, index) => <li key={index}>{detail}</li>)}
-                {sizeGuide.length === 0 && <li>{tx(
-                  'Exact garment measurements are not recorded for this item yet. Please ask WhatsApp support before ordering if length or fit is important to you.',
-                  '此商品暂未录入完整实测尺寸。如果您在意衣长、裤长或围度，请在下单前向 WhatsApp 客服确认。'
-                )}</li>}
-              </ul>
-              {sizeGuide.length > 0 && (
+              {sizeGuide.length > 0 && populatedMeasurements.length > 0 && (
                 <div className="mt-3 rounded-xl border border-[#E7DDD6] bg-[#FAF6F4]/80 p-3 space-y-2">
-                  <div className="flex items-center justify-between text-[10px] text-[#8A7773]">
+                  <div className="flex items-center justify-between text-[11px] text-[#705F5B]">
                     <span className="font-semibold text-[#392A27] uppercase tracking-wider">{tx('Size Guide', '实测尺码表')}</span>
                     <span className="px-2 py-0.5 rounded-full bg-[#FFFDFB] border border-[#E7DDD6]">{tx('Unit: cm', '单位：cm')}</span>
                   </div>
                   <div className="rounded-lg bg-[#FFFDFB] border border-[#EDE4DC] px-2.5 py-1 overflow-x-auto">
-                    <table className="min-w-full border-collapse text-center text-[11px]">
+                    <table className="min-w-full border-collapse text-center text-[12px]">
                       <thead>
                         <tr className="text-[#8A7773] border-b border-[#EDE4DC]">
-                          <th className="py-1.5 pr-2 text-left text-[10px] font-medium uppercase tracking-wider">{tx('Size', '尺码')}</th>
+                          <th className="py-1.5 pr-2 text-left text-[11px] font-medium uppercase tracking-wider">{tx('Size', '尺码')}</th>
                           {populatedMeasurements.map(([key, label]) => (
-                            <th key={key} className="py-1.5 px-2 text-[10px] font-medium whitespace-nowrap">{label}</th>
+                            <th key={key} className="py-1.5 px-2 text-[11px] font-medium whitespace-nowrap">{label}</th>
                           ))}
                         </tr>
                       </thead>
@@ -570,9 +528,63 @@ export default function ProductDetailModal({
                       </tbody>
                     </table>
                   </div>
-                  <p className="text-[10px] text-[#8A7773]">{tx('Flat-lay measurement; allow 1–3cm difference.', '手工平铺测量，1–3cm 误差属正常范围。')}</p>
+                  <p className="text-[11px] text-[#705F5B]">{tx('Flat-lay measurement; allow 1–3cm difference.', '手工平铺测量，1–3cm 误差属正常范围。')}</p>
                 </div>
               )}
+              {(sizeGuide.length === 0 || populatedMeasurements.length === 0) && (
+                <p className="text-[12px] leading-relaxed text-[#705F5B]">
+                  {tx('Exact garment measurements are not recorded yet.', '此商品暂未录入实测尺寸。')}{' '}
+                  <a href="https://wa.me/601120861073" target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-2 text-[#9E6F76]">{tx('Ask us before ordering', '下单前向客服确认')}</a>
+                </p>
+              )}
+            <SizeRequestBox productId={String(product.baseProductId || product.id)} lang={lang === 'zh' ? 'zh' : 'en'} />
+            {selectedIsPreorder && selectedSize && (
+              <StockAlertBox productId={String(product.baseProductId || product.id)} color={selectedColor || ''} size={selectedSize} lang={lang === 'zh' ? 'zh' : 'en'} />
+            )}
+
+
+
+          </div>
+
+          <div className="order-2 space-y-5 sm:order-3">
+            <div className="text-[11px] text-[#705F5B] bg-[#FAF6F4] border border-[#E7DDD6] px-3.5 py-2.5 space-y-1">
+              <div className="flex items-start gap-2">
+                <Truck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#9A7680]" />
+                <span>
+                  {isDec12BatchProduct(product)
+                    ? tx(`Please confirm dispatch with us · West MY RM${siteConfig.shippingWest} / East MY RM${siteConfig.shippingEast} (Free over RM${siteConfig.freeShippingMin})`, `发货时间请向客服确认 · 西马 RM${siteConfig.shippingWest} / 东马 RM${siteConfig.shippingEast}（满 RM${siteConfig.freeShippingMin} 免邮）`)
+                    : selectedIsPreorder
+                      ? tx(`Preorder ships in 7–21 working days · West MY RM${siteConfig.shippingWest} / East MY RM${siteConfig.shippingEast} (Free over RM${siteConfig.freeShippingMin})`, `预购 7–21 个工作日发货 · 西马 RM${siteConfig.shippingWest} / 东马 RM${siteConfig.shippingEast}（满 RM${siteConfig.freeShippingMin} 免邮）`)
+                      : tx(`Ready stock ships in 1–3 working days · West MY RM${siteConfig.shippingWest} / East MY RM${siteConfig.shippingEast} (Free over RM${siteConfig.freeShippingMin})`, `现货 1–3 个工作日发货 · 西马 RM${siteConfig.shippingWest} / 东马 RM${siteConfig.shippingEast}（满 RM${siteConfig.freeShippingMin} 免邮）`)}
+                </span>
+              </div>
+              <div className="flex items-start gap-2">
+                <RefreshCw className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#9A7680]" />
+                <span>{tx('24h return/exchange window after delivery with unboxing video.', '收货后 24 小时内凭完整开箱视频可申请售后。')}</span>
+              </div>
+            </div>
+
+            {/* Style Note — only when there's real copy, an empty
+                block with quote marks and nothing between them reads as broken, not minimal */}
+            {/\p{L}|\p{N}/u.test(tx(product.story, product.cnStory) || '') && (
+              <div className="bg-[#FAF6F4] p-4 rounded-xl border border-[#EEDDE0] space-y-2">
+                <div className="flex items-center gap-1.5 text-[10px] font-sans uppercase tracking-wider text-[#9A7680] font-bold">
+                  <BookOpen className="w-3.5 h-3.5" />
+                  <span>{tx("Style Note", "穿搭手记")}</span>
+                </div>
+                <p className="text-[14px] text-[#5E4D4A] leading-relaxed">
+                  "{tx(product.story, product.cnStory)}"
+                </p>
+              </div>
+            )}
+
+            <details className="border-t border-b border-[#E7DDD6] py-2.5 text-[11px] text-[#5E4D4A]">
+              <summary className="cursor-pointer font-semibold text-[#392A27]">
+                {tx('Full product and fit notes', '完整商品与版型说明')}
+              </summary>
+              <ul className="mt-3 list-disc space-y-1.5 pl-4 leading-relaxed">
+                {(lang === 'zh' ? product.cnDetails : product.details).map((detail, index) => <li key={index}>{detail}</li>)}
+              </ul>
               <a href="https://wa.me/601120861073" target="_blank" rel="noreferrer" className="mt-3 inline-flex font-semibold text-[#9A7680] underline">
                 {tx('Ask about sizing on WhatsApp', '通过 WhatsApp 询问尺码')}
               </a>
@@ -596,53 +608,53 @@ export default function ProductDetailModal({
 
           </div>
 
-          {/* Action buttons (Add to cart & Save to wishlist) */}
-          {selectedIsPreorder && selectedSize && (
-            <StockAlertBox productId={String(product.baseProductId || product.id)} color={selectedColor || ''} size={selectedSize} lang={lang === 'zh' ? 'zh' : 'en'} />
-          )}
+          <div className="order-3 sm:order-2 sticky bottom-0 z-10 sm:static">
+            {/* Action buttons (Add to cart & Save to wishlist) */}
+            <div className="-mx-5 flex gap-3 border-t border-[#E7DDD6] bg-[#FFFDFB]/95 px-5 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur-sm sm:mx-0 sm:bg-transparent sm:px-0 sm:pt-4 sm:pb-0 sm:backdrop-blur-none">
+              <button
+                onClick={handleAddToCart}
+                className={`flex-1 min-h-[48px] py-3 text-[15px] font-semibold font-sans transition-all duration-300 flex items-center justify-center gap-2 rounded-xl shadow-xs cursor-pointer ${
+                  addedToCart
+                    ? 'bg-[#4D3A36] hover:bg-[#392A27] text-[#F7F3EC]'
+                    : selectionRequiredHint
+                    ? 'bg-[#9E6F76] text-[#FFFDFB]'
+                    : 'bg-[#392A27] hover:bg-[#2A1E1C] text-[#F7F3EC]'
+                }`}
+              >
+                {addedToCart ? (
+                  <>
+                    <Check className="w-4 h-4" /> {tx("Added to bag!", "已加入购物袋！")}
+                  </>
+                ) : selectionRequiredHint ? (
+                  <>{selectionRequiredHint}</>
+                ) : selectedSize ? (
+                  <>
+                    <ShoppingBag className="w-4 h-4" /> {selectedIsPreorder
+                      ? tx(`Preorder (${sizeLabel(selectedSize, lang)})`, `预购 (${sizeLabel(selectedSize, lang)})`)
+                      : tx(`Add to Cart (${sizeLabel(selectedSize, lang)})`, `加入购物车 (${sizeLabel(selectedSize, lang)})`)}
+                  </>
+                ) : (
+                  <>
+                    <ShoppingBag className="w-4 h-4" /> {tx("Select Options to Continue", "请选择尺码/颜色")}
+                  </>
+                )}
+              </button>
 
-          <div className="sticky bottom-0 z-10 -mx-5 flex gap-3 border-t border-[#E7DDD6] bg-[#FFFDFB]/95 px-5 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur-sm sm:static sm:mx-0 sm:bg-transparent sm:px-0 sm:pt-4 sm:pb-0 sm:backdrop-blur-none">
-            <button
-              onClick={handleAddToCart}
-              className={`flex-1 min-h-[48px] py-3 text-[15px] font-semibold font-sans transition-all duration-300 flex items-center justify-center gap-2 rounded-xl shadow-xs cursor-pointer ${
-                addedToCart
-                  ? 'bg-[#4D3A36] hover:bg-[#392A27] text-[#F7F3EC]'
-                  : selectionRequiredHint
-                  ? 'bg-[#9E6F76] text-[#FFFDFB]'
-                  : 'bg-[#392A27] hover:bg-[#2A1E1C] text-[#F7F3EC]'
-              }`}
-            >
-              {addedToCart ? (
-                <>
-                  <Check className="w-4 h-4" /> {tx("Added to bag!", "已加入购物袋！")}
-                </>
-              ) : selectionRequiredHint ? (
-                <>{selectionRequiredHint}</>
-              ) : selectedSize ? (
-                <>
-                  <ShoppingBag className="w-4 h-4" /> {selectedIsPreorder
-                    ? tx(`Preorder (${sizeLabel(selectedSize, lang)})`, `预购 (${sizeLabel(selectedSize, lang)})`)
-                    : tx(`Add to Cart (${sizeLabel(selectedSize, lang)})`, `加入购物车 (${sizeLabel(selectedSize, lang)})`)}
-                </>
-              ) : (
-                <>
-                  <ShoppingBag className="w-4 h-4" /> {tx("Select Options to Continue", "请选择尺码/颜色")}
-                </>
-              )}
-            </button>
+              {/* Wishlist toggle */}
+              <button
+                onClick={() => onToggleWishlist(product)}
+                className={`px-3 py-3 border rounded-xl flex items-center justify-center transition-all cursor-pointer ${
+                  isWishlisted
+                    ? 'border-[#C99FA5] bg-[#EEDDE0]/50 text-[#9E6F76]'
+                    : 'border-[#E7DDD6] hover:border-[#C99FA5] text-[#8A7773] hover:text-[#9E6F76]'
+                }`}
+                title={tx("Add to Saves", "加入我的收藏")}
+              >
+                <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-[#C99FA5] text-[#C99FA5]' : ''}`} />
+              </button>
+            </div>
 
-            {/* Wishlist toggle */}
-            <button
-              onClick={() => onToggleWishlist(product)}
-              className={`px-3 py-3 border rounded-xl flex items-center justify-center transition-all cursor-pointer ${
-                isWishlisted
-                  ? 'border-[#C99FA5] bg-[#EEDDE0]/50 text-[#9E6F76]'
-                  : 'border-[#E7DDD6] hover:border-[#C99FA5] text-[#8A7773] hover:text-[#9E6F76]'
-              }`}
-              title={tx("Add to Saves", "加入我的收藏")}
-            >
-              <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-[#C99FA5] text-[#C99FA5]' : ''}`} />
-            </button>
+
           </div>
 
           {/* Paired With / Complementary Piece Recommendations */}
@@ -659,7 +671,7 @@ export default function ProductDetailModal({
             const paired = [...preferred, ...fallback].slice(0, 2);
             if (paired.length === 0) return null;
             return (
-              <div className="border-t border-[#E7DDD6] pt-4 space-y-2.5">
+              <div className="order-4 border-t border-[#E7DDD6] pt-4 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9A7680]">
                     {tx('Paired With · Complete the look', '搭配推荐')}

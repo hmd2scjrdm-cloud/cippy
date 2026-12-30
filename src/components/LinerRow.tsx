@@ -12,6 +12,7 @@ export default function LinerRow({ lang, shots, liveProducts, onOpen, className 
   const cols = items.length >= 4 ? 'lg:grid-cols-4' : items.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2';
   return (
     <div className={`min-w-0 ${className}`}>
+      {items.length > 2 && <p className="mb-2 flex items-center justify-between gap-2 text-[11px] font-medium tracking-[0.10em] text-[#705F5B] lg:hidden"><span>{zh ? `左右滑动 · ${items.length} 套穿搭` : `SWIPE TO EXPLORE · ${items.length} LOOKS`}</span><span aria-hidden="true" className="text-base">→</span></p>}
       <div className={`-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 lg:mx-0 lg:grid ${cols} lg:gap-4 lg:overflow-visible lg:px-0`}>
         {items.map(s => (
           <figure key={s.src} className="m-0 w-[44%] shrink-0 snap-start lg:w-auto">
