@@ -256,10 +256,10 @@ export default function ProductDetailModal({
         </button>
 
         {/* Left Side: Images Gallery */}
-        <div className="w-full md:w-1/2 bg-[#FAF6F4] p-4 sm:p-6 flex flex-col md:max-h-full md:overflow-y-auto md:border-r md:border-[#E7DDD6]">
+        <div className="w-full md:w-1/2 bg-[#FAF6F4] p-0 pb-3 sm:p-6 flex flex-col md:max-h-full md:overflow-y-auto md:border-r md:border-[#E7DDD6]">
           <div className="space-y-4">
             {/* Primary Image Viewer */}
-            <div className="aspect-[3/4] w-full rounded-2xl overflow-hidden bg-[#F7F3EC] border border-[#E7DDD6] relative flex items-center justify-center">
+            <div className="aspect-[3/4] w-full overflow-hidden bg-[#F7F3EC] sm:rounded-2xl sm:border sm:border-[#E7DDD6] relative flex items-center justify-center">
               {allImages.length > 0 ? (
                 <img loading="lazy" decoding="async"
                   src={allImages[activeImageIndex]}
@@ -280,7 +280,7 @@ export default function ProductDetailModal({
 
             {/* Thumbnail Navigation */}
             {allImages.length > 1 && (
-              <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-thin">
+              <div className="flex gap-2 overflow-x-auto px-4 pb-1 sm:px-0 scrollbar-thin">
                 {allImages.map((img, idx) => (
                   <button
                     key={idx}
