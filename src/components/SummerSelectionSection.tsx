@@ -133,8 +133,10 @@ export default function SummerSelectionSection({ lang, liveProducts = [], onOpen
             01 — CIPPY SUMMER — EP 01
           </p>
 <LinerRow lang={lang} liveProducts={liveProducts} onOpen={open} className="lg:col-span-6 lg:col-start-2" shots={[
-            { src: '/assets/products/cream-pleated-skirt/05.webp', product: 'Cream High-Waist Pleated Mini Skirt', en: 'pleated skirt, worn', zh: '奶油百褶裙上身' },
-            { src: '/assets/products/lace-bolero/mirror.webp', product: 'Lace-Trim Bolero Top', en: 'lace-trim top, worn', zh: '蕾丝假两件上衣上身' },
+            { src: '/assets/vol01/editorial-mirror/01-pleated.jpg', product: 'Cream High-Waist Pleated Mini Skirt', en: 'cream pleats', zh: '奶油百褶裙' },
+            { src: '/assets/vol01/editorial-mirror/02-layered.jpg', product: 'Layered Scoop & Flare 3-Piece Set', en: 'monochrome layers', zh: '黑白撞色三件套' },
+            { src: '/assets/vol01/editorial-mirror/03-lace-bolero.jpg', product: 'Lace-Trim Bolero Top', en: 'cocoa lace', zh: '深咖蕾丝上衣' },
+            { src: '/assets/vol01/editorial-mirror/04-bow-knit.jpg', product: 'Square-Neck Bow Knit', en: 'bow knit & dots', zh: '蝴蝶结针织穿搭' },
           ]} />
           <div className="flex flex-col lg:col-span-5">
             <p className="font-mono text-[11px] tracking-[0.28em] text-[#392a27]">
