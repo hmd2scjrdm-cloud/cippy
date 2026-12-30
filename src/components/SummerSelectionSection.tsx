@@ -6,7 +6,7 @@ import { BRAND_INTRO } from '../lib/seoShared.js';
 
 // Summer uses the same magazine layout as the Winter page: film-style opening photo, a short story,
 // staggered real outfit and detail photos, then the full "All Summer Pieces" grid.
-// Every photo here is the shop's own product photography of the piece it links to.
+// The editorial styling images are supplied by the shop and link to the listed catalogue pieces.
 const P = '/assets/products';
 
 // Featured Summer pieces (matched to the live catalogue by exact English name).
@@ -132,11 +132,13 @@ export default function SummerSelectionSection({ lang, liveProducts = [], onOpen
           <p aria-hidden className="absolute -left-2 top-6 hidden origin-top-left translate-y-full -rotate-90 whitespace-nowrap font-mono text-[10px] tracking-[0.3em] text-[#705F5B] lg:block">
             01 — CIPPY SUMMER — EP 01
           </p>
-<LinerRow lang={lang} liveProducts={liveProducts} onOpen={open} className="lg:col-span-6 lg:col-start-2" shots={[
-            { src: '/assets/products/cream-pleated-skirt/05.webp', product: 'Cream High-Waist Pleated Mini Skirt', en: 'pleated skirt, worn', zh: '奶油百褶裙上身' },
-            { src: '/assets/products/lace-bolero/mirror.webp', product: 'Lace-Trim Bolero Top', en: 'lace-trim top, worn', zh: '蕾丝假两件上衣上身' },
+<LinerRow lang={lang} liveProducts={liveProducts} onOpen={open} className="lg:col-span-10 lg:col-start-2" shots={[
+            { src: '/assets/vol01/editorial-mirror/01-pleated.jpg', product: 'Cream High-Waist Pleated Mini Skirt', en: 'cream pleats', zh: '奶油百褶裙' },
+            { src: '/assets/vol01/editorial-mirror/02-layered.jpg', product: 'Layered Scoop & Flare 3-Piece Set', en: 'monochrome layers', zh: '黑白撞色三件套' },
+            { src: '/assets/vol01/editorial-mirror/03-lace-bolero.jpg', product: 'Lace-Trim Bolero Top', en: 'cocoa lace', zh: '深咖蕾丝上衣' },
+            { src: '/assets/vol01/editorial-mirror/04-bow-knit.jpg', product: 'Square-Neck Bow Knit', en: 'bow knit & dots', zh: '蝴蝶结针织穿搭' },
           ]} />
-          <div className="flex flex-col lg:col-span-5">
+          <div className="flex flex-col lg:col-span-8 lg:col-start-3">
             <p className="font-mono text-[11px] tracking-[0.28em] text-[#392a27]">
               EP. 01 <span className="mx-2 text-[#C99FA5]">·</span>{zh ? `${allSummer.length} 件夏季单品` : `${allSummer.length} SUMMER PIECES`}
             </p>
