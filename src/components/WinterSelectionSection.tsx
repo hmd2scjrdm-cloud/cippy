@@ -1,3 +1,4 @@
+import { STOCK_LABEL, stockStatus } from '../lib/seoShared.js';
 import React from 'react';
 
 interface WinterPiece {
@@ -42,7 +43,7 @@ const SELFIES = [
 
 interface WinterSelectionSectionProps {
   lang: 'en' | 'zh';
-  liveProducts?: { id: string; name: string; cnName?: string; price?: number; imageUrl?: string; series?: string }[];
+  liveProducts?: { id: string; name: string; cnName?: string; price?: number; imageUrl?: string; images?: string[]; series?: string; stock?: number; sizes?: unknown }[];
   onOpenProduct?: (productId: string) => void;
   onBrowseAll: () => void;
 }
@@ -54,10 +55,11 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
   const liveIdOf = (piece: WinterPiece) => liveProducts.find(p => matches(p, piece))?.id;
   const open = (liveId?: string) => (liveId && onOpenProduct ? onOpenProduct(liveId) : onBrowseAll());
 
-  // Any other product whose admin series mentions winter is listed below the moodboard.
-  const moreWinter = liveProducts.filter(
-    p => /winter|冬/i.test(p.series || '') && !WINTER_PIECES.some(piece => matches(p, piece)) && p.imageUrl
-  );
+  // Full "All Winter Pieces" grid: every listed product the Winter filter counts (same series test),
+  // featured pieces first so their numbers match the editorial above.
+  const allWinter = liveProducts
+    .filter(p => /winter|冬/i.test(p.series || ''))
+    .sort((a, b) => Number(WINTER_PIECES.some(w => matches(b, w))) - Number(WINTER_PIECES.some(w => matches(a, w))));
 
   const [pink] = WINTER_PIECES;
   const num = (piece: WinterPiece) => String(WINTER_PIECES.indexOf(piece) + 1).padStart(2, '0');
@@ -167,7 +169,7 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
           <div className="flex flex-col lg:col-span-5">
             <p className="font-mono text-[11px] tracking-[0.28em] text-[#392a27]">
               EP. 01 <span className="mx-2 text-[#C99FA5]">·</span>
-              {Array.from({ length: WINTER_PIECES.length + moreWinter.length }, (_, i) => String(i + 1).padStart(2, '0')).map(n => <span key={n} className="mr-3">{n}</span>)}
+              {Array.from({ length: Math.max(allWinter.length, WINTER_PIECES.length) }, (_, i) => String(i + 1).padStart(2, '0')).map(n => <span key={n} className="mr-3">{n}</span>)}
             </p>
             <p className="mt-5 text-[15px] leading-relaxed text-[#392a27]">
               {zh
@@ -238,23 +240,35 @@ export default function WinterSelectionSection({ lang, liveProducts = [], onOpen
 
         </div>
 
-        {moreWinter.length > 0 && (
-          <div className="mt-14 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-8">
-            {moreWinter.map((p, i) => (
-              <button key={p.id} type="button" onClick={() => open(p.id)} className="group block text-left">
-                <div className={MAT}>
-                  <div className="aspect-[3/4] overflow-hidden">
-                    <img src={p.imageUrl} alt={zh ? p.cnName || p.name : p.name} loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-[900ms] group-hover:scale-[1.025]" />
-                  </div>
-                </div>
-                <span className="mt-2.5 block px-0.5 text-[13px] leading-snug text-[#392a27]">
-                  <span className="mr-1.5 text-[#C99FA5]">{String(WINTER_PIECES.length + i + 1).padStart(2, '0')}</span>{zh ? p.cnName || p.name : p.name}
-                </span>
-                {p.price ? <span className="mt-1 block px-0.5 text-[12.5px] font-medium text-[#5b4a46]">RM {p.price}</span> : null}
-              </button>
-            ))}
-          </div>
+        {allWinter.length > 0 && (
+          <section className="mt-14 md:mt-20" aria-label={zh ? '全部冬季单品' : 'All Winter Pieces'}>
+            <div className="mb-5 flex items-baseline justify-between border-b border-[#E7DDD6] pb-3">
+              <h3 className="font-serif text-[24px] font-medium text-[#392a27] md:text-[28px]">{zh ? '全部冬季单品' : 'All Winter Pieces'}</h3>
+              <span className="text-[13px] text-[#705F5B]">{zh ? `共 ${allWinter.length} 件` : `${allWinter.length} pieces`}</span>
+            </div>
+            <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-4 lg:gap-x-6">
+              {allWinter.map((p, i) => {
+                const status = stockStatus(p as any) as keyof typeof STOCK_LABEL;
+                const img = p.imageUrl || (p.images && p.images[0]) || '/assets/brand/cippy-logo-cocoa.png';
+                return (
+                  <button key={p.id} type="button" onClick={() => open(p.id)} className="group block text-left"
+                    aria-label={zh ? `查看 ${p.cnName || p.name}` : `View ${p.name}`}>
+                    <div className="relative aspect-[3/4] overflow-hidden bg-[#f3ede6]">
+                      <img src={img} alt={zh ? p.cnName || p.name : p.name} loading="lazy"
+                        className={`h-full w-full ${p.imageUrl ? 'object-cover' : 'object-contain p-8'} transition-transform duration-[900ms] group-hover:scale-[1.025]`} />
+                      <span className="absolute left-2 top-2 bg-[#FFFDFB]/92 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#392a27]">
+                        {status === 'InStock' ? (zh ? '现货' : 'In stock') : status === 'PreOrder' ? (zh ? '预购' : 'Preorder') : (zh ? '售罄' : 'Sold out')}
+                      </span>
+                    </div>
+                    <span className="mt-2.5 block px-0.5 text-[14px] font-medium leading-snug text-[#392a27]">
+                      <span className="mr-1.5 text-[#C99FA5]">{String(i + 1).padStart(2, '0')}</span>{zh ? p.cnName || p.name : p.name}
+                    </span>
+                    {p.price ? <span className="mt-1 block px-0.5 text-[14px] font-semibold text-[#392a27]">RM {Number(p.price).toFixed(2)}</span> : null}
+                  </button>
+                );
+              })}
+            </div>
+          </section>
         )}
 
         <p aria-hidden className="cippy-script mt-16 select-none text-center text-[72px] leading-none text-[#392a27] md:mt-24 md:text-[160px]">Winter Collection</p>

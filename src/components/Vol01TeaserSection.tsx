@@ -300,7 +300,8 @@ export default function Vol01TeaserSection({ lang, onBrowseCurrentStock, livePro
             <button
               key={piece.id}
               type="button"
-              onClick={() => setSelectedPiece(piece)}
+              // Listed pieces open the shop's single product page template; only unlisted previews use the teaser card.
+              onClick={() => { const id = liveIdFor(piece); if (id && onOpenProduct) onOpenProduct(id); else setSelectedPiece(piece); }}
               className="cippy-teaser-card"
             >
               <div className={`cippy-teaser-card-media ${isFlatlayDisplay ? 'is-flatlay' : ''}`}>
@@ -362,7 +363,7 @@ export default function Vol01TeaserSection({ lang, onBrowseCurrentStock, livePro
                 <div>
                   <div className="flex items-center justify-between gap-2 pr-8">
                     <p className="cippy-editorial-kicker">
-                      VOL. 01 · PIECE {selectedPiece.num}
+                      VOL. 01 · PIECE {selectedPiece.num} · {lang === 'zh' ? '尚未上架' : 'NOT YET AVAILABLE'}
                     </p>
                     <span className="shrink-0 whitespace-nowrap text-xs font-mono font-semibold text-[#392a27]">
                       RM {selectedPiece.price}
