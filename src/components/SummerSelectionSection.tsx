@@ -11,7 +11,7 @@ const P = '/assets/products';
 
 // Featured Summer pieces (matched to the live catalogue by exact English name).
 const FEATURED = [
-  { key: 'pleated', name: 'Cream High-Waist Pleated Mini Skirt', cover: `${P}/cream-pleated-skirt/04.webp` },
+  { key: 'pleated', name: 'Cream High-Waist Pleated Mini Skirt', cover: `${P}/cream-pleated-skirt/06-cover.webp` },
   { key: 'skort', name: 'Cream Polka-Dot Slit Skort', cover: `${P}/cream-polka-skort/01.webp` },
   { key: 'black', name: 'Black Polka-Dot A-Line Mini Skirt', cover: `${P}/black-polka-mini-skirt/01.webp` },
 ] as const;

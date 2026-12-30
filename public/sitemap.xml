@@ -74,13 +74,6 @@
     <image:image><image:loc>https://cippy.vercel.app/assets/products/contrast-collar-knit-set/01.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://cippy.vercel.app/products/cream-high-waist-pleated-mini-skirt-0ed9bf5b</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://cippy.vercel.app/assets/products/cream-pleated-skirt/04.webp</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://cippy.vercel.app/products/lace-cami-and-v-neck-knit-2-piece-set-d25234bb</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -88,18 +81,11 @@
     <image:image><image:loc>https://cippy.vercel.app/assets/products/pink-lace-knit-set/00-cover.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://cippy.vercel.app/products/black-polka-dot-a-line-mini-skirt-f9e692ce</loc>
+    <loc>https://cippy.vercel.app/products/cream-high-waist-pleated-mini-skirt-0ed9bf5b</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
-    <image:image><image:loc>https://cippy.vercel.app/assets/products/black-polka-mini-skirt/01.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://cippy.vercel.app/products/cable-knit-turtleneck-cape-and-knit-top-set-4d717821</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://cippy.vercel.app/assets/products/cable-cape-set/01.webp</image:loc></image:image>
+    <image:image><image:loc>https://cippy.vercel.app/assets/products/cream-pleated-skirt/06-cover.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://cippy.vercel.app/products/cream-polka-dot-slit-skort-7721e1c0</loc>
@@ -109,11 +95,25 @@
     <image:image><image:loc>https://cippy.vercel.app/assets/products/cream-polka-skort/01.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://cippy.vercel.app/products/black-polka-dot-a-line-mini-skirt-f9e692ce</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://cippy.vercel.app/assets/products/black-polka-mini-skirt/01.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://cippy.vercel.app/products/fur-trim-cable-vest-and-ribbed-knit-top-set-48ace1d2</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://cippy.vercel.app/assets/products/fur-trim-vest-set/01.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://cippy.vercel.app/products/cable-knit-turtleneck-cape-and-knit-top-set-4d717821</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://cippy.vercel.app/assets/products/cable-cape-set/01.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://cippy.vercel.app/products/lace-trim-bolero-top-6bf5126c</loc>
