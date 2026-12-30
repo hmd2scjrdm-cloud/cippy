@@ -9,6 +9,7 @@ import { getPriceTier } from '../lib/priceTier';
 import { sizeLabel, specLabel } from '../lib/productLocalization';
 import { trackProductView } from '../lib/productAnalytics';
 import { STOCK_LABEL, stockStatus } from '../lib/seoShared.js';
+import { videoForProduct } from '../lib/productVideos';
 import { supabase } from '../lib/supabase';
 import { opt } from '../lib/optimizeImage';
 import { isDec12BatchProduct } from '../lib/vol01Dispatch';
@@ -165,6 +166,11 @@ export default function ProductDetailModal({
     ...(product.images || []),
     ...(product.detailImages || [])
   ].filter(Boolean) as string[];
+  // Gallery: the try-on clip (if this product has one) sits in 2nd place; all photos stay as they were.
+  const productVideo = videoForProduct(product);
+  const gallery: ({ type: 'image'; src: string } | { type: 'video'; src: string; poster: string })[] = allImages.map(src => ({ type: 'image' as const, src }));
+  if (productVideo) gallery.splice(Math.min(1, gallery.length), 0, { type: 'video', ...productVideo });
+  const activeItem = gallery[activeImageIndex] || gallery[0];
 
   const handleAddToCart = () => {
     if (!selectedSize) {
@@ -264,9 +270,22 @@ export default function ProductDetailModal({
           <div className="space-y-4">
             {/* Primary Image Viewer */}
             <div className="aspect-[3/4] w-full overflow-hidden bg-[#F7F3EC] sm:rounded-2xl sm:border sm:border-[#E7DDD6] relative flex items-center justify-center">
-              {allImages.length > 0 ? (
+              {activeItem?.type === 'video' ? (
+                // Mounted only after the shopper picks the clip; unmounting on any other choice stops playback.
+                <video
+                  key={activeItem.src}
+                  src={activeItem.src}
+                  poster={activeItem.poster}
+                  preload="metadata"
+                  playsInline
+                  muted
+                  controls
+                  aria-label={tx(`Try-on video: ${product.name}`, `上身视频：${product.cnName || product.name}`)}
+                  className="w-full h-full object-contain bg-[#1f1715]"
+                />
+              ) : allImages.length > 0 ? (
                 <img loading="lazy" decoding="async"
-                  src={allImages[activeImageIndex]}
+                  src={activeItem?.type === 'image' ? activeItem.src : allImages[0]}
                   alt={lang === 'zh' ? `${product.cnName} - Cippy 马来西亚韩系女装` : `${product.name} - Cippy Malaysia`}
                   className="w-full h-full object-cover animate-fade-in"
                   referrerPolicy="no-referrer"
@@ -283,17 +302,29 @@ export default function ProductDetailModal({
             </div>
 
             {/* Thumbnail Navigation */}
-            {allImages.length > 1 && (
+            {gallery.length > 1 && (
               <div className="flex gap-2 overflow-x-auto px-4 pb-1 sm:px-0 scrollbar-thin">
-                {allImages.map((img, idx) => (
+                {gallery.map((item, idx) => (
                   <button
                     key={idx}
+                    type="button"
                     onClick={() => setActiveImageIndex(idx)}
-                    className={`w-14 h-18 rounded-lg overflow-hidden border-2 shrink-0 transition-all ${
+                    aria-label={item.type === 'video'
+                      ? tx(`Play try-on video of ${product.name}`, `播放${product.cnName || product.name}上身视频`)
+                      : tx(`Show photo ${idx + 1} of ${product.name}`, `查看${product.cnName || product.name}第 ${idx + 1} 张图`)}
+                    aria-pressed={activeImageIndex === idx}
+                    className={`relative w-14 h-18 rounded-lg overflow-hidden border-2 shrink-0 transition-all ${
                       activeImageIndex === idx ? 'border-[#392A27] scale-95' : 'border-transparent opacity-70 hover:opacity-100'
                     }`}
                   >
-                    <img src={img} alt={`${tx(product.name, product.cnName)} ${idx + 1}`} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+                    <img src={item.type === 'video' ? item.poster : item.src} alt="" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+                    {item.type === 'video' && (
+                      <span aria-hidden className="absolute inset-0 flex items-center justify-center bg-black/20">
+                        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-[#392A27]">
+                          <svg viewBox="0 0 24 24" className="ml-0.5 h-3.5 w-3.5" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                        </span>
+                      </span>
+                    )}
                   </button>
                 ))}
               </div>
