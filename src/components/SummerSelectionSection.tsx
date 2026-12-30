@@ -164,36 +164,11 @@ export default function SummerSelectionSection({ lang, liveProducts = [], onOpen
           </div>
         </div>
 
-        {/* Mobile: one full photo, then an even pair, repeated, so rows always line up. */}
-        <div className="mt-8 space-y-7 lg:hidden">
-          <Cover k="pleated" />
-          <div className="grid grid-cols-2 gap-3"><Detail i={0} /><Detail i={1} /></div>
-          <Cover k="skort" />
-          <div className="mx-auto w-2/3"><Mood /></div>
-          <Cover k="black" />
-          <div className="grid grid-cols-2 gap-3"><Detail i={2} /><Detail i={3} /></div>
+        {/* Close-ups (indoor), then the ducks mood photo; the outdoor on-body covers were removed. */}
+        <div className="mt-10 grid grid-cols-2 gap-3 md:mt-16 lg:mx-auto lg:max-w-5xl lg:grid-cols-4 lg:gap-6">
+          <Detail i={0} /><Detail i={1} /><Detail i={2} /><Detail i={3} />
         </div>
-
-        {/* Desktop: staggered magazine spread */}
-        <div className="hidden lg:block">
-          <div className="mt-20 grid grid-cols-12 items-start gap-x-8">
-            <Cover k="pleated" className="col-span-5" />
-            <div className="col-span-7 grid grid-cols-2 gap-x-8 pt-16">
-              <Detail i={0} />
-              <Detail i={1} className="mt-16" />
-            </div>
-          </div>
-          <div className="mt-16 grid grid-cols-12 items-start gap-x-8">
-            <div className="col-span-3 mt-24 grid gap-y-10"><Mood /><Detail i={2} /></div>
-            <Cover k="skort" className="col-span-5" />
-            <div className="col-span-4 grid gap-y-8 pt-10">
-              <Cover k="black" />
-            </div>
-          </div>
-          <div className="mt-12 grid grid-cols-12 gap-x-8">
-            <Detail i={3} className="col-span-3 col-start-8" />
-          </div>
-        </div>
+        <div className="mx-auto mt-10 w-2/3 lg:w-1/3"><Mood /></div>
 
         <SeasonPiecesGrid lang={lang} title={{ en: 'All Summer Pieces', zh: '全部夏季单品' }} products={allSummer} onOpen={(id) => open(id)} />
 
