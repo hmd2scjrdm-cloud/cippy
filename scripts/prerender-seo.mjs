@@ -154,7 +154,7 @@ for (const p of products) {
   write(path, page({
     title: `${p.name} | Cippy Malaysia`, description, path, image: p.image_url, ogType: 'product', ldBlocks: ld,
     body: `${nav}<article><h1>${esc(p.name)}</h1>${p.name_zh ? `<p lang="zh">${esc(p.name_zh)}</p>` : ''}`
-      + `<p><strong>RM ${price}</strong> · ${STOCK_LABEL[status].en}</p>`
+      + `<p><strong>RM ${price}</strong> · ${STOCK_LABEL[status].en} · Season: ${/winter|冬/i.test(p.series || '') ? 'Winter' : 'Summer'}</p>`
       + (images[0] ? `<img src="${esc(images[0])}" alt="${esc(p.name)}" width="480" style="max-width:100%;height:auto" />` : '')
       + (sizes.length ? `<p>Sizes: ${esc(sizes.join(', '))}</p>` : '') + (colors.length ? `<p>Colours: ${esc(colors.join(', '))}</p>` : '')
       + `<p>${esc(description)}</p><p><a href="${collectionPath('all')}">Back to all pieces</a></p></article>`,

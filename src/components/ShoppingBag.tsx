@@ -156,7 +156,7 @@ export default function ShoppingBagDrawer({
                           </p>
                         ) : isDec12BatchProduct(item.product) && (
                           <p className="text-[10px] font-semibold text-[#9E6F76]">
-                            {tx('Vol. 01 · Ships before 12.12', '本批预计 12.12 前发出')}
+                            {tx('Vol. 01 · Please confirm dispatch with us', 'Vol. 01 · 发货时间请向客服确认')}
                           </p>
                         )}
                       </div>
@@ -255,8 +255,8 @@ export default function ShoppingBagDrawer({
                   if (hasPreorder) {
                     return hasReadyStock
                       ? tx(
-                          `This bag contains ready-stock${hasDec12 ? ' (Vol. 01 ships before 12.12)' : ''} and preorder items (7-21 working days); they may ship together. West MY RM${siteConfig.shippingWest}, East MY RM${siteConfig.shippingEast}.`,
-                          `购物袋包含现货${hasDec12 ? '（Vol. 01 预计 12.12 前发出）' : ''}与预购商品（预计 7–21 个工作日），可能会合并寄出。西马 RM${siteConfig.shippingWest}，东马 RM${siteConfig.shippingEast}。`
+                          `This bag contains ready-stock${hasDec12 ? ' (please confirm Vol. 01 dispatch with us)' : ''} and preorder items (7-21 working days); they may ship together. West MY RM${siteConfig.shippingWest}, East MY RM${siteConfig.shippingEast}.`,
+                          `购物袋包含现货${hasDec12 ? '（Vol. 01 发货时间请向客服确认）' : ''}与预购商品（预计 7–21 个工作日），可能会合并寄出。西马 RM${siteConfig.shippingWest}，东马 RM${siteConfig.shippingEast}。`
                         )
                       : tx(
                           `This is a preorder bag. Expected dispatch is 7-21 working days after payment. West MY RM${siteConfig.shippingWest}, East MY RM${siteConfig.shippingEast}.`,
@@ -265,8 +265,8 @@ export default function ShoppingBagDrawer({
                   }
                   if (hasDec12) {
                     return tx(
-                      `Vol. 01 batch in this bag is expected to ship out before 12.12. Shipping shown here uses West MY RM${siteConfig.shippingWest} (Sabah/Sarawak/Labuan RM${siteConfig.shippingEast}).`,
-                      `本批 Vol. 01 商品预计在 12.12 前寄出。运费先按西马 RM${siteConfig.shippingWest} 显示，结账选 Sabah/Sarawak/Labuan 会更新为 RM${siteConfig.shippingEast}。`
+                      `Please confirm the Vol. 01 dispatch date with us on WhatsApp. Shipping shown here uses West MY RM${siteConfig.shippingWest} (Sabah/Sarawak/Labuan RM${siteConfig.shippingEast}).`,
+                      `Vol. 01 商品的发货时间请 WhatsApp 向客服确认。运费先按西马 RM${siteConfig.shippingWest} 显示，结账选 Sabah/Sarawak/Labuan 会更新为 RM${siteConfig.shippingEast}。`
                     );
                   }
                   return tx(

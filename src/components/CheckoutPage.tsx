@@ -377,7 +377,7 @@ export default function CheckoutPage({
                 </span>
               ) : isDec12BatchProduct(item.product) && (
                 <span className="mt-1 inline-flex rounded-full border border-[#DFC4C9] bg-[#FAF6F4] px-2 py-0.5 text-[10px] font-bold text-[#9E6F76]">
-                  {tx('VOL. 01 · Ships before 12.12', '本批预计 12.12 前发出')}
+                  {tx('VOL. 01 · Please confirm dispatch with us', 'Vol. 01 · 发货时间请向客服确认')}
                 </span>
               )}
             </div>
@@ -503,7 +503,7 @@ export default function CheckoutPage({
       <div className="mb-6 grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] text-[#705F5B]">
         <div className="rounded-xl border border-[#E7DDD6] bg-[#FFFDFB] px-3 py-2.5">
           {hasDec12BatchItem(cartItems)
-            ? tx('Vol. 01 batch: ships before 12.12', '本批 Vol. 01 预计 12.12 前发出')
+            ? tx('Vol. 01: please confirm dispatch with us on WhatsApp', 'Vol. 01：发货时间请 WhatsApp 向客服确认')
             : tx('Ready stock: dispatch in 1-3 working days', '现货：1–3 个工作日内发货')}
         </div>
         <div className="rounded-xl border border-[#E7DDD6] bg-[#FFFDFB] px-3 py-2.5">{tx(`West MY RM${siteConfig.shippingWest} · East MY RM${siteConfig.shippingEast} · Free from RM${siteConfig.freeShippingMin}`, `西马 RM${siteConfig.shippingWest} · 东马 RM${siteConfig.shippingEast} · 满 RM${siteConfig.freeShippingMin} 免邮`)}</div>

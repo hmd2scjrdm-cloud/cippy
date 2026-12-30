@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { STOCK_LABEL, stockStatus } from '../lib/seoShared.js';
 import { ArrowRight, Bell, Ruler, ShoppingBag, X } from 'lucide-react';
 
 interface SizeChartGroup {
@@ -213,80 +214,54 @@ interface Vol01TeaserSectionProps {
   lang: 'en' | 'zh';
   onBrowseCurrentStock: () => void;
   /** Live storefront products; once a Vol. 01 piece is listed here the teaser switches to "shop now". */
-  liveProducts?: { id: string; name: string }[];
+  liveProducts?: { id: string; name: string; stock?: number; sizes?: unknown }[];
   onOpenProduct?: (productId: string) => void;
+  onWinter?: () => void;
 }
 
 const VOL01_LAUNCH_MS = Date.parse('2026-12-06T15:00:00+08:00');
 
-export default function Vol01TeaserSection({ lang, onBrowseCurrentStock, liveProducts = [], onOpenProduct }: Vol01TeaserSectionProps) {
+export default function Vol01TeaserSection({ lang, onBrowseCurrentStock, liveProducts = [], onOpenProduct, onWinter }: Vol01TeaserSectionProps) {
   const isLive = Date.now() >= VOL01_LAUNCH_MS;
   const liveIdFor = (piece: Vol01Piece) => liveProducts.find(p => p.name.trim() === piece.titleEn)?.id;
   const [viewMode, setViewMode] = useState<'onBody' | 'flatlay'>('onBody');
   const [selectedPiece, setSelectedPiece] = useState<Vol01Piece | null>(null);
 
-  const notifyHref = `https://wa.me/601120861073?text=${encodeURIComponent(
-    lang === 'zh'
-      ? 'Hi Cippy! 我想预约 12月6日 Brand New Cippy Vol.01 的上新提醒 🤍'
-      : "Hi Cippy! Please remind me when Brand New Cippy Vol. 01 drops on 06 Dec 🤍"
-  )}`;
-
   return (
-    <section className="cippy-teaser-section" aria-label={lang === 'zh' ? 'Brand New Cippy Vol. 01 上新预告' : 'Brand New Cippy Vol. 01 Teaser'}>
-      {/* Hero Teaser Banner */}
+    <section className="cippy-teaser-section" aria-label={lang === 'zh' ? 'Cippy 夏季系列' : 'Cippy Summer Edit'}>
+      {/* Hero: a real on-body photo of current Summer pieces (SKU 031 + 032), one title, one clear CTA. */}
       <div className="cippy-teaser-hero">
         <div className="cippy-teaser-hero-media">
           <img
-            src="/assets/vol01/hangers-7-ig.webp"
-            alt="Brand New Cippy Vol. 01 — Launching 06 Dec"
+            src="/assets/products/black-polka-mini-skirt/05.webp"
+            alt={lang === 'zh' ? 'Cippy 夏季：奶油波点开叉裤裙与黑色波点短裙上身' : 'Cippy Summer: Cream Polka-Dot Slit Skort and Black Polka-Dot Mini Skirt, worn'}
             loading="eager"
+            fetchPriority="high"
           />
-          <button
-            type="button"
-            onClick={onBrowseCurrentStock}
-            className="cippy-teaser-hero-browse-pill"
-          >
-            <span>{lang === 'zh' ? '浏览全部单品' : 'Browse All Pieces'}</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
         </div>
 
         <div className="cippy-teaser-hero-body">
           <div>
-            <p className="cippy-editorial-kicker">{isLive ? 'BRAND NEW CIPPY · NOW LIVE' : 'BRAND NEW CIPPY · DROPPING 06 DEC · 3PM'}</p>
-            <div className="cippy-teaser-script cippy-script">Brand New Cippy</div>
+            <p className="cippy-editorial-kicker">{lang === 'zh' ? 'SUMMER · 夏季日常' : 'SUMMER · EVERYDAY EDIT'}</p>
             <h2 className="cippy-teaser-title">
-              {lang === 'zh'
-                ? 'Vol. 01 · 蕾丝与奶咖针织系列'
-                : 'Vol. 01 — The Soft Lace & Cocoa Knit Edit'}
+              {lang === 'zh' ? '轻盈好穿的夏日单品' : 'Easy pieces for warm days'}
             </h2>
             <p className="cippy-teaser-desc">
-              {isLive
-                ? (lang === 'zh'
-                  ? '已正式上线！6 款小个子好穿的日常单品——蕾丝花边、方领蝴蝶结、黑白撞色三件套和波点短裤裙（每款 Size S 仅 1 件，预计 12.12 前发出；M 码可预购）。'
-                  : 'Now live. Six silhouettes in warm cocoa, blush rose, and monochrome—curated for petite frames (Size S: 1 pc only, ships before 12.12; Size M: preorder).')
-                : lang === 'zh'
-                ? '12月6日 下午 3:00 正式上线。这期准备了 6 款小个子好穿的日常单品——蕾丝花边、方领蝴蝶结、黑白撞色三件套和波点短裤裙（每款 Size S 仅 1 件，本批预计 12.12 前发出；M 码可预购）。'
-                : 'Dropping 06 Dec at 3:00 PM MYT. Six silhouettes in warm cocoa, blush rose, and cream polka dots—curated for petite frames (Size S: 1 pc only, ships before 12.12; Size M: preorder).'}
+              {lang === 'zh'
+                ? '波点短裙、百褶裙与蕾丝针织上衣，为 150–162cm 小个子挑选。库存与发货状态以每件商品页面为准。'
+                : 'Polka-dot minis, pleated skirts and lace-trim knits, picked for 150–162cm frames. Stock and shipping status are shown on each product page.'}
             </p>
           </div>
 
           <div className="cippy-teaser-actions">
-            {isLive ? (
-              <button type="button" onClick={onBrowseCurrentStock} className="cippy-teaser-btn-primary">
-                <ShoppingBag className="w-4 h-4" />
-                <span>{lang === 'zh' ? '立即选购 Vol. 01' : 'Shop Vol. 01'}</span>
+            <button type="button" onClick={onBrowseCurrentStock} className="cippy-teaser-btn-primary">
+              <ShoppingBag className="w-4 h-4" />
+              <span>{lang === 'zh' ? '逛夏季系列' : 'Shop Summer'}</span>
+            </button>
+            {onWinter && (
+              <button type="button" onClick={onWinter} className="inline-flex min-h-[44px] items-center gap-1.5 px-2 text-[14px] font-medium text-[#392a27] underline decoration-[#C99FA5] underline-offset-4">
+                {lang === 'zh' ? '冬季系列' : 'Winter Collection'} <ArrowRight className="w-4 h-4" />
               </button>
-            ) : (
-            <a
-              href={notifyHref}
-              target="_blank"
-              rel="noreferrer"
-              className="cippy-teaser-btn-primary"
-            >
-              <Bell className="w-4 h-4" />
-              <span>{lang === 'zh' ? 'WhatsApp 预约上新提醒' : 'Remind Me for 06 Dec'}</span>
-            </a>
             )}
           </div>
         </div>
@@ -387,7 +362,7 @@ export default function Vol01TeaserSection({ lang, onBrowseCurrentStock, livePro
                 <div>
                   <div className="flex items-center justify-between gap-2 pr-8">
                     <p className="cippy-editorial-kicker">
-                      BRAND NEW CIPPY · PIECE {selectedPiece.num}{isLive ? '' : ' · 06 DEC 3PM'}
+                      VOL. 01 · PIECE {selectedPiece.num}
                     </p>
                     <span className="shrink-0 whitespace-nowrap text-xs font-mono font-semibold text-[#392a27]">
                       RM {selectedPiece.price}
@@ -399,12 +374,12 @@ export default function Vol01TeaserSection({ lang, onBrowseCurrentStock, livePro
                   <p className="mt-1 text-xs tracking-wider uppercase text-[#a47c82] font-semibold">
                     {lang === 'zh' ? selectedPiece.titleEn : selectedPiece.titleZh}
                   </p>
-                  <p className="mt-2 text-[11px] font-medium text-[#705f5b]">
-                    {selectedPiece.sizeCharts[0]?.rows[0]?.sizeEn === 'Freesize'
-                      ? (lang === 'zh' ? '均码现货 1 件（预计 12.12 前发出）' : 'Freesize: 1 in stock (ships before 12.12)')
-                      : lang === 'zh'
-                      ? 'S 码现货 1 件（预计 12.12 前发出）· M 码缺货 / 预购'
-                      : 'Size S: 1 in stock (ships before 12.12) · Size M: Out of stock / Preorder'}
+                  <p className="mt-2 text-[13px] font-medium text-[#705f5b]">
+                    {(() => {
+                      const live = liveProducts.find(p => p.name.trim() === selectedPiece.titleEn);
+                      if (!live) return lang === 'zh' ? '库存请联系客服确认' : 'Please contact us to confirm availability';
+                      return STOCK_LABEL[stockStatus(live as any) as keyof typeof STOCK_LABEL][lang === 'zh' ? 'zh' : 'en'];
+                    })()}
                   </p>
                   <p className="mt-4 text-sm leading-relaxed text-[#705f5b]">
                     {lang === 'zh' ? selectedPiece.descZh : selectedPiece.descEn}
@@ -508,8 +483,8 @@ export default function Vol01TeaserSection({ lang, onBrowseCurrentStock, livePro
                   <a
                     href={`https://wa.me/601120861073?text=${encodeURIComponent(
                       lang === 'zh'
-                        ? `Hi Cippy! 我想咨询/预约 12月6日 Vol.01 的 Piece ${selectedPiece.num} (${selectedPiece.titleZh}) 🤍`
-                        : `Hi Cippy! I'd love a reminder for Vol.01 Piece ${selectedPiece.num} (${selectedPiece.titleEn}) on 06 Dec 🤍`
+                        ? `Hi Cippy! 我想咨询 Vol.01 的 Piece ${selectedPiece.num} (${selectedPiece.titleZh}) 🤍`
+                        : `Hi Cippy! I have a question about Vol.01 Piece ${selectedPiece.num} (${selectedPiece.titleEn}) 🤍`
                     )}`}
                     target="_blank"
                     rel="noreferrer"

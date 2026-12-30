@@ -864,7 +864,7 @@
 .cippy-editorial-catalog .product-price,
 .cippy-boutique-wall .product-price {
   color: #392a27;
-  font-family: sans-serif;
+  font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0;
@@ -1343,7 +1343,8 @@ textarea {
   #root .text-\[14px\],
   #root .cippy-teaser-desc { font-size: 16.5px !important; }
   #root .cippy-editorial-kicker { font-size: 12px !important; }
-  #root .cippy-arrivals-grid h3 { font-size: 15.5px !important; line-height: 1.4 !important; }
+  #root .cippy-arrivals-grid h3 { font-size: 14.5px !important; line-height: 1.4 !important; }
+  #root .cippy-boutique-wall .product-price { font-size: 14px !important; }
 }
 
 /* Phones: same lift for the shop's own small text classes (generated from the rules above). */
@@ -1379,3 +1380,16 @@ textarea {
   #root .cippy-editorial-notes h3 { font-size: 15px !important; }
   #root .cippy-editorial-notes p { font-size: 14.2px !important; }
 }
+
+/* Phones: compact header. Language moves into the header, account lives in the menu, so the
+   separate utility row is hidden; tap targets stay at least 44px. */
+@media (max-width: 640px) {
+  .cippy-editorial-utility { display: none !important; }
+  .cippy-editorial-header { padding-top: 2px !important; padding-bottom: 2px !important; }
+  .cippy-editorial-header img[alt="Cippy"] { height: 38px !important; }
+  .cippy-teaser-section { padding-top: 8px !important; }
+}
+
+/* One sans-serif family for UI text: navigation, product names, prices, buttons and stock labels. */
+.cippy-editorial-catalog select,
+.cippy-editorial-catalog input { font-family: var(--font-sans); }

@@ -10,7 +10,6 @@ import CheckoutPage from './components/CheckoutPage';
 import ProductDetailModal from './components/ProductDetailModal';
 import Vol01TeaserSection from './components/Vol01TeaserSection';
 import WinterSelectionSection from './components/WinterSelectionSection';
-import SeasonPicker from './components/SeasonPicker';
 import HomeFaq from './components/HomeFaq';
 import { supabase } from './lib/supabase';
 import { opt, optAll } from './lib/optimizeImage';
@@ -504,10 +503,22 @@ export default function App() {
   const [viewAll, setViewAllState] = useState<boolean>(() => typeof window !== 'undefined' && (!!routeNow().collection || new URLSearchParams(window.location.search).get('view') === 'all'));
   const pendingCategoryRef = React.useRef<CatalogCategory | null>(null);
   const goAll = () => {
+    // From the home page (Summer by default) the listing keeps that season instead of mixing in Winter.
+    const listSeason = season ?? 'summer';
+    if (!season) setSeasonState(listSeason);
     setViewAllState(true);
     const category = pendingCategoryRef.current || selectedCategory || 'all';
     pendingCategoryRef.current = null;
-    window.history.pushState({}, '', seoUrl(collectionPath(category)));
+    window.history.pushState({}, '', seoUrl(collectionPath(category), { season: listSeason }));
+    window.scrollTo({ top: 0 });
+  };
+  const showAllSeasons = () => {
+    setSeasonState(null);
+    setViewAllState(true);
+    setCollectionOpen(false);
+    const url = new URL(seoUrl(collectionPath(selectedCategory || 'all')), window.location.origin);
+    url.searchParams.delete('season');
+    window.history.pushState({}, '', url.pathname + url.search);
     window.scrollTo({ top: 0 });
   };
   const leaveAll = () => {
@@ -1017,6 +1028,7 @@ export default function App() {
   const [composerMessageZH, setComposerMessageZH] = useState('亲爱的闺蜜，Cippy 严选甄选的成衣新品 {product_name} 正式发布啦！这次的新品融合了我们最具标志性的剪裁美学，无论是蕾丝花边、棉麻垂感，还是精美蝴蝶结，都能为您带来绝妙的温润质感。欢迎点击下方链接查看新品详情与一键下单。');
   const [composerMessage, setComposerMessage] = useState('Hi there, Cippy’s new piece {product_name} has just landed! Curated for our Korean romantic wardrobe with thoughtful S–M proportions and soft feminine details. View sizing and shop via the link below.');
   // Filter products by category and search query
+  const summerProducts = dbProducts.filter(p => !isWinterProduct(p));
   const filteredProducts = dbProducts.filter(p => {
     const matchesCategory = selectedCategory === 'all'
       || (selectedCategory === 'wishlist'
@@ -1451,7 +1463,7 @@ export default function App() {
                   aria-label="Menu"
                   aria-expanded={mobileNavOpen}
                   onClick={() => setMobileNavOpen((o) => !o)}
-                  className="lg:hidden absolute left-0 top-1/2 -translate-y-1/2 p-2 -ml-2 text-[#392A27] cursor-pointer"
+                  className="lg:hidden absolute left-0 top-1/2 -translate-y-1/2 p-2.5 -ml-2.5 text-[#392A27] cursor-pointer"
                 >
                   {mobileNavOpen ? <X className="w-6 h-6" /> : (
                     <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
@@ -1459,9 +1471,17 @@ export default function App() {
                 </button>
                 <button
                   type="button"
+                  onClick={toggleLanguage}
+                  aria-label={lang === 'zh' ? 'Switch to English' : '切换到中文'}
+                  className="sm:hidden absolute right-10 top-1/2 -translate-y-1/2 min-h-[44px] min-w-[44px] px-1 text-[13px] font-semibold text-[#392A27] cursor-pointer"
+                >
+                  {lang === 'zh' ? 'EN' : '中文'}
+                </button>
+                <button
+                  type="button"
                   aria-label="Cart"
                   onClick={() => setIsCartOpen(true)}
-                  className={`lg:hidden absolute right-0 top-1/2 -translate-y-1/2 p-2 -mr-2 cursor-pointer ${isCartAnimating ? 'animate-cart-shake' : ''} text-[#392A27]`}
+                  className={`lg:hidden absolute right-0 top-1/2 -translate-y-1/2 p-2.5 -mr-2.5 cursor-pointer ${isCartAnimating ? 'animate-cart-shake' : ''} text-[#392A27]`}
                 >
                   <ShoppingBag className="w-6 h-6" />
                   {totalCartCount > 0 && (
@@ -2075,21 +2095,18 @@ export default function App() {
                 </div>
               ) : isChaewon ? (
                 <div className="cippy-editorial-home">
-                  <SeasonPicker
-                    lang={lang}
-                    show={season === null}
-                    onPick={(v) => setSeason(v)}
-                  />
-                  {/* Season switcher: Winter and Summer are separate pages */}
-                  <nav className="mx-auto flex max-w-[1380px] items-baseline justify-center gap-7 px-4 pb-1 pt-5" role="tablist" aria-label={lang === 'zh' ? '选择季节' : 'Choose season'}>
-                    {(['winter', 'summer'] as const).map(v => {
-                      const active = (season ?? 'summer') === v;
+                  {/* Season switcher: Summer / Winter pages, plus an explicit "All seasons" listing. */}
+                  <nav className="cippy-season-nav mx-auto flex max-w-[1380px] items-center justify-center gap-1 px-3 pt-1" role="tablist" aria-label={lang === 'zh' ? '选择季节' : 'Choose season'}>
+                    {(['summer', 'winter', 'all'] as const).map(v => {
+                      const current = viewAll && season === null ? 'all' : (season ?? 'summer');
+                      const active = current === v;
+                      const label = v === 'summer' ? (lang === 'zh' ? '夏季 Summer' : 'Summer') : v === 'winter' ? (lang === 'zh' ? '冬季 Winter' : 'Winter') : (lang === 'zh' ? '全部季节' : 'All seasons');
                       return (
-                        <button key={v} type="button" role="tab" aria-selected={active} onClick={() => setSeason(v)}
-                          style={{ fontSize: 32, lineHeight: 1 }}
-                          className={`cippy-script relative pb-1.5 transition-colors ${active ? 'text-[#392a27]' : 'text-[#392a27]/35 hover:text-[#392a27]/70'}`}>
-                          {v === 'winter' ? 'Winter' : 'Summer'}
-                          <span aria-hidden className={`absolute inset-x-1 -bottom-0.5 h-px bg-[#C99FA5] transition-opacity ${active ? 'opacity-100' : 'opacity-0'}`} />
+                        <button key={v} type="button" role="tab" aria-selected={active}
+                          onClick={() => (v === 'all' ? showAllSeasons() : setSeason(v))}
+                          className={`relative min-h-[44px] px-3 text-[14px] font-medium tracking-[0.02em] transition-colors ${active ? 'text-[#392a27]' : 'text-[#8A7773] hover:text-[#392a27]'}`}>
+                          {label}
+                          <span aria-hidden className={`absolute inset-x-3 bottom-2 h-[1.5px] bg-[#392a27] transition-opacity ${active ? 'opacity-100' : 'opacity-0'}`} />
                         </button>
                       );
                     })}
@@ -2102,7 +2119,7 @@ export default function App() {
                       ← {lang === 'zh' ? '返回' : 'Back'}
                     </button>
                     <h1 className="cippy-teaser-title !mt-3 !text-[26px]">
-                      {season === 'winter' ? (lang === 'zh' ? '冬季全部商品' : 'All Winter Pieces') : (lang === 'zh' ? '全部商品' : 'All Pieces')}
+                      {season === 'winter' ? (lang === 'zh' ? '冬季全部商品' : 'Winter · All Pieces') : season === 'summer' ? (lang === 'zh' ? '夏季全部商品' : 'Summer · All Pieces') : (lang === 'zh' ? '全部季节 · 全部商品' : 'All seasons · All Pieces')}
                     </h1>
                   </div>
                   {/* Inline Taobao-Boutique Shop Wall (Direct Filter Header + Clean 4-Col Grid) */}
@@ -2215,6 +2232,7 @@ export default function App() {
                     }}
                     liveProducts={dbProducts}
                     onOpenProduct={(id) => { const p = dbProducts.find(x => x.id === id); if (p) openProduct(p); }}
+                    onWinter={() => setSeason('winter')}
                   />
 
                   {/* 3-Column Full 3:4 Faux-Real Lookbook Gallery (Uncropped, Taobao/Korean Boutique Feel) */}
@@ -2378,14 +2396,14 @@ export default function App() {
                       <p className="cippy-editorial-subtitle !mt-2 max-w-xl">{lang === 'zh' ? BRAND_INTRO.zh : BRAND_INTRO.en}</p>
                     </div>
                     <button type="button" onClick={() => { selectCollectionCategory('all'); goAll(); }} className="cippy-editorial-link">
-                      {lang === 'zh' ? `浏览全部 (${dbProducts.length})` : `Shop all (${dbProducts.length})`} <ArrowRight className="h-4 w-4" />
+                      {lang === 'zh' ? `浏览夏季全部 (${summerProducts.length})` : `Shop all Summer (${summerProducts.length})`} <ArrowRight className="h-4 w-4" />
                     </button>
                   </div>
 
 
 
                   {/* Shop the Look — Taobao-style Visual Pairing Feature */}
-                  {dbProducts.length >= 2 && (
+                  {summerProducts.length >= 2 && (
                     <section className="cippy-lookbook-feature" aria-label={lang === 'zh' ? '穿搭同款直达' : 'Shop the Look'}>
                       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                         <div className="lg:col-span-7 grid grid-cols-2 gap-3 sm:gap-4">
@@ -2409,7 +2427,7 @@ export default function App() {
                             </p>
                           </div>
                           <div className="space-y-2.5">
-                            {dbProducts.slice(0, 3).map((item) => (
+                            {summerProducts.slice(0, 3).map((item) => (
                               <button
                                 key={item.id}
                                 type="button"
@@ -3929,7 +3947,7 @@ export default function App() {
                                               {item.preorder
                                                 ? (lang === 'zh' ? '预订 · 预计 7–21 个工作日' : 'Preorder · 7–21 working days')
                                                 : isDec12BatchProduct({ id: item.product_id || item.id, sku: item.sku })
-                                                ? (lang === 'zh' ? 'Vol. 01 · 预计 12.12 前发出' : 'Vol. 01 · Ships before 12.12')
+                                                ? (lang === 'zh' ? 'Vol. 01 · 发货时间请向客服确认' : 'Vol. 01 · Confirm dispatch with us')
                                                 : (lang === 'zh' ? '现货 · 预计 1–3 个工作日' : 'Ready stock · 1–3 working days')}
                                             </span>
                                           </div>
