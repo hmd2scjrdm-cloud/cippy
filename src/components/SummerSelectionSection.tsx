@@ -181,7 +181,14 @@ export default function SummerSelectionSection({ lang, liveProducts = [], onOpen
         </div>
         <div className="mx-auto mt-10 w-2/3 lg:w-1/3"><Mood /></div>
 
-        <SeasonPiecesGrid id="summer-pieces" lang={lang} title={{ en: 'All Summer Pieces', zh: '全部夏季单品' }} products={allSummer} onOpen={(id) => open(id)} />
+        <SeasonPiecesGrid id="summer-pieces" lang={lang} title={{ en: 'All Summer Pieces', zh: '全部夏季单品' }} coverByName={{
+          // Summer page only: mirror shots as card covers where the shop has one for that piece.
+          'Cream High-Waist Pleated Mini Skirt': '/assets/vol01/editorial-mirror/01-pleated.jpg',
+          'Layered Scoop & Flare 3-Piece Set': '/assets/vol01/editorial-mirror/02-layered.jpg',
+          'Lace-Trim Bolero Top': '/assets/vol01/editorial-mirror/03-lace-bolero.jpg',
+          'Square-Neck Bow Knit': '/assets/vol01/editorial-mirror/04-bow-knit.jpg',
+          'Ivory Collar Ribbed Tee': '/assets/products/ivory-collar-tee/mirror.webp',
+        }} products={allSummer} onOpen={(id) => open(id)} />
 
         <p aria-hidden className="cippy-script mt-16 select-none text-center text-[72px] leading-none text-[#392a27] md:mt-24 md:text-[160px]">Summer Collection</p>
 
