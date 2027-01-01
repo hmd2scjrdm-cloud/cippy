@@ -1,3 +1,4 @@
+import { readStripeBag, restoreSelections, forgetStripeBag, saveStripeBag } from './lib/stripeBag';
 import React, { useState } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import { products, mixMatchTops, mixMatchBottoms } from './data';
@@ -439,8 +440,21 @@ export default function App() {
   });
 
   // Cart state
-  const [cartItems, setCartItems] = useState<CartItem[]>([]);
-  const [giftBoxTopup, setGiftBoxTopup] = useState(false);
+  const [returnedBag] = useState(readStripeBag);
+  // Resolve live-only products when the catalog arrives. An explicit edit (including
+  // clearing after payment) always wins over a late product response.
+  const restoredItems = React.useMemo(() => restoreSelections(returnedBag, dbProducts), [returnedBag, dbProducts]);
+  const [editedItems, setEditedItems] = useState<CartItem[] | null>(null);
+  const cartItems = editedItems ?? restoredItems;
+  const setCartItems = (next: React.SetStateAction<CartItem[]>) =>
+    setEditedItems(prev => typeof next === 'function' ? next(prev ?? restoredItems) : next);
+  const [giftBoxTopup, setGiftBoxTopup] = useState(returnedBag?.gift ?? false);
+  React.useEffect(() => {
+    if (!returnedBag || window.history.state?.cippyBag !== returnedBag.order) return;
+    if (editedItems !== null || (giftBoxTopup !== returnedBag.gift && cartItems.length === returnedBag.lines.length)) {
+      saveStripeBag(returnedBag.order, cartItems, giftBoxTopup);
+    }
+  }, [returnedBag, editedItems, cartItems, giftBoxTopup]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   // Texts edited in the admin (policies, FAQ, homepage); unedited ones keep the built-in wording.
@@ -562,6 +576,7 @@ export default function App() {
 
   React.useEffect(() => {
     const legacy = new URLSearchParams(window.location.search);
+    if (legacy.has('checkout') || window.history.state?.cippyReturn || window.history.state?.cippyBag) return;
     // Legacy ?collection= link without a product: move to the clean collection URL (client-side fallback).
     if (!routeNow().productIdPrefix && !legacy.get('product') && legacy.get('collection') && window.location.pathname === '/') {
       const category = legacy.get('collection') as CatalogCategory;
@@ -1176,7 +1191,7 @@ export default function App() {
     const cleanUrl = () => window.history.replaceState({}, '', window.location.pathname);
     if (checkout === 'cancelled') {
       setCheckoutReturnState({ status: 'cancelled' });
-      cleanUrl();
+      window.history.replaceState(returnedBag ? { cippyBag: returnedBag.order } : {}, '', window.location.pathname);
       return;
     }
 
@@ -1214,6 +1229,7 @@ export default function App() {
         setIsConfirmingReturn(false);
       }
       retryConfirmation.current = () => {};
+      forgetStripeBag(orderId);
       setCheckoutReturnState({ status: 'success', orderId });
       setCartItems([]);
       setGiftBoxTopup(false);
@@ -3821,7 +3837,7 @@ export default function App() {
               onRetryConfirmation={() => retryConfirmation.current()}
               onDismissReturnState={() => {
                 setCheckoutReturnState(null);
-                setActiveTab('rtw');
+                setActiveTab(checkoutReturnState?.status === 'cancelled' ? 'checkout' : 'rtw');
               }}
             />
           )}

@@ -1,3 +1,4 @@
+import { saveStripeBag } from '../lib/stripeBag';
 import React, { useState } from 'react';
 import { CartItem } from '../types';
 import { supabase } from '../lib/supabase';
@@ -338,6 +339,7 @@ export default function CheckoutPage({
       if (!/^https:\/\//.test(url)) {
         throw new Error(tx('Stripe did not return a valid checkout link. Please try again.', 'Stripe 未返回有效的结账链接，请重试。'));
       }
+      saveStripeBag(String(data.orderId), cartItems, giftBoxTopup);
       maybeSaveAddress();
       // Some browsers (notably Safari) can throw on this assignment for reasons unrelated to
       // the URL's actual validity — fall back to a manual link instead of leaving the user stuck.
@@ -420,7 +422,7 @@ export default function CheckoutPage({
         {returnState.orderId && <p>{tx('Order', '订单号')} #{returnState.orderId}</p>}
         <p className="text-base text-[#705F5B]">
           {pending
-            ? tx('Your bag is saved. Please do not pay again. Check this payment again in a moment or contact support with your order number.', '购物袋已保留，请勿重复付款。请稍后重新查询，或提供订单号联系客服。')
+            ? tx('Please do not pay again. Check this payment again in a moment or contact support with your order number.', '请勿重复付款。请稍后重新查询，或提供订单号联系客服。')
             : tx('This payment link is incomplete or invalid. Please do not pay again. Reopen the original link or contact support.', '付款链接不完整或无效，请勿重复付款。请重新打开原链接或联系客服。')}
         </p>
         {pending && (
