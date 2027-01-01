@@ -37,6 +37,7 @@ try {
         if (status === -2) return route.fulfill({ status: 200, body: '{' });
         return route.fulfill({ status: status === -1 ? 200 : status, json: { ok: status === 200 } });
       }
+      if (request.method() === 'GET' && url.pathname === '/api/analytics/tracker.js') return route.fulfill({ contentType: 'application/javascript', body: '' });
       if (request.method() !== 'GET' || url.pathname.startsWith('/api/')) {
         writes.push(url.pathname);
         return route.abort();
