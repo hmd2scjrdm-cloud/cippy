@@ -22,8 +22,11 @@ export default async function handler(req, res) {
   if (req.method === "OPTIONS") return res.status(200).end();
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
 
-  const { orderId } = req.body || {};
-  if (!orderId) return res.status(400).json({ error: "Missing orderId" });
+  const { orderId, sessionId } = req.body || {};
+  if (typeof orderId !== "string" || !/^[1-9]\d{4,15}$/.test(orderId) ||
+      typeof sessionId !== "string" || !/^cs_(test|live)_[a-zA-Z0-9]{12,240}$/.test(sessionId)) {
+    return res.status(400).json({ error: "Invalid checkout reference" });
+  }
 
   // Orders are not readable anonymously, so this needs the service role. The browser is not
   // trusted: the Stripe session comes from the stored order and must match it.
@@ -35,6 +38,8 @@ export default async function handler(req, res) {
   if (!found.ok) return res.status(502).json({ error: "无法读取订单" });
   const order = (await found.json())[0];
   if (!order) return res.status(404).json({ error: "找不到订单" });
+
+  if (sessionId !== order.stripe_session_id) return res.status(400).json({ error: "Invalid checkout reference" });
 
   // Idempotent — already confirmed
   if (order.status === "paid") return res.status(200).json({ ok: true, alreadyPaid: true });

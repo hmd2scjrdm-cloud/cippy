@@ -1157,51 +1157,71 @@ export default function App() {
   const totalCartCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
 
   // Handle return from Stripe Checkout redirect (?checkout=success|cancelled&order=...&session_id=...)
-  const [checkoutReturnState, setCheckoutReturnState] = useState<{ status: 'success' | 'cancelled'; orderId?: string } | null>(null);
+  const [checkoutReturnState, setCheckoutReturnState] = useState<{ status: 'success' | 'cancelled' | 'pending' | 'invalid'; orderId?: string } | null>(null);
   const [isConfirmingReturn, setIsConfirmingReturn] = useState(false);
 
+  const returnStarted = React.useRef(false);
+  const checkingPayment = React.useRef(false);
+  const retryConfirmation = React.useRef<() => void>(() => {});
+
   React.useEffect(() => {
+    if (returnStarted.current) return;
     const params = new URLSearchParams(window.location.search);
     const checkout = params.get('checkout');
-    if (!checkout) return;
-
+    const saved = window.history.state?.cippyReturn;
+    if (!checkout && !saved) return;
+    returnStarted.current = true;
     setActiveTab('checkout');
-    const cleanUrl = () => window.history.replaceState({}, '', window.location.pathname);
 
+    const cleanUrl = () => window.history.replaceState({}, '', window.location.pathname);
     if (checkout === 'cancelled') {
       setCheckoutReturnState({ status: 'cancelled' });
       cleanUrl();
       return;
     }
 
-    if (checkout === 'success') {
-      const orderId = params.get('order') || undefined;
-      const sessionId = params.get('session_id') || undefined;
-      setIsConfirmingReturn(true);
-      (async () => {
-        try {
-          const { data } = await supabase.auth.getSession();
-          const token = data.session?.access_token;
-          // Confirm regardless of login — guests still need their order marked paid,
-          // they just won't earn member points (confirm-order.js handles that split).
-          if (orderId) {
-            await fetch('/api/confirm-order', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-              body: JSON.stringify({ orderId, sessionId }),
-            });
-          }
-          setCartItems([]);
-          await refreshProfileAndOrders();
-        } catch (err) {
-          console.error('Order confirmation failed:', err);
-        } finally {
-          setCheckoutReturnState({ status: 'success', orderId });
-          setIsConfirmingReturn(false);
-          cleanUrl();
-        }
-      })();
+    const orderId = checkout ? params.get('order') : saved?.orderId;
+    const sessionId = checkout ? params.get('session_id') : saved?.sessionId;
+    if ((checkout && (checkout !== 'success' || ['checkout', 'order', 'session_id'].some(k => params.getAll(k).length !== 1))) ||
+        typeof orderId !== 'string' || !/^[1-9]\d{4,15}$/.test(orderId) ||
+        typeof sessionId !== 'string' || !/^cs_(test|live)_[a-zA-Z0-9]{12,240}$/.test(sessionId)) {
+      setCheckoutReturnState({ status: 'invalid' });
+      return;
     }
+
+    // Keep retries tied to this history entry, including after refresh.
+    window.history.replaceState({ cippyReturn: { orderId, sessionId } }, '', window.location.pathname);
+    const confirmPayment = async () => {
+      if (checkingPayment.current) return;
+      checkingPayment.current = true;
+      setIsConfirmingReturn(true);
+      try {
+        const response = await fetch('/api/confirm-order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ orderId, sessionId }),
+          signal: AbortSignal.timeout(20000),
+        });
+        if (response.status !== 200 || (await response.json())?.ok !== true) {
+          setCheckoutReturnState({ status: 'pending', orderId });
+          return;
+        }
+      } catch {
+        setCheckoutReturnState({ status: 'pending', orderId });
+        return;
+      } finally {
+        checkingPayment.current = false;
+        setIsConfirmingReturn(false);
+      }
+      retryConfirmation.current = () => {};
+      setCheckoutReturnState({ status: 'success', orderId });
+      setCartItems([]);
+      setGiftBoxTopup(false);
+      cleanUrl();
+      void refreshProfileAndOrders().catch(() => {});
+    };
+    retryConfirmation.current = confirmPayment;
+    void confirmPayment();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -3798,6 +3818,7 @@ export default function App() {
               onViewPolicies={() => setActiveTab('policies')}
               returnState={checkoutReturnState}
               isConfirmingReturn={isConfirmingReturn}
+              onRetryConfirmation={() => retryConfirmation.current()}
               onDismissReturnState={() => {
                 setCheckoutReturnState(null);
                 setActiveTab('rtw');

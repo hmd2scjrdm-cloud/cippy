@@ -15,8 +15,9 @@ interface CheckoutPageProps {
   onOrderComplete: () => void;
   onBack: () => void;
   onViewPolicies: () => void;
-  returnState: { status: 'success' | 'cancelled'; orderId?: string } | null;
+  returnState: { status: 'success' | 'cancelled' | 'pending' | 'invalid'; orderId?: string } | null;
   isConfirmingReturn: boolean;
+  onRetryConfirmation: () => void;
   onDismissReturnState: () => void;
 }
 
@@ -80,6 +81,7 @@ export default function CheckoutPage({
   onViewPolicies,
   returnState,
   isConfirmingReturn,
+  onRetryConfirmation,
   onDismissReturnState
 }: CheckoutPageProps) {
   const tx = (en: string, zh: string) => (lang === 'zh' ? zh : en);
@@ -406,6 +408,26 @@ export default function CheckoutPage({
       <div className="max-w-lg mx-auto py-24 text-center space-y-3">
         <div className="w-14 h-14 border-4 border-[#EEDDE0] border-t-[#392A27] rounded-full animate-spin mx-auto" />
         <p className="text-sm text-[#705F5B]">{tx('Confirming your payment...', '正在确认您的付款...')}</p>
+      </div>
+    );
+  }
+
+  if (returnState?.status === 'pending' || returnState?.status === 'invalid') {
+    const pending = returnState.status === 'pending';
+    return (
+      <div role="status" className="max-w-lg mx-auto px-4 py-16 text-center space-y-5 text-[#392A27]">
+        <h2 className="text-xl font-semibold">{tx('Payment not confirmed yet', '付款尚未确认')}</h2>
+        {returnState.orderId && <p>{tx('Order', '订单号')} #{returnState.orderId}</p>}
+        <p className="text-base text-[#705F5B]">
+          {pending
+            ? tx('Your bag is saved. Please do not pay again. Check this payment again in a moment or contact support with your order number.', '购物袋已保留，请勿重复付款。请稍后重新查询，或提供订单号联系客服。')
+            : tx('This payment link is incomplete or invalid. Please do not pay again. Reopen the original link or contact support.', '付款链接不完整或无效，请勿重复付款。请重新打开原链接或联系客服。')}
+        </p>
+        {pending && (
+          <button type="button" onClick={onRetryConfirmation} className="px-6 py-3 bg-[#392A27] text-[#F7F3EC] rounded-xl text-base font-semibold cursor-pointer">
+            {tx('Check payment again', '重新查询付款状态')}
+          </button>
+        )}
       </div>
     );
   }
